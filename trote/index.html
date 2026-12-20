@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Trote, tienda de zapatillas</title>
+<meta name="claude:search" content="Página de muestra de una tienda de zapatillas. Una zapatilla realista flota al centro con el nombre del color gigante detrás; al cambiar de color toda la página cambia de tono, la zapatilla sale por un lado y entra la nueva por el otro sin perder su ángulo. Se pasan colores con la rueda del mouse, las flechas, el teclado o deslizando el dedo, y la zapatilla sigue el cursor con parallax.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="img/arena/09.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800;900&display=swap">
+<style>
+/* colores registrados para que se deslicen al cambiar de tema */
+@property --bgA{syntax:"<color>";inherits:true;initial-value:#e9a593}
+@property --bgB{syntax:"<color>";inherits:true;initial-value:#fbe3da}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#fff2ec}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#2a1418}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#6e3f42}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#a53d47}
+@property --pale{syntax:"<color>";inherits:true;initial-value:#f6d2c7}
+@property --sh{syntax:"<color>";inherits:true;initial-value:#5a1f24}
+:root{--curva:cubic-bezier(.16,1,.3,1);--tema:1.1s cubic-bezier(.45,0,.25,1);
+  transition:--bgA var(--tema),--bgB var(--tema),--glow var(--tema),--ink var(--tema),--sub var(--tema),--acc var(--tema),--pale var(--tema),--sh var(--tema)}
+:root[data-c=arena]{--bgA:#e9a593;--bgB:#fbe3da;--glow:#fff2ec;--ink:#2a1418;--sub:#6e3f42;--acc:#a53d47;--pale:#f6d2c7;--sh:#5a1f24}
+:root[data-c=noche]{--bgA:#6fa5b0;--bgB:#d8edf0;--glow:#f1fbfc;--ink:#0b2a32;--sub:#2f5a63;--acc:#12505f;--pale:#a9d3da;--sh:#0b2f38}
+:root[data-c=calle]{--bgA:#e2ad25;--bgB:#fbe9b0;--glow:#fff8dc;--ink:#1d1a16;--sub:#5d4b1c;--acc:#1d1a16;--pale:#f2d27a;--sh:#4a3608}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bgA);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.03em;line-height:.95}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){:root{transition:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
+
+/* ---------- escenario ---------- */
+#escena{--u:min(calc(100vw/1440),calc(100svh/900));position:relative;height:100vh;height:100svh;overflow:hidden;contain:paint;
+  background:radial-gradient(60% 40% at 50% 0%,var(--glow),transparent 70%),radial-gradient(55% 22% at 50% 76%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 75%),linear-gradient(var(--bgA) 0%,var(--bgA) 40%,var(--bgB) 76%,var(--bgA) 100%)}
+.capa{position:absolute;will-change:transform}
+.panel{top:calc(70*var(--u));right:calc(64*var(--u));width:calc(400*var(--u))}
+.panel .palabra{display:block;font-size:calc(64*var(--u));color:var(--pale);letter-spacing:-.04em;margin-bottom:calc(14*var(--u))}
+.fila{display:flex;align-items:center;gap:14px;padding:12px 0}
+.hex{flex:none;display:grid;place-items:center;width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--ink);color:var(--bgB);font-weight:800;font-size:14px}
+.hex.claro{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.fila b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}.fila span{font-size:13px;letter-spacing:.08em;color:var(--sub)}
+.rasgos .fila{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:10px 0}.rasgos .fila b{font-size:15px}.rasgos .hex{width:34px;height:38px;font-size:12px}
+.nombre{left:0;right:0;top:50%;margin-top:calc(-125*var(--u));text-align:center;white-space:nowrap;font-size:calc(165*var(--u));font-weight:900;letter-spacing:-.05em;line-height:.85;color:#fff;text-shadow:0 6px 30px color-mix(in srgb,var(--sh) 22%,transparent);pointer-events:none}
+.nombre .pal{display:inline-flex;gap:0}.nombre .hueco{display:inline-block;width:calc(260*var(--u))}
+.l{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}.l>span{display:inline-block;transform:translateY(105%)}
+.zona{left:50%;top:50%;width:calc(860*var(--u));height:calc(570*var(--u));margin:calc(-330*var(--u)) 0 0 calc(-430*var(--u));perspective:1200px}
+.sombra{position:absolute;left:20%;right:16%;bottom:9%;height:11%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 55%,transparent),transparent);will-change:transform,opacity}
+.zapato{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity;touch-action:pan-y}
+.selector{left:50%;bottom:calc(150*var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:18px}
+.flecha{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--sh) 70%,transparent);transition:transform .25s var(--curva)}
+@media(hover:hover){.flecha:hover{transform:scale(1.06)}}.flecha:active{transform:scale(.94)}
+.riel{position:relative;display:flex;gap:14px;padding:16px 10px 10px}
+.pildora{position:absolute;left:0;top:0;height:100%;border-radius:40px;background:#fff;box-shadow:0 14px 30px -18px color-mix(in srgb,var(--sh) 80%,transparent);will-change:transform}
+.mini{position:relative;width:86px;height:86px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;transition:transform .6s var(--curva)}
+.mini::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff;opacity:.55;transition:opacity .4s}
+.mini img{position:relative;width:118%;max-width:none;margin:16% -9% 0}
+.mini small{position:absolute;left:0;right:0;bottom:-26px;font-size:12px;font-weight:800;letter-spacing:.08em;opacity:0;transition:opacity .3s}
+.mini[aria-pressed=true]{transform:translateY(-14px)}.mini[aria-pressed=true]::before{opacity:0}.mini[aria-pressed=true] small{opacity:1}
+.abajo{left:calc(64*var(--u));right:calc(64*var(--u));bottom:calc(46*var(--u));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:32px;align-items:end}
+.desc{max-width:30em;color:var(--sub);font-size:15px}.desc b{display:block;color:var(--ink);font-size:30px;font-weight:900;letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.envio{font-size:13px;color:var(--sub)}.envio p{display:flex;justify-content:space-between;margin-bottom:8px}.envio b{color:var(--ink)}
+.barra{height:8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.barra i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(.0);transition:transform .9s var(--curva)}
+.acciones{display:flex;gap:10px;align-items:center}
+.acciones select{min-height:48px;border:0;border-radius:99px;background:#ffffffcc;padding:0 14px;font-weight:600}
+.bolsa{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 8px;border:0;border-radius:99px;background:var(--ink);color:var(--bgB);font-weight:800;cursor:pointer;transition:transform .25s var(--curva)}
+.bolsa .tecla{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px}
+.bolsa .cuenta{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--ink);font-size:12px;display:grid;place-items:center;padding:0 6px}
+@media(hover:hover){.bolsa:hover{transform:translateY(-2px)}}.bolsa:active{transform:scale(.97)}
+.vuela{position:fixed;z-index:30;pointer-events:none;width:180px}
+
+/* ---------- celular: una columna con scroll normal ---------- */
+@media(max-width:820px),(orientation:portrait){
+  #escena{height:auto;min-height:100svh;padding:76px 18px 40px;display:flex;flex-direction:column;gap:18px;--u:calc(100vw/560)}
+  .capa{position:relative;inset:auto;margin:0;transform:none}
+  .panel{order:1;width:auto;right:auto;top:auto}.panel .palabra{font-size:42px}
+  .nombre{order:2;font-size:21vw;margin:10px 0 -18vw;top:auto}.nombre .hueco{display:block;width:0;height:0}.nombre .pal{display:flex;justify-content:center}
+  .zona{order:3;left:auto;top:auto;width:100%;height:auto;aspect-ratio:1100/726;margin:0}
+  .selector{order:4;left:auto;bottom:auto;transform:none;justify-content:center;gap:8px}.flecha{display:none}.mini{width:74px;height:74px}
+  .abajo{order:5;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;gap:18px;margin-top:20px}
+  .acciones{flex-wrap:wrap}.bolsa{flex:1;justify-content:center}
+}
+
+/* ---------- de cerca ---------- */
+#cerca{background:var(--bgB);padding:clamp(70px,9vw,140px) max(5vw,18px)}#cerca>div{max-width:1240px;margin:auto}
+#cerca h2{font-size:clamp(34px,5vw,74px);max-width:11em;margin-bottom:clamp(30px,5vw,64px)}
+.lentes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(16px,2.4vw,34px);align-items:start}
+.lente{position:relative;overflow:hidden;aspect-ratio:1;border-radius:50%;background:var(--pale)}.lente img{width:100%;height:100%;object-fit:cover}
+figure{margin:0}figcaption{margin-top:16px;font-size:16px;max-width:24em;color:var(--sub)}figcaption b{display:block;font-size:19px;color:var(--ink)}figure+figure{margin-top:9vw}figure+figure+figure{margin-top:2vw}
+@media(max-width:760px){.lentes{grid-template-columns:1fr 1fr}.lentes figure:first-child{grid-column:1/-1}figure+figure,figure+figure+figure{margin-top:0}}
+footer{background:var(--bgA);padding:34px max(5vw,18px);display:grid;gap:8px;font-size:15px;color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="volver" id="volver" href="../index.html">← Mi página</a>
+<main>
+<section id="escena" aria-label="Trote, elige tu color">
+  <div class="capa panel" data-p="8">
+    <span class="palabra" aria-hidden="true">ZAPATILLAS</span>
+    <div class="fila"><span class="hex" id="num">01</span><div><b id="mnombre" class="t">Trote Arena</b><span class="t" id="mtipo">RUNNING · ARENA</span></div></div>
+    <div class="rasgos">
+      <div class="fila"><span class="hex claro">28</span><b>Suela de espuma de 28 mm</b></div>
+      <div class="fila"><span class="hex claro">1</span><b>Tejida en una sola pieza, sin costuras</b></div>
+      <div class="fila"><span class="hex claro">g</span><b>236 gramos la zapatilla completa</b></div>
+    </div>
+  </div>
+  <h1 class="capa nombre" data-p="14" id="nombre" aria-live="polite"></h1>
+  <div class="capa zona" id="zona" data-p="0">
+    <div class="sombra" id="sombra"></div>
+    <canvas class="zapato" id="z0" width="1100" height="726" role="img" aria-label="Zapatilla Trote que gira sola. Arrastra para girarla"></canvas>
+    <canvas class="zapato" id="z1" width="1100" height="726" aria-hidden="true" style="opacity:0"></canvas>
+  </div>
+  <div class="capa selector" data-p="5">
+    <button class="flecha" id="ant" aria-label="Color anterior">←</button>
+    <div class="riel" id="riel" role="group" aria-label="Colores"><span class="pildora" id="pildora" aria-hidden="true"></span></div>
+    <button class="flecha" id="sig" aria-label="Color siguiente">→</button>
+  </div>
+  <div class="capa abajo" data-p="6">
+    <p class="desc"><b id="precio" class="t">$289.000</b><span class="t" id="frase">Para trotar temprano en la arena: color claro que no guarda el calor.</span></p>
+    <div class="envio"><p><span>Envío gratis desde $400.000</span><b id="falta">Te faltan $400.000</b></p><div class="barra"><i id="llenado"></i></div></div>
+    <div class="acciones">
+      <select id="talla" aria-label="Talla"><option>Talla 38</option><option>39</option><option selected>40</option><option>41</option><option>42</option><option>43</option></select>
+      <button class="bolsa" id="agregar"><span class="tecla" aria-hidden="true">B</span>Agregar a la bolsa<span class="cuenta" id="cuenta" aria-label="En la bolsa">0</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="cerca"><div><h2>Acércate, aguanta la mirada</h2><div class="lentes">
+  <figure><div class="lente"><img src="img/detalle0.webp" alt="Malla tejida y cordones de cerca" loading="lazy"></div><figcaption><b>Malla de punto</b>Hilo fino con poros que dejan salir el calor.</figcaption></figure>
+  <figure><div class="lente"><img src="img/detalle1.webp" alt="Talón con refuerzo y tirador" loading="lazy"></div><figcaption><b>Talón firme</b>Refuerzo y tirador para calzarla sin desamarrar.</figcaption></figure>
+  <figure><div class="lente"><img src="img/detalle2.webp" alt="Punta y suela blanca vistas de cerca" loading="lazy"></div><figcaption><b>Punta curva</b>La suela sube y el paso sale solo.</figcaption></figure>
+</div></div></section>
+</main>
+<footer><p>Página de muestra: la marca, las medidas y los precios son de ejemplo.</p><p>Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender para esta página.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches,R=document.documentElement;
+const COLORES=[
+ {k:"arena",n:"Arena",p:289000,f:"Para trotar temprano en la arena: color claro que no guarda el calor."},
+ {k:"noche",n:"Noche",p:289000,f:"Azul profundo para correr cuando ya prendieron las luces de la calle."},
+ {k:"calle",n:"Calle",p:309000,f:"Gris carbón que aguanta el polvo de todos los días sin verse sucia."}];
+const precio=v=>"$"+v.toLocaleString("es-CO");
+const N=72,marcos={};let ang=9; // el ángulo se conserva al cambiar de color
+// carga: primero el color visible, del ángulo más cercano hacia afuera; luego los demás
+function llena(k){if(marcos[k])return;marcos[k]=[];const orden=[...Array(N).keys()].sort((a,b)=>Math.min(Math.abs(a-ang),N-Math.abs(a-ang))-Math.min(Math.abs(b-ang),N-Math.abs(b-ang)));
+  for(const i of orden){const im=new Image();im.decoding="async";im.onload=()=>im.decode().then(()=>im.listo=true,()=>im.listo=true);im.src=`img/${k}/${String(i).padStart(2,"0")}.webp`;marcos[k][i]=im}}
+const lienzos=[$("z0"),$("z1")].map(c=>({c,x:c.getContext("2d"),k:null,dib:-1}));
+// dibuja el ángulo pedido; si aún no está listo, el más cercano que ya cargó (nunca dos ángulos mezclados)
+function pinta(L,i){const m=marcos[L.k];if(!m)return;let j=i;for(let d=0;d<N/2;d++){const a=m[(i+d)%N],b=m[(i-d+N)%N];if(a&&a.listo){j=(i+d)%N;break}if(b&&b.listo){j=(i-d+N)%N;break}if(d===N/2-1)return}
+  if(L.dib===j+L.k)return;L.x.clearRect(0,0,1100,726);L.x.drawImage(m[j],0,0,1100,726);L.dib=j+L.k}
+
+// nombre gigante letra por letra: TROTE [zapatilla] COLOR
+const NOM=$("nombre");
+const letras=t=>[...t].map((c,i)=>`<span class="l"><span style="--i:${i}">${c}</span></span>`).join("");
+NOM.innerHTML=`<span class="pal" aria-hidden="true">${letras("TROTE")}</span><span class="hueco"></span><span class="pal" id="color" aria-hidden="true"></span>`;
+const pal2=$("color");
+function animaLetras(cont,entra,dur,paso,fn){const ls=[...cont.querySelectorAll(".l>span")];
+  ls.forEach((s,i)=>{const a=s.animate(entra?[{transform:"translateY(105%)"},{transform:"translateY(0)"}]:[{transform:"translateY(0)"},{transform:"translateY(105%)"}],{duration:quieto?0:dur,delay:quieto?0:i*paso,easing:entra?"cubic-bezier(.16,1,.3,1)":"cubic-bezier(.5,0,.75,0)",fill:"forwards"});if(i===ls.length-1&&fn)a.finished.then(fn)})}
+
+// selector con miniaturas y píldora que se desliza
+const riel=$("riel"),pild=$("pildora");
+COLORES.forEach((c,i)=>{const b=document.createElement("button");b.className="mini";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",`Color ${c.n}`);
+  b.innerHTML=`<img src="img/${c.k}/09.webp" width="1100" height="726" alt="" loading="lazy"><small>${c.n.toUpperCase()}</small>`;b.onclick=()=>{toco();ir(i)};riel.appendChild(b)});
+const minis=[...riel.querySelectorAll(".mini")];
+function movPildora(i,anim){const b=minis[i],x=b.offsetLeft-6,w=b.offsetWidth+12;const fin=`translateX(${x}px)`;
+  pild.style.width=w+"px";if(anim&&!quieto)pild.animate([{transform:pild.style.transform||fin},{transform:fin}],{duration:750,easing:"cubic-bezier(.16,1,.3,1)"});pild.style.transform=fin}
+
+// cambio de color
+let actual=0,ocupado=false,cola=null,frente=0,token=0;
+const textos=[...document.querySelectorAll(".t")];
+function pone(i){const c=COLORES[i];R.dataset.c=c.k;$("num").textContent=String(i+1).padStart(2,"0");$("mnombre").textContent=`Trote ${c.n}`;$("mtipo").textContent=`RUNNING · ${c.n.toUpperCase()}`;
+  $("precio").textContent=precio(c.p);$("frase").textContent=c.f;minis.forEach((m,j)=>m.setAttribute("aria-pressed",j===i));$("z0").setAttribute("aria-label",`Zapatilla Trote ${c.n} que gira sola. Arrastra para girarla`)}
+function ir(i,dir){i=(i+COLORES.length)%COLORES.length;if(i===actual)return;if(ocupado){cola=i;return}
+  ocupado=true;const yo=++token;dir=dir||(i>actual?1:-1);const viejo=lienzos[frente],nuevo=lienzos[1-frente];
+  llena(COLORES[i].k);nuevo.k=COLORES[i].k;nuevo.dib=-1;actual=i;movPildora(i,true);
+  const t=quieto?0:1;
+  viejo.c.animate([{transform:"translateX(0) rotate(0)",opacity:1},{transform:`translateX(${-dir*34}%) rotate(${-dir*7}deg)`,opacity:0}],{duration:380*t,easing:"cubic-bezier(.5,0,.75,0)",fill:"forwards"});
+  nuevo.c.animate([{transform:`translateX(${dir*34}%) rotate(${dir*7}deg)`,opacity:0},{transform:"translateX(0) rotate(0)",opacity:1}],{duration:820*t,delay:380*t,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
+  $("sombra").animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:1100*t});
+  textos.forEach(e=>e.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(-10px)",opacity:0}],{duration:260*t,fill:"forwards"}));
+  animaLetras(pal2,false,320,16,()=>{if(yo!==token)return;pal2.innerHTML=letras(COLORES[i].n.toUpperCase());animaLetras(pal2,true,820,34)});
+  setTimeout(()=>{pone(i);textos.forEach(e=>e.animate([{transform:"translateY(12px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:420*t,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}))},270*t);
+  frente=1-frente;viejo.c.removeAttribute("role");viejo.c.setAttribute("aria-hidden","true");nuevo.c.removeAttribute("aria-hidden");nuevo.c.setAttribute("role","img");
+  setTimeout(()=>{ocupado=false;if(cola!==null){const c=cola;cola=null;ir(c)}},1200*t)}
+$("ant").onclick=()=>{toco();ir(actual-1,-1)};$("sig").onclick=()=>{toco();ir(actual+1,1)};
+addEventListener("keydown",e=>{if(e.target.closest("select"))return;if(e.key==="ArrowRight"){toco();ir(actual+1,1)}else if(e.key==="ArrowLeft"){toco();ir(actual-1,-1)}});
+
+// rueda: un color por gesto mientras el escenario está arriba; al último color la página baja normal
+const ESC=$("escena"),escritorio=matchMedia("(min-width:821px) and (orientation:landscape)");
+let ultimoEv=0,ultimoPaso=0;
+addEventListener("wheel",e=>{if(!escritorio.matches||scrollY>2||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+  const dir=e.deltaY>0?1:-1;if((dir>0&&actual===COLORES.length-1)||(dir<0&&actual===0))return;
+  e.preventDefault();const ahora=performance.now(),nuevoGesto=ahora-ultimoEv>220;ultimoEv=ahora;
+  if((nuevoGesto&&ahora-ultimoPaso>450)||ahora-ultimoPaso>1200){ultimoPaso=ahora;toco();ir(actual+dir,dir)}},{passive:false});
+// deslizar con el dedo sobre la zapatilla cambia el color; arrastrar con el mouse la gira
+const zona=$("zona");let ini=null;
+zona.addEventListener("pointerdown",e=>{ini={x:e.clientX,y:e.clientY,a:giroBase,t:e.pointerType};if(e.pointerType==="mouse")zona.setPointerCapture(e.pointerId);toco()});
+zona.addEventListener("pointermove",e=>{if(!ini||ini.t!=="mouse")return;giroBase=ini.a+(e.clientX-ini.x)/9});
+zona.addEventListener("pointerup",e=>{if(ini&&ini.t!=="mouse"){const dx=e.clientX-ini.x;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.clientY-ini.y))ir(actual+(dx<0?1:-1),dx<0?1:-1)}ini=null});
+zona.addEventListener("pointercancel",()=>ini=null);
+
+// autoplay hasta el primer toque
+let auto=quieto?null:setInterval(()=>ir(actual+1,1),4200);function toco(){if(auto){clearInterval(auto);auto=null}}
+
+// agregar a la bolsa: una copia vuela hasta el botón
+let enBolsa=0,total=0;const META=400000;
+$("agregar").onclick=()=>{toco();const btn=$("agregar"),src=lienzos[frente].c,r=src.getBoundingClientRect(),d=btn.getBoundingClientRect();
+  enBolsa++;total+=COLORES[actual].p;
+  if(!quieto){const im=document.createElement("img");im.src=`img/${COLORES[actual].k}/${String(Math.round(((ang%N)+N)%N)%N).padStart(2,"0")}.webp`;im.className="vuela";im.alt="";document.body.appendChild(im);
+    const x0=r.left+r.width/2-90,y0=r.top+r.height/2-60,x1=d.left+d.width/2-90,y1=d.top-40;
+    im.animate([{transform:`translate(${x0}px,${y0}px) scale(1.4)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-120}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.2)`,opacity:.2}],{duration:950,easing:"cubic-bezier(.45,0,.25,1)"}).finished.then(()=>im.remove())}
+  setTimeout(()=>{$("cuenta").textContent=enBolsa;$("cuenta").animate([{transform:"scale(1.5)"},{transform:"scale(1)"}],{duration:quieto?0:400,easing:"cubic-bezier(.16,1,.3,1)"});
+    const f=Math.min(1,total/META);$("llenado").style.transform=`scaleX(${f})`;$("falta").textContent=f>=1?"Envío gratis":"Te faltan "+precio(META-total)},quieto?0:900)};
+
+// parallax hacia el cursor y flotación, en un solo bucle
+const capas=[...ESC.querySelectorAll(".capa")].map(e=>({e,p:+e.dataset.p}));
+let mx=0,my=0,sx=0,sy=0,giroBase=9,gv=9,previo=0;
+if(matchMedia("(hover:hover)").matches&&!quieto)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function cuadro(ms){const dt=Math.min(.05,(ms-previo)/1000);previo=ms;
+  if(!quieto&&!(ini&&ini.t==="mouse"))giroBase+=dt*9.6; // gira sola (48 grados por segundo) todo el tiempo, también al cambiar de color
+  sx+=(mx-sx)*.07;sy+=(my-sy)*.07;gv+=(giroBase+sx*9-gv)*(1-Math.exp(-dt*10));ang=gv;
+  const i=((Math.round(gv)%N)+N)%N;lienzos.forEach(L=>{if(L.k)pinta(L,i)});
+  if(escritorio.matches&&!quieto){for(const c of capas)if(c.p)c.e.style.translate=`${-sx*c.p*2}px ${-sy*c.p*2}px`;
+    const flo=Math.sin(ms/4200*Math.PI*2);
+    zona.style.transform=`translate3d(${sx*-14}px,${flo*10}px,0) rotateY(${sx*9}deg) rotateX(${-sy*5}deg)`;
+    $("sombra").style.transform=`scale(${1-flo*.06})`}
+  requestAnimationFrame(cuadro)}
+
+// arranque
+llena("arena");lienzos[0].k="arena";pone(0);pal2.innerHTML=letras("ARENA");
+requestAnimationFrame(()=>{movPildora(0,false);animaLetras(NOM,true,900,34);
+  if(!quieto){zona.animate([{transform:"translateY(-24%)",opacity:0},{transform:"translateY(3%)",opacity:1,offset:.7},{transform:"translateY(0)",opacity:1}],{duration:1500,easing:"cubic-bezier(.16,1,.3,1)"});
+    [...ESC.querySelectorAll(".panel,.selector,.abajo")].forEach((e,n)=>e.animate([{opacity:0,translate:"0 24px"},{opacity:1,translate:"0 0"}],{duration:900,delay:300+n*120,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}});
+setTimeout(()=>{COLORES.forEach(c=>llena(c.k))},3000);
+addEventListener("resize",()=>movPildora(actual,false));
+requestAnimationFrame(cuadro);
+}
+{// botón para volver a la página principal de Frank
+const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
+if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+}
+</script>
+</body>
+</html>
