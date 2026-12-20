@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz cumpleaños, Mateo</title>
+<meta name="claude:search" content="Página de muestra de un detalle virtual de cumpleaños: un pastel con velas encendidas que se apagan al tocarlas, confeti al apagar la última, un regalo que se abre con un mensaje y una cuenta de los años en días.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800;900&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--cielo:#1d1b4b;--noche:#141235;--crema:#fff7e8;--amarillo:#ffd166;--rosa:#ff7aa2;--menta:#7ae0c3;--azul:#7aa8ff;--tinta:#241f4a;--ease:cubic-bezier(.16,1,.3,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cielo);color:var(--crema);font:400 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}button{font:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s var(--ease)}
+.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
+.letras span{display:inline-block;transform:translate3d(0,60%,0) scale(.6);opacity:0;transition:transform .6s var(--pop),opacity .3s;transition-delay:calc(var(--i)*30ms)}
+.ver .letras span,.letras.ver span{transform:none;opacity:1}
+
+/* ---------- 1. el pastel ---------- */
+#pastel{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:clamp(70px,10svh,110px) max(5vw,18px) 5svh;overflow:hidden;background:radial-gradient(60% 50% at 50% 70%,#3a2f8a 0%,var(--cielo) 60%,var(--noche) 100%)}
+.estrellas{position:absolute;inset:0;pointer-events:none}
+.estrellas i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.4;animation:brilla 2.4s ease-in-out var(--r) infinite}
+@keyframes brilla{50%{opacity:1;transform:scale(1.6)}}
+.titulo{position:relative;text-align:center}
+.titulo small{display:block;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--amarillo);font-size:13px;margin-bottom:12px}
+.titulo h1{font-size:clamp(40px,min(8vw,11svh),104px)}
+.titulo h1 em{font-style:normal;color:var(--rosa)}
+.mesa{position:relative;align-self:center;width:min(78vw,420px,52svh)}
+.mesa svg{width:100%;height:auto;display:block;overflow:visible}
+.vela{cursor:pointer}
+.llama{transform-box:fill-box;transform-origin:50% 100%;animation:baila 1.1s ease-in-out infinite alternate;transition:opacity .25s,transform .35s var(--ease)}
+.vela:nth-child(2) .llama{animation-delay:-.4s}.vela:nth-child(3) .llama{animation-delay:-.8s}.vela:nth-child(4) .llama{animation-delay:-.2s}.vela:nth-child(5) .llama{animation-delay:-.6s}
+@keyframes baila{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.92,1.08) rotate(3deg)}}
+.apagada .llama{opacity:0;transform:scale(.2,.4) translateY(6px);animation:none}
+.humo{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.apagada .humo{animation:humo 1.4s var(--ease) forwards}
+@keyframes humo{0%{opacity:.7;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-36px) scale(1.4)}}
+.instruccion{position:relative;text-align:center;color:#cfc9ff;font-weight:700;min-height:28px;transition:opacity .3s}
+.instruccion b{color:var(--amarillo)}
+.otra{margin-top:12px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,transform .2s var(--ease)}
+.otra.si{opacity:1;pointer-events:auto}
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confeti i{position:absolute;left:var(--x);top:-20px;width:var(--w);height:calc(var(--w)*1.6);background:var(--c);border-radius:2px;animation:cae var(--d) cubic-bezier(.33,0,.67,1) var(--r) forwards}
+@keyframes cae{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--g))}}
+
+/* ---------- 2. el regalo ---------- */
+#regalo{position:relative;padding:clamp(80px,11vw,140px) max(5vw,18px);background:var(--crema);color:var(--tinta);text-align:center;border-radius:clamp(28px,5vw,60px) clamp(28px,5vw,60px) 0 0;margin-top:-36px}
+#regalo h2{font-size:clamp(36px,5.4vw,70px);margin-bottom:14px}
+#regalo>p{color:#6a6496;margin-bottom:clamp(150px,17vw,190px)}
+.caja{position:relative;width:min(64vw,260px);height:min(64vw,260px);margin:0 auto;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.caja .base{position:absolute;left:6%;right:6%;bottom:0;height:68%;border-radius:12px;background:var(--rosa);box-shadow:0 30px 40px -24px #ff7aa2}
+.caja .base::after,.caja .tapa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:var(--amarillo)}
+.caja .tapa{position:absolute;left:0;right:0;top:20%;height:20%;border-radius:10px;background:#ff5d8f;transition:transform .6s var(--pop);z-index:2}
+.caja .lazo{position:absolute;left:50%;top:6%;width:30%;height:16%;margin-left:-15%;z-index:3;transition:transform .6s var(--pop)}
+.caja .lazo::before,.caja .lazo::after{content:"";position:absolute;top:0;width:50%;height:100%;border:6px solid var(--amarillo);border-radius:50% 50% 10% 50%}
+.caja .lazo::before{left:0;transform:rotate(-20deg)}.caja .lazo::after{right:0;transform:rotate(20deg) scaleX(-1)}
+.caja .nota{position:absolute;left:14%;right:14%;bottom:20%;z-index:1;padding:16px 14px;border-radius:12px;background:#fff;box-shadow:0 14px 30px -16px #0006;font:800 18px/1.3 Rubik,sans-serif;color:var(--tinta);transform:translate3d(0,0,0) scale(.8);opacity:0;transition:transform .7s var(--ease) .15s,opacity .3s .15s}
+.caja.abierta .tapa{transform:translate3d(-30%,-120%,0) rotate(-24deg)}
+.caja.abierta .lazo{transform:translate3d(-60%,-170%,0) rotate(-30deg)}
+.caja.abierta .nota{transform:translate3d(0,-120%,0) scale(1);opacity:1;z-index:4}
+@media(hover:hover){.caja:not(.abierta):hover .tapa{transform:translate3d(0,-6px,0) rotate(-2deg)}}
+
+/* ---------- 3. la cuenta ---------- */
+#cuenta{padding:clamp(70px,10vw,130px) max(5vw,18px);background:var(--crema);color:var(--tinta)}
+.cifras{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.cifras{grid-template-columns:1fr}}
+.cifra{border-radius:24px;padding:28px 24px;background:#fff;border:1px solid #ece4f4;text-align:center;opacity:0;transform:translate3d(0,30px,0);transition:opacity .45s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n)*70ms)}
+.cifras.ver .cifra{opacity:1;transform:none}
+.cifra b{display:block;font:900 clamp(44px,5vw,64px)/1 Rubik,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
+.cifra span{display:block;margin-top:8px;color:#6a6496;font-weight:700}
+footer{background:var(--noche);color:#cfc9ff;padding:30px max(5vw,18px);display:grid;gap:8px;font-size:14px}
+</style>
+</head>
+<body>
+<a class="volver" id="volver" href="../index.html">← Mi página</a>
+<main>
+<section id="pastel" aria-label="El pastel">
+  <div class="estrellas" id="estrellas" aria-hidden="true"></div>
+  <div class="titulo"><small>Hoy es tu día</small><h1 class="letras" id="titulo" aria-label="Feliz cumpleaños, Mateo">Feliz cumpleaños, <em>Mateo</em></h1></div>
+  <div class="mesa">
+    <svg viewBox="0 0 320 300" role="img" aria-label="Pastel de tres pisos con cinco velas">
+      <ellipse cx="160" cy="282" rx="150" ry="14" fill="#0006"/>
+      <rect x="30" y="200" width="260" height="78" rx="14" fill="#ff7aa2"/><path d="M30 214q20 18 40 0t40 0 40 0 40 0 40 0 40 0 20 0v-6H30z" fill="#fff7e8"/>
+      <rect x="62" y="140" width="196" height="66" rx="12" fill="#7aa8ff"/><path d="M62 152q16 16 33 0t33 0 32 0 33 0 32 0 33 0v-6H62z" fill="#fff7e8"/>
+      <rect x="94" y="92" width="132" height="54" rx="10" fill="#7ae0c3"/><path d="M94 102q13 13 26 0t27 0 26 0 27 0 26 0v-5H94z" fill="#fff7e8"/>
+      <g id="velas">
+        <g class="vela" data-v="0"><rect x="108" y="58" width="9" height="36" rx="3" fill="#ffd166"/><ellipse class="humo" cx="112.5" cy="48" rx="7" ry="9" fill="#ffffff66"/><path class="llama" d="M112.5 34c6 8 7 13 3.5 17a5 5 0 01-7 0c-3.5-4-2.5-9 3.5-17z" fill="#ffb347"/></g>
+        <g class="vela" data-v="1"><rect x="132" y="54" width="9" height="40" rx="3" fill="#ff7aa2"/><ellipse class="humo" cx="136.5" cy="44" rx="7" ry="9" fill="#ffffff66"/><path class="llama" d="M136.5 30c6 8 7 13 3.5 17a5 5 0 01-7 0c-3.5-4-2.5-9 3.5-17z" fill="#ffb347"/></g>
+        <g class="vela" data-v="2"><rect x="156" y="50" width="9" height="44" rx="3" fill="#7aa8ff"/><ellipse class="humo" cx="160.5" cy="40" rx="7" ry="9" fill="#ffffff66"/><path class="llama" d="M160.5 26c6 8 7 13 3.5 17a5 5 0 01-7 0c-3.5-4-2.5-9 3.5-17z" fill="#ffb347"/></g>
+        <g class="vela" data-v="3"><rect x="180" y="54" width="9" height="40" rx="3" fill="#7ae0c3"/><ellipse class="humo" cx="184.5" cy="44" rx="7" ry="9" fill="#ffffff66"/><path class="llama" d="M184.5 30c6 8 7 13 3.5 17a5 5 0 01-7 0c-3.5-4-2.5-9 3.5-17z" fill="#ffb347"/></g>
+        <g class="vela" data-v="4"><rect x="204" y="58" width="9" height="36" rx="3" fill="#ffd166"/><ellipse class="humo" cx="208.5" cy="48" rx="7" ry="9" fill="#ffffff66"/><path class="llama" d="M208.5 34c6 8 7 13 3.5 17a5 5 0 01-7 0c-3.5-4-2.5-9 3.5-17z" fill="#ffb347"/></g>
+      </g>
+    </svg>
+  </div>
+  <div style="text-align:center"><p class="instruccion" id="instruccion" aria-live="polite">Toca cada llama para <b>apagar las velas</b> y pide un deseo.</p><button class="otra" id="otra">Encender otra vez</button></div>
+</section>
+
+<section id="regalo" aria-label="El regalo">
+  <h2 class="letras" id="t2" aria-label="Hay un regalo para ti">Hay un regalo para ti</h2>
+  <p>Tócalo para abrirlo.</p>
+  <button class="caja" id="caja" aria-label="Abrir el regalo"><span class="nota">Un fin de semana en la playa, los dos. Empaca el sábado.</span><span class="base"></span><span class="tapa"></span><span class="lazo"></span></button>
+</section>
+
+<section id="cuenta" aria-label="Tus años en números">
+  <div class="cifras" id="cifras">
+    <div class="cifra" style="--n:0;--c:#ff5d8f"><b data-a="25">0</b><span>años cumplidos</span></div>
+    <div class="cifra" style="--n:1;--c:#5b7cff"><b data-a="9131">0</b><span>días vividos</span></div>
+    <div class="cifra" style="--n:2;--c:#21b38c"><b data-a="25">0</b><span>pasteles con velas</span></div>
+  </div>
+</section>
+</main>
+<div class="confeti" id="confeti" aria-hidden="true"></div>
+<footer><p>Página de muestra: el nombre, la edad y el regalo son de ejemplo. Se cambian por los tuyos.</p><p>Todo está dibujado con código, sin fotos.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// letras que saltan, una por una
+function letras(el){const html=el.innerHTML;let i=0;const t=document.createElement("div");t.innerHTML=html;
+  const pasa=n=>n.nodeType===3?[...n.textContent].map(c=>c===" "?" ":`<span aria-hidden="true" style="--i:${i++}">${c}</span>`).join(""):`<${n.tagName.toLowerCase()}>${[...n.childNodes].map(pasa).join("")}</${n.tagName.toLowerCase()}>`;
+  el.innerHTML=[...t.childNodes].map(pasa).join("")}
+document.querySelectorAll(".letras").forEach(letras);
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target);if(e.target.id==="cifras")cuenta()}}),{rootMargin:"0px 0px -15% 0px"});
+[$("titulo"),$("t2"),$("cifras")].forEach(el=>quieto?(el.classList.add("ver"),el.id==="cifras"&&cuenta()):ver.observe(el));
+$("estrellas").innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(i*41)%100}%;top:${(i*29)%70}%;--r:${-(i%7)*.4}s"></i>`).join("");
+// velas: se apagan al tocarlas; con la última sale el confeti
+const velas=[...document.querySelectorAll(".vela")],ins=$("instruccion"),otra=$("otra"),C=["#ffd166","#ff7aa2","#7ae0c3","#7aa8ff","#ffffff"];
+function confeti(){if(quieto)return;const L=$("confeti"),f=document.createDocumentFragment();
+  for(let i=0;i<70;i++){const el=document.createElement("i");el.style.cssText=`--x:${(i*137)%100}vw;--w:${6+(i%4)*2}px;--c:${C[i%5]};--d:${1.8+(i%5)*.35}s;--r:${(i%10)*45}ms;--dx:${((i*53)%120)-60}px;--g:${(i%2?1:-1)*(360+(i%3)*180)}deg`;f.append(el)}
+  L.append(f);setTimeout(()=>L.replaceChildren(),4200)}
+velas.forEach(v=>v.addEventListener("click",()=>{if(v.classList.contains("apagada"))return;v.classList.add("apagada");
+  const quedan=velas.filter(x=>!x.classList.contains("apagada")).length;
+  if(quedan){ins.innerHTML=`Quedan <b>${quedan}</b> ${quedan===1?"vela":"velas"}.`}else{ins.innerHTML="<b>¡Deseo pedido!</b> Que se cumpla.";confeti();otra.classList.add("si")}}));
+otra.addEventListener("click",()=>{velas.forEach(v=>v.classList.remove("apagada"));otra.classList.remove("si");ins.innerHTML="Toca cada llama para <b>apagar las velas</b> y pide un deseo."});
+// regalo
+const caja=$("caja");caja.addEventListener("click",()=>{if(caja.classList.contains("abierta"))return;caja.classList.add("abierta");caja.setAttribute("aria-label","Regalo abierto");confeti()});
+// cifras que cuentan hasta su valor (900 ms, frena al final)
+function cuenta(){document.querySelectorAll(".cifra b").forEach(b=>{const a=+b.dataset.a,t0=performance.now(),fmt=n=>n.toLocaleString("es-CO");
+  if(quieto){b.textContent=fmt(a);return}const paso=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,4);b.textContent=fmt(Math.round(a*e));if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)})}
+}
+</script>
+<script>
+{// botón para volver a la página principal de Frank
+const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
+if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+}
+</script>
+</body>
+</html>
