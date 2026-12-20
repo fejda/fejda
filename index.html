@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>FEJDA, páginas web con movimiento</title>
-<meta name="claude:search" content="Página personal de un estudiante de Ingeniería de Sistemas que firma como FEJDA y hace páginas web con movimiento. Abre con el logo FEJDA en relieve 3D que se inclina con el mouse y el scroll; los modelos de ejemplo se agrupan por tipo: menús (un café y un restaurante de leña), páginas de muestra (zapatillas y gafas de sol), detalles virtuales (una carta de amor y una tarjeta de cumpleaños) y una página funcional (un sistema de tienda); en computador cada grupo pasa de lado. Cierra con un contacto por WhatsApp. Portafolio web vertical con parallax, en negro grafito, gris y naranja tomate.">
+<meta name="claude:search" content="Página personal de un estudiante de Ingeniería de Sistemas que firma como FEJDA y hace páginas web con movimiento. Abre con el logo FEJDA en relieve 3D que se inclina con el mouse y el scroll; los modelos de ejemplo se agrupan por tipo: menús (un café y un restaurante de leña), páginas de muestra (zapatillas y gafas de sol), detalles virtuales (una carta de amor, una tarjeta de cumpleaños y un ramo de flores hecho de puntitos) y una página funcional (un sistema de tienda); en computador cada grupo pasa de lado. Cierra con un contacto por WhatsApp. Portafolio web vertical con parallax, en negro grafito, gris y naranja tomate.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&family=Caprasimo&family=Yeseva+One&family=Unbounded:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Rubik:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&family=Caprasimo&family=Yeseva+One&family=Unbounded:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Rubik:wght@900&family=Instrument+Serif:ital@1&display=swap">
 <style>
 :root{color-scheme:dark;--grafito:#121316;--hondo:#0b0b0d;--panel:#1a1b1f;--linea:#ffffff17;--gris:#a3a7ad;--claro:#eef0ec;--tomate:#f2603c;--brasa:#a8300f;--boton:#c63a17;--borde:max(5vw,20px);--ancho:1320px;--curva:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
@@ -70,6 +70,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button{f
 .modelo .ventana .foto{top:auto;bottom:max(228px,30svh);width:min(78vw,40svh)}
 .modelo .nn .foto{width:min(70vw,38svh);bottom:max(250px,33svh)}
 .modelo .encino .foto,.modelo .ocaso .foto{width:min(86vw,46svh)}
+.modelo .ramo .foto{width:min(56vw,30svh)}
 .modelo .pie{padding:22px 18px 20px;background:linear-gradient(#0000,var(--sombra) 34%)}
 .modelo .pie p{font-size:16px}
 .modelo .boton{min-height:46px;font-size:14px}
@@ -85,6 +86,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button{f
 .ocaso{--bg:#170c1d;--ink:#fff1e4;--sombra:#170c1df5}.ocaso .fondo{background:radial-gradient(70% 60% at 50% 80%,#7a2a4e,#2c1430 55%,#170c1d)}.ocaso .nom{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.06em;color:#f08aa0}.ocaso .foto{bottom:18%}
 .amor{--bg:#5a1228;--ink:#fdf0ea;--sombra:#4a0f21f5}.amor .fondo{background:radial-gradient(70% 60% at 50% 55%,#8a1f3f,#5a1228 60%,#3d0b1b)}.amor .nom{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;color:#f6b8c4;letter-spacing:-.03em}.amor .foto{bottom:22%}
 .cumple{--bg:#1b1745;--ink:#fff7e8;--sombra:#16123af5}.cumple .fondo{background:radial-gradient(70% 60% at 50% 65%,#3a2f8a,#1b1745 65%)}.cumple .nom{font-family:Rubik,system-ui,sans-serif;font-weight:900;color:#ff7aa2;letter-spacing:-.04em}.cumple .foto{bottom:18%}
+.ramo{--bg:#1c0f1f;--ink:#fbeff2;--sombra:#140a16f5}.ramo .fondo{background:radial-gradient(70% 60% at 50% 50%,#3a1a36,#1c0f1f 62%,#0b0710)}.ramo .nom{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:#ff8fb3;letter-spacing:-.02em}.ramo .foto{bottom:14%}
 .nn{--bg:#14382f;--ink:#eef6f1;--sombra:#0e2a23f5}.nn .fondo{background:radial-gradient(70% 60% at 50% 35%,#1f5a49,#14382f 70%)}
 .nn .nom{font-family:Figtree,sans-serif;font-weight:800;letter-spacing:-.04em;color:#7fd3b4}
 .nn .foto{bottom:24%;width:min(46vw,64svh);border-radius:14px;box-shadow:0 0 0 1px #ffffff26,0 40px 70px -30px #000}
@@ -99,7 +101,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button{f
 .riel .pie{padding:28px 34px}
 .riel .nom{font-size:min(12vw,24svh);top:7svh}
 .riel .foto{width:min(38vw,58svh)}.riel .encino .foto{width:min(30vw,46svh);bottom:20%}
-.riel .amor .foto{width:min(25vw,38svh);bottom:30%}.riel .cumple .foto{width:min(21vw,34svh);bottom:22%}
+.riel .ramo .foto{width:min(18vw,34svh);left:76%;bottom:7%}.riel .amor .foto{width:min(25vw,38svh);bottom:30%}.riel .cumple .foto{width:min(21vw,34svh);bottom:22%}
 .riel .pie p{font-size:clamp(16px,1.3vw,20px)}
 .barra{position:absolute;left:19vw;right:19vw;bottom:4.5svh;height:2px;border-radius:2px;background:#ffffff1a;overflow:hidden}
 .barra i{position:absolute;inset:0;background:var(--tomate);transform-origin:left;transform:scaleX(0);will-change:transform}
@@ -170,7 +172,7 @@ footer{background:var(--hondo);color:var(--gris);padding:32px var(--borde);displ
 </section>
 
 <section id="modelos" aria-label="Modelos de ejemplo">
-  <div class="intro marco"><div><h2>Siete modelos, cuatro tipos</h2></div><p id="guia">Baja y cada uno crece hasta llenar la pantalla. Tócalo para abrir la página completa; dentro hay un botón para volver aquí.</p></div>
+  <div class="intro marco"><div><h2>Ocho modelos, cuatro tipos</h2></div><p id="guia">Baja y cada uno crece hasta llenar la pantalla. Tócalo para abrir la página completa; dentro hay un botón para volver aquí.</p></div>
   <div id="lista"></div>
 </section>
 
@@ -191,7 +193,7 @@ const LOGO="FEJDA";
 const GRUPOS=[
  {g:"menu",t:"Menús",b:"Cafés y restaurantes",d:"Cartas que se recorren: la taza o el horno cuentan la historia y los precios quedan a la mano."},
  {g:"muestra",t:"Páginas de muestra",b:"Productos que se lucen",d:"Para lucir un producto: gira, se acerca y se deja mirar por todos lados."},
- {g:"detalles",t:"Detalles virtuales",b:"Para regalar por un enlace",d:"Sorpresas de amor y de cumpleaños que se abren con un toque y se mandan por WhatsApp."},
+ {g:"detalles",t:"Detalles virtuales",b:"Para regalar por un enlace",d:"Sorpresas de amor, de cumpleaños y flores que se abren con un toque y se mandan por WhatsApp."},
  {g:"funcional",t:"Páginas funcionales",b:"Sistemas que trabajan",d:"Sistemas que ya funcionan, con usuarios, inventario y ventas de verdad."}];
 const MODELOS=[
  {g:"menu",k:"niebla",nombre:"Niebla",tipo:"Café",linea:"La cámara sube sobre la taza, entra en el café y termina en la carta con fotos.",foto:"img/taza.webp",w:760,h:608,alt:"Taza de café renderizada"},
@@ -200,6 +202,7 @@ const MODELOS=[
  {g:"muestra",k:"ocaso",nombre:"Ocaso",tipo:"Gafas de sol",linea:"Las gafas giran con el scroll, eliges el tono del lente y miras el atardecer a través de ellas.",foto:"ocaso/img/g07.webp",w:1100,h:726,alt:"Gafas de sol de marco plateado y lente espejado"},
  {g:"detalles",k:"amor",nombre:"Para ti",tipo:"Detalle de amor",linea:"Tocas el sobre, sale la carta y las tarjetas se voltean con lo que te gusta de esa persona.",foto:"img/sobre.webp",w:760,h:506,alt:"Sobre rosado con sello rojo"},
  {g:"detalles",k:"cumple",nombre:"Feliz día",tipo:"Detalle de cumpleaños",linea:"Apagas las velas con el dedo, cae el confeti y se abre un regalo con su mensaje.",foto:"img/pastel.webp",w:760,h:688,alt:"Pastel de tres pisos con cinco velas"},
+ {g:"detalles",k:"ramo",nombre:"Un ramo",tipo:"Ramo de flores",linea:"Una mariposa llega volando y arma el ramo punto por punto. Al bajar, la cámara se acerca a las flores.",foto:"img/ramo.webp",w:595,h:734,alt:"Ramo de lirios y rosas hecho de puntitos, con una mariposa azul"},
  {g:"funcional",k:"nn",nombre:"nn-tienda",tipo:"Sistema de tienda",linea:"Inventario, ventas y cierre de caja. Tiene usuarios de prueba para entrar y usarla.",foto:"img/nn-tienda.webp",w:710,h:395,alt:"Pantalla de ingreso de nn-tienda",url:"https://nn-tienda-beta.vercel.app"}];
 const CAPAS=[["Nos escribes","Por WhatsApp nos cuentas qué vendes y a quién le quieres llegar."],
  ["Eliges el modelo","Un menú, una página de muestra, una tienda funcional o algo nuevo."],

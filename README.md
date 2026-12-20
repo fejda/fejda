@@ -4,7 +4,7 @@ Página personal de Frank (FEJDA) con modelos de ejemplo de páginas web que se 
 
 - **Menús:** Niebla (café) y Encino (restaurante de leña).
 - **Páginas de muestra:** Trote (zapatillas) y Ocaso (gafas de sol).
-- **Detalles virtuales:** Para ti (carta de amor) y Feliz día (tarjeta de cumpleaños), dibujados con código, sin fotos.
+- **Detalles virtuales:** Para ti (carta de amor), Feliz día (tarjeta de cumpleaños) y Un ramo (ramo de flores hecho de puntitos), dibujados con código, sin fotos.
 - **Páginas funcionales:** nn-tienda, enlazada aparte.
 
 Es un sitio estático: abre `index.html` o publícalo con GitHub Pages desde la rama `main`, carpeta raíz.

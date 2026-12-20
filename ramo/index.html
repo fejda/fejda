@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un ramo para Valentina</title>
+<meta name="claude:search" content="Página de muestra de un detalle virtual: una mariposa llega volando y va armando, punto por punto, un ramo de lirios y rosas; al bajar, la cámara se acerca a las flores mientras aparecen frases, y al final hay una nota con dedicatoria.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;600&display=swap">
+<style>
+:root{--noche:#0b0710;--ciruela:#1c0f1f;--crema:#fbeff2;--rosa:#ff8fb3;--suave:#b79aa6;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--noche);color:var(--crema);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}button{font:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s var(--ease)}
+.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em .14em;margin:-.08em -.02em -.14em}
+.pal>span{display:inline-block;transform:translate3d(0,110%,0);transition:transform .7s var(--ease);transition-delay:calc(var(--i)*50ms + var(--base,0ms))}
+.ver .pal>span{transform:none}
+
+/* ---------- 1. el ramo (escena fijada mientras se baja) ---------- */
+#escena{position:relative;height:380vh;background:radial-gradient(80% 60% at 50% 45%,#2a1328 0%,var(--ciruela) 45%,var(--noche) 100%)}
+.pegado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.encabezado{position:absolute;left:0;right:0;top:clamp(70px,9svh,96px);text-align:center;padding:0 20px;pointer-events:none}
+.encabezado small{display:block;font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa);margin-bottom:10px}
+.encabezado h1{font-size:clamp(32px,5vw,60px)}
+.encabezado h1 em{color:var(--rosa)}
+#empezar{position:absolute;left:50%;bottom:max(24px,5svh);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;white-space:nowrap;border:1px solid #ffffff33;border-radius:99px;background:#ffffff14;color:var(--crema);font-weight:600;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .4s var(--ease),background .2s}
+#empezar i{font-style:normal;display:inline-block;animation:aletea 1.2s ease-in-out infinite alternate}
+@keyframes aletea{to{transform:scaleX(.6)}}
+#empezar.ido{opacity:0;pointer-events:none}
+@media(hover:hover){#empezar:hover{background:#ffffff24}}
+.pista{position:absolute;left:0;right:0;bottom:max(28px,6svh);text-align:center;color:var(--suave);font-size:15px;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.pista.ver{opacity:var(--o,1)}
+.velo{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0b071000,#0b0710d9 55%,#0b0710f2);opacity:0;pointer-events:none}
+@media(min-width:900px){.velo{left:auto;top:0;height:auto;width:42%;background:linear-gradient(90deg,#0b071000,#0b0710d9 45%,#0b0710f2)}}
+.frase{position:absolute;left:0;right:0;bottom:max(70px,11svh);padding:0 22px;text-align:center;font:italic 400 clamp(26px,4.2vw,46px)/1.1 "Instrument Serif",serif;text-shadow:0 2px 18px #000,0 0 40px #000c;opacity:0;pointer-events:none;will-change:transform,opacity}
+@media(min-width:900px){
+  .encabezado{left:6vw;right:auto;top:50%;transform:translateY(-60%);width:28vw;text-align:left;padding:0}
+  .encabezado h1{font-size:clamp(40px,4.4vw,64px)}
+  #empezar{left:6vw;transform:none;bottom:auto;top:calc(50% + 70px)}
+  .frase{left:auto;right:6vw;bottom:auto;top:44%;width:27vw;padding:0;text-align:left}
+  .pista{left:6vw;right:auto;bottom:auto;top:calc(50% + 84px);text-align:left}
+}
+
+/* ---------- 2. la nota ---------- */
+#nota{position:relative;padding:clamp(90px,12vw,150px) max(6vw,20px);background:var(--crema);color:#2a1424;border-radius:clamp(28px,5vw,60px) clamp(28px,5vw,60px) 0 0;margin-top:-40px}
+.hoja{max-width:640px;margin:0 auto}
+.hoja small{display:block;font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b0476d;margin-bottom:16px}
+.hoja h2{font-size:clamp(44px,7vw,84px);margin-bottom:26px}
+.hoja p{font-size:clamp(17px,1.5vw,19px);color:#5b3b4c;margin-bottom:16px;opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n)*90ms + 200ms)}
+.hoja.ver p{opacity:1;transform:none}
+.hoja .firma{font:italic 400 clamp(26px,3vw,34px)/1.2 "Instrument Serif",serif;color:#b0476d;margin-top:22px}
+#otra{margin-top:34px;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:#2a1424;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 14px 30px -16px #2a1424;transition:transform .2s var(--ease)}
+#otra:active{transform:scale(.97)}@media(hover:hover){#otra:hover{transform:translateY(-2px)}}
+footer{background:#120a14;color:#bfa6b4;padding:34px max(6vw,20px) 44px;font-size:14px}
+footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<a class="volver" id="volver" href="../index.html">← Mi página</a>
+<section id="escena" aria-label="Un ramo que se arma">
+  <div class="pegado">
+    <canvas id="lienzo" role="img" aria-label="Un ramo de lirios rosados y rosas, envuelto en papel rosa con un moño, hecho de puntitos de luz. Una mariposa azul se posa encima."></canvas>
+    <div class="encabezado" id="encabezado"><small>Para Valentina</small><h1>Un ramo que <em>no se marchita</em></h1></div>
+    <button id="empezar" type="button"><i aria-hidden="true">🦋</i> Toca para que llegue la mariposa</button>
+    <p class="pista" id="pista" aria-hidden="true">Pasa el dedo por las flores y baja despacio</p>
+    <div class="velo" id="velo"></div>
+    <p class="frase" data-a=".2" data-b=".4">Una rosa por cada vez que me hiciste reír.</p>
+    <p class="frase" data-a=".42" data-b=".62">Un lirio por cada plan que salió mal y aun así fue bonito.</p>
+    <p class="frase" data-a=".72" data-b="1.2">Y una mariposa que decidió quedarse.</p>
+  </div>
+</section>
+<section id="nota" aria-label="La nota">
+  <div class="hoja" id="hoja">
+    <small>Una nota con el ramo</small>
+    <h2 class="revela" id="t2">Para ti, Valentina</h2>
+    <p style="--n:0">No sabía qué flores te gustaban más, así que te traje de las dos. Estas no hay que regarlas ni cambiarles el agua.</p>
+    <p style="--n:1">Cada vez que abras este enlace, la mariposa vuelve a armarlas para ti.</p>
+    <p class="firma" style="--n:2">Con cariño, Tomás</p>
+    <button id="otra" type="button">Armar el ramo otra vez</button>
+  </div>
+</section>
+<footer><p>Página de muestra: los nombres y los textos son de ejemplo. Se cambian por los tuyos.</p><p>Todo está dibujado con código, sin fotos.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=v=>v*v*(3-2*v),tramo=(v,a,b)=>suave(lim((v-a)/(b-a)));
+function partir(el){const t=el.textContent.trim();el.setAttribute("aria-label",t);el.innerHTML=t.split(/\s+/).map((p,i)=>`<span class="pal" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(" ")}
+document.querySelectorAll(".revela").forEach(partir);
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});
+[$("t2"),$("hoja")].forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
+
+// ---------- 1. dibujar el ramo una vez, en un lienzo oculto ----------
+const DW=600,DH=760;
+function azar(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ramo(){
+  const c=document.createElement("canvas");c.width=DW;c.height=DH;const g=c.getContext("2d"),r=azar(7);
+  const elipse=(x,y,rx,ry,a,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,Math.PI*2);g.fillStyle=col;g.fill()};
+  // papel de atrás, en abanico
+  g.beginPath();g.moveTo(92,335);g.quadraticCurveTo(300,150,508,335);g.lineTo(348,640);g.lineTo(252,640);g.closePath();g.fillStyle="#cf8597";g.fill();
+  // base verde de la copa
+  elipse(300,318,196,140,0,"#1e3526");
+  // hojas alrededor
+  for(let i=0;i<11;i++){const a=Math.PI*(1.02+i*0.098),x=300+Math.cos(a)*188,y=322+Math.sin(a)*128;
+    elipse(x,y,46,13,a,i%2?"#2f6b3f":"#3d8550");g.strokeStyle="#1b4527";g.lineWidth=2;g.beginPath();g.moveTo(x-Math.cos(a)*40,y-Math.sin(a)*40);g.lineTo(x+Math.cos(a)*40,y+Math.sin(a)*40);g.stroke()}
+  for(const[x,y,a]of[[118,372,2.7],[482,372,.45],[150,410,2.4],[450,410,.7]])elipse(x,y,40,12,a,"#2f6b3f");
+  // puntos repartidos dentro de la copa, sin chocar
+  const sitios=(n,rx,ry,sep)=>{const p=[];for(let k=0;k<4000&&p.length<n;k++){const x=300+(r()*2-1)*rx,y=316+(r()*2-1)*ry;
+    if(((x-300)/rx)**2+((y-316)/ry)**2>1)continue;if(p.every(q=>(q[0]-x)**2+(q[1]-y)**2>sep*sep))p.push([x,y])}return p};
+  // rosas
+  const RC=[["#c56a76","#8e3a4a"],["#e3a7a4","#b46a6c"],["#dcc6a6","#a88a68"],["#b9525f","#7c2a39"]];
+  for(const[x,y]of sitios(14,170,114,54)){const R=30+r()*11,[cl,os]=RC[Math.floor(r()*RC.length)],a0=r()*6;
+    elipse(x,y,R,R*.94,0,os);elipse(x,y,R*.9,R*.84,0,cl);
+    g.strokeStyle=os;g.lineCap="round";for(let j=0;j<4;j++){g.lineWidth=4-j*.6;g.beginPath();g.arc(x,y,R*(.78-j*.18),a0+j*1.7,a0+j*1.7+3.6);g.stroke()}
+    elipse(x,y,R*.16,R*.16,0,os)}
+  // lirios
+  const petalo=(L,w)=>{g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w,L*.45,0,L);g.quadraticCurveTo(-w,L*.45,0,0);g.fill()};
+  for(const[x,y]of sitios(8,170,118,88)){const rot=r()*6,s=1.05+r()*.3;g.save();g.translate(x,y);g.scale(s,s);
+    for(let k=0;k<6;k++){g.save();g.rotate(rot+k*Math.PI/3+(k%2)*.12);
+      g.fillStyle="#ffd0e0";petalo(64,18);g.fillStyle="#e2407c";petalo(57,12);g.fillStyle="#ff9cc0";petalo(40,3);
+      g.fillStyle="#8d1444";for(let d=0;d<5;d++){g.beginPath();g.arc((r()-.5)*10,16+r()*22,1.9,0,7);g.fill()}g.restore()}
+    g.fillStyle="#eef2c9";g.beginPath();g.arc(0,0,8,0,7);g.fill();
+    for(let k=0;k<6;k++){const a=rot+k*1.05+.5;g.strokeStyle="#d8e4ad";g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*28,Math.sin(a)*28);g.stroke();elipse(Math.cos(a)*30,Math.sin(a)*30,6,2.6,a+1.57,"#c4541a")}
+    g.restore()}
+  // papel de adelante, con pliegues
+  g.beginPath();g.moveTo(148,414);g.lineTo(452,414);g.lineTo(338,660);g.lineTo(262,660);g.closePath();g.fillStyle="#efaebd";g.fill();
+  g.fillStyle="#e39cad";g.beginPath();g.moveTo(222,414);g.lineTo(300,414);g.lineTo(286,660);g.lineTo(262,660);g.fill();
+  g.fillStyle="#d48496";g.beginPath();g.moveTo(376,414);g.lineTo(452,414);g.lineTo(338,660);g.lineTo(318,660);g.fill();
+  g.fillStyle="#f8c6d1";for(let x=154;x<450;x+=22){g.beginPath();g.arc(x+11,416,11,Math.PI,0);g.fill()}
+  // tallos
+  g.strokeStyle="#5d8a4b";g.lineWidth=6;for(const d of[-14,-4,6,16]){g.beginPath();g.moveTo(300+d,650);g.lineTo(300+d*1.6,716);g.stroke()}
+  // cinta y moño
+  g.fillStyle="#fff1e8";g.fillRect(232,586,136,20);
+  g.strokeStyle="#e8cfc5";g.lineWidth=3;for(const[x,a]of[[272,-.35],[328,.35]]){g.beginPath();g.ellipse(x,594,28,15,a,0,7);g.fillStyle="#fff1e8";g.fill();g.stroke()}
+  g.fillStyle="#fff1e8";g.beginPath();g.moveTo(292,600);g.lineTo(276,654);g.lineTo(288,650);g.lineTo(298,604);g.fill();g.beginPath();g.moveTo(308,600);g.lineTo(326,656);g.lineTo(314,652);g.lineTo(302,604);g.fill();
+  elipse(300,596,11,10,0,"#f4dfd4");
+  return g.getImageData(0,0,DW,DH).data;
+}
+
+// ---------- 2. convertir el dibujo en puntitos ----------
+const cv=$("lienzo"),cx=cv.getContext("2d");
+let PASO=5,N=0,tx,ty,sx,sy,del,cur,ox,oy,vx,vy,cajas=[],brillos=[];
+const RUTA=[[-80,560],[90,120],[560,560],[352,186]];
+const bez=u=>{const m=1-u,a=m*m*m,b=3*m*m*u,c=3*m*u*u,d=u*u*u;return[a*RUTA[0][0]+b*RUTA[1][0]+c*RUTA[2][0]+d*RUTA[3][0],a*RUTA[0][1]+b*RUTA[1][1]+c*RUTA[2][1]+d*RUTA[3][1]]};
+const VUELO=2.6,DUR=1.1;
+function puntos(){
+  const px=ramo(),r=azar(3),L=[],mapa=new Map();
+  for(let y=PASO/2|0;y<DH;y+=PASO)for(let x=PASO/2|0;x<DW;x+=PASO){const k=(y*DW+x)*4;if(px[k+3]<128)continue;
+    const q=v=>Math.min(255,(v>>4<<4)+8),col=`rgb(${q(px[k])},${q(px[k+1])},${q(px[k+2])})`;L.push([x,y,col])}
+  N=L.length;tx=new Float32Array(N);ty=new Float32Array(N);sx=new Float32Array(N);sy=new Float32Array(N);del=new Float32Array(N);cur=new Float32Array(N);
+  ox=new Float32Array(N);oy=new Float32Array(N);vx=new Float32Array(N);vy=new Float32Array(N);
+  L.forEach(([x,y,col],i)=>{tx[i]=x;ty[i]=y;
+    // primero el papel de abajo, al final las flores de arriba
+    const d=.25+2.3*(1-y/DH)**1.15+r()*.35;del[i]=d;const[bx,by]=bez(lim(d/VUELO));sx[i]=bx+(r()-.5)*60;sy[i]=by+(r()-.5)*60;cur[i]=(r()-.5)*80;
+    if(!mapa.has(col))mapa.set(col,[]);mapa.get(col).push(i)});
+  cajas=[...mapa].map(([c,ix])=>({c,ix:Int32Array.from(ix)}));
+  brillos=Array.from({length:70},()=>({i:Math.floor(r()*N),f:r()*6.3,v:1.2+r()*1.6}));
+}
+puntos();
+const FIN=Math.max(...del)+DUR;
+
+// ---------- 3. tamaño y cámara ----------
+let W=0,H=0,DPR=1,K=1,OX=0,OY=0,A=1,BX=0,BY=0;
+function tam(){const w=innerWidth,h=document.documentElement.clientHeight;if(w===W&&Math.abs(h-H)<120)return;W=w;H=h;
+  DPR=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const pc=W>=900;K=pc?Math.min(W*.42/DW,H*.86/DH):Math.min(W*1.02/DW,H*.68/DH);
+  OX=pc?W*.52-DW*K/2:(W-DW*K)/2;OY=pc?(H-DH*K)/2+H*.02:H*.19+(H*.68-DH*K)/2;
+  }
+tam();addEventListener("resize",tam);
+
+// ---------- 4. la mariposa ----------
+const polvo=[];
+function mariposa(x,y,ang,t,vuela){
+  const ab=vuela?Math.abs(Math.cos(t*16)):.55+.45*Math.abs(Math.cos(t*3.2));
+  cx.save();cx.translate(x,y);cx.rotate(ang);
+  for(const s of[-1,1]){cx.save();cx.scale(s*ab,1);
+    cx.fillStyle="#2f7dea";cx.beginPath();cx.ellipse(13,-9,15,12,-.5,0,7);cx.fill();
+    cx.fillStyle="#5fb4ff";cx.beginPath();cx.ellipse(13,-9,9,7,-.5,0,7);cx.fill();
+    cx.fillStyle="#1f5bc4";cx.beginPath();cx.ellipse(10,9,10,8,.5,0,7);cx.fill();
+    cx.fillStyle="#fff";cx.beginPath();cx.arc(22,-14,1.8,0,7);cx.fill();cx.restore()}
+  cx.fillStyle="#1a1020";cx.beginPath();cx.ellipse(0,0,2.6,13,0,0,7);cx.fill();
+  cx.strokeStyle="#1a1020";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(0,-12);cx.lineTo(-5,-20);cx.moveTo(0,-12);cx.lineTo(5,-20);cx.stroke();
+  cx.restore()}
+
+// ---------- 5. tocar y mover el dedo ----------
+let t0=null,pAct=0,PX=-999,PY=-999,mov=false;
+function empieza(){if(t0!==null)return;t0=performance.now()-(quieto?FIN*1000:0);$("empezar").classList.add("ido");
+  setTimeout(()=>$("pista").classList.add("ver"),quieto?0:FIN*1000)}
+$("empezar").addEventListener("click",empieza);
+setTimeout(empieza,quieto?0:2600);
+const toca=e=>{if(t0===null)return;PX=(e.clientX-BX)/A;PY=(e.clientY-BY)/A;pAct=performance.now()};
+cv.addEventListener("pointermove",toca,{passive:true});cv.addEventListener("pointerdown",toca,{passive:true});
+$("otra").addEventListener("click",()=>{scrollTo({top:0,behavior:quieto?"auto":"smooth"});setTimeout(()=>{t0=null;ox.fill(0);oy.fill(0);vx.fill(0);vy.fill(0);$("pista").classList.remove("ver");empieza()},quieto?0:700)});
+
+// ---------- 6. cada cuadro ----------
+const E=$("escena"),enc=$("encabezado"),pista=$("pista"),velo=$("velo"),frases=[...document.querySelectorAll(".frase")].map(f=>({f,a:+f.dataset.a,b:+f.dataset.b}));
+let visible=true,Y=NaN,previo=0;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:"100px"}).observe(E);
+function cuadro(ms){requestAnimationFrame(cuadro);if(!visible)return;
+  const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
+  if(Number.isNaN(Y)||quieto)Y=meta;else Y+=(meta-Y)*(1-Math.exp(-dt*10));
+  const p=lim((Y-E.offsetTop)/(E.offsetHeight-H)),t=t0===null?-1:(ms-t0)/1000;
+  // la cámara se acerca a las flores y vuelve a alejarse
+  const z=1+1.5*tramo(p,.12,.4)*(1-tramo(p,.62,.88)),fx=300+40*tramo(p,.12,.4)*(1-tramo(p,.62,.88)),fy=300;
+  A=K*z;BX=OX+300*K-fx*A;BY=OY+fy*K-fy*A;
+  enc.style.opacity=1-tramo(p,.04,.16);velo.style.opacity=tramo(p,.14,.22)*(1-tramo(p,.92,1));pista.style.setProperty("--o",1-tramo(p,.08,.15));
+  for(const o of frases){const v=tramo(p,o.a,o.a+.06)*(1-tramo(p,o.b-.06,o.b));o.f.style.opacity=v;o.f.style.transform=`translate3d(0,${(1-v)*18}px,0)`}
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+  if(t<0)return;
+  cx.setTransform(DPR*A,0,0,DPR*A,DPR*BX,DPR*BY);
+  // el dedo empuja los puntitos y vuelven con un resorte
+  const listo=t>FIN,act=listo&&ms-pAct<120;
+  if(act||mov){mov=false;const R=56,R2=R*R;
+    for(let i=0;i<N;i++){let fx2=-ox[i]*.07,fy2=-oy[i]*.07;
+      if(act){const dx=tx[i]+ox[i]-PX,dy=ty[i]+oy[i]-PY,d2=dx*dx+dy*dy;if(d2<R2){const d=Math.sqrt(d2)||1,f=(1-d/R)*2.4;fx2+=dx/d*f;fy2+=dy/d*f}}
+      vx[i]=(vx[i]+fx2)*.8;vy[i]=(vy[i]+fy2)*.8;ox[i]+=vx[i];oy[i]+=vy[i];
+      if(!mov&&(Math.abs(ox[i])>.05||Math.abs(oy[i])>.05||Math.abs(vx[i])>.05))mov=true}}
+  const sz=PASO*.86,h2=sz/2;
+  for(const b of cajas){cx.fillStyle=b.c;const ix=b.ix;
+    for(let j=0;j<ix.length;j++){const i=ix[j],lt=(t-del[i])/DUR;if(lt<=0)continue;let x,y;
+      if(lt>=1){x=tx[i];y=ty[i]}else{const e=1-Math.pow(2,-10*lt),c=Math.sin(lt*Math.PI)*cur[i];x=sx[i]+(tx[i]-sx[i])*e+c;y=sy[i]+(ty[i]-sy[i])*e}
+      cx.fillRect(x+ox[i]-h2,y+oy[i]-h2,sz,sz)}}
+  // brillitos sobre el ramo ya armado
+  if(listo){cx.fillStyle="#fff";for(const s of brillos){const a=Math.max(0,Math.sin(t*s.v+s.f))**6;if(a<.02)continue;cx.globalAlpha=a;const w=sz*.8;cx.fillRect(tx[s.i]+ox[s.i]-w/2,ty[s.i]+oy[s.i]-w/2,w,w)}cx.globalAlpha=1}
+  // la mariposa: vuela por la ruta soltando polvo y se posa arriba del ramo
+  const u=lim(t/VUELO),ue=u<.5?2*u*u:1-(-2*u+2)**2/2,[mx,my]=bez(ue);let ang=0;
+  if(u<1){const[nx,ny]=bez(Math.min(1,ue+.02));ang=Math.atan2(ny-my,nx-mx)+Math.PI/2;
+    if(!quieto&&polvo.length<140)for(let k=0;k<2;k++)polvo.push({x:mx+(Math.random()-.5)*14,y:my+(Math.random()-.5)*14,v:(Math.random()-.5)*20,n:0,c:k?"#9fd3ff":"#ffc2d6"})}
+  for(let k=polvo.length-1;k>=0;k--){const d=polvo[k];d.n+=dt;if(d.n>.9){polvo.splice(k,1);continue}d.x+=d.v*dt;d.y+=24*dt;cx.globalAlpha=1-d.n/.9;cx.fillStyle=d.c;cx.fillRect(d.x-2,d.y-2,4,4)}
+  cx.globalAlpha=1;
+  const bob=u<1?0:Math.sin(t*1.6)*3;mariposa(mx,my+bob,u<1?ang:.25,t,u<1);
+}
+requestAnimationFrame(cuadro);
+}
+</script>
+<script>
+{// botón para volver a la página principal de Frank
+const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
+if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+}
+</script>
+</body>
+</html>
