@@ -3,207 +3,165 @@
 <head>
 <meta charset="utf-8">
 <title>Ocaso, gafas de sol</title>
-<meta name="claude:search" content="Página de muestra de una tienda de gafas de sol. Las gafas giran con el scroll sobre un atardecer, cambias el tono del lente y todo se tiñe, y luego miras a través de los lentes una foto de palmeras que sigue al mouse.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1B2350">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
-<link rel="preload" as="image" href="img/g00.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Sora:wght@400;600&display=swap">
 <style>
-:root{--noche:#0F1435;--ciruela:#262A63;--crema:#FFEBDD;--suave:#C9C6E3;--tono:#f08aa0;--giro:0deg;--curva:cubic-bezier(.16,1,.3,1)}
-:root[data-t="ambar"]{--tono:#ffb35c}:root[data-t="mar"]{--tono:#7cc4ff}:root[data-t="bosque"]{--tono:#8fd6a4}
-@property --tono{syntax:"<color>";inherits:true;initial-value:#f08aa0}
-:root{transition:--tono .9s var(--curva)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--noche);color:var(--crema);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Syne,system-ui,sans-serif;font-weight:800;line-height:.92;margin:0;letter-spacing:-.035em;text-wrap:balance}
-p{margin:0}img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit}
-:focus-visible{outline:3px solid var(--tono);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s cubic-bezier(.2,.8,.3,1)}
-.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
-.marca{position:fixed;z-index:30;right:max(4vw,16px);top:14px;min-height:44px;display:flex;align-items:center;font:800 24px/1 Syne,sans-serif;letter-spacing:-.04em}
-.marca i{width:10px;height:10px;border-radius:50%;background:var(--tono);margin-right:8px}
-.boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--tono);color:var(--noche);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .25s var(--curva),box-shadow .25s}
-.boton:active{transform:scale(.97)}@media(hover:hover){.boton:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px #000a}}
-.pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .14em;margin:-.06em -.02em -.14em}
-.pal>span{display:inline-block;transform:translate3d(0,110%,0);transition:transform .7s var(--curva);transition-delay:calc(var(--i)*45ms)}
-.ver .pal>span{transform:none}
-
-/* ---------- 1. portada: las gafas giran con el scroll ---------- */
-#portada{position:relative;height:360vh}
-#portada .fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(80% 70% at 50% 100%,color-mix(in srgb,var(--tono) 38%,#3a1530) 0%,var(--ciruela) 45%,var(--noche) 100%)}
-.sol{position:absolute;left:50%;top:58%;width:min(62vw,78svh);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tono) 70%,#fff4) 0%,color-mix(in srgb,var(--tono) 30%,#0000) 60%,#0000 100%);transform:translate3d(-50%,-50%,0);opacity:.8;will-change:transform}
-.nombre{position:absolute;left:0;right:0;top:50%;text-align:center;font:800 min(31vw,300px)/.8 Syne,sans-serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--crema) 55%,#0000);transform:translate3d(0,-62%,0);white-space:nowrap;user-select:none;will-change:transform}
-.nombre span{display:inline-block;transform:translate3d(0,40%,0);opacity:0;transition:transform .9s var(--curva),opacity .5s;transition-delay:calc(var(--i)*70ms)}
-.listo .nombre span{transform:none;opacity:1}
-#escena{position:absolute;left:58%;top:50%;width:min(72vw,100svh);aspect-ratio:1100/726;transform:translate3d(-50%,-50%,0);will-change:transform}
-#escena canvas{width:100%;height:100%;display:block}
-.sombra{position:absolute;left:24%;right:24%;bottom:14%;height:8%;border-radius:50%;background:radial-gradient(closest-side,#0009,#0000);transform:translate3d(0,0,0)}
-.entrada{position:absolute;z-index:2;left:max(5vw,18px);bottom:7svh;width:min(400px,84vw)}
-.entrada h1{font-size:clamp(34px,4.4vw,62px);margin-bottom:12px}
-.entrada p{color:var(--suave)}
-.tonos{position:absolute;right:max(5vw,18px);bottom:7svh;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.tonos small{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--suave)}
-.fichas{position:relative;display:flex;gap:6px;padding:6px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1f;backdrop-filter:blur(8px)}
-.ficha{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border:0;border-radius:99px;background:none;color:var(--crema);font-weight:600;cursor:pointer;transition:color .4s}
-.ficha i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff3 inset}
-.ficha[aria-pressed="true"]{color:var(--noche)}
-.pildora{position:absolute;z-index:0;top:6px;left:0;height:44px;border-radius:99px;background:var(--crema);transition:transform .55s var(--curva),width .55s var(--curva)}
-.nota{position:absolute;width:min(270px,40vw);opacity:0;transform:translate3d(0,24px,0);transition:opacity .6s,transform .8s var(--curva)}
-.nota.si{opacity:1;transform:none}
-.nota b{display:block;font:800 13px/1 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tono);margin-bottom:8px}
-.nota p{font-size:17px;line-height:1.45}
-.nota::before{content:"";display:block;width:44px;height:2px;background:var(--tono);margin-bottom:14px}
-.n1{left:max(6vw,18px);top:20svh}.n2{right:max(6vw,18px);top:24svh;text-align:right}.n2::before{margin-left:auto}.n3{left:max(6vw,18px);top:20svh}
-.pista{position:absolute;left:50%;bottom:2.4svh;transform:translateX(-50%);width:120px;height:3px;border-radius:3px;background:#ffffff26;overflow:hidden}
-.pista i{display:block;height:100%;background:var(--tono);transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:760px){#escena{left:50%;width:104vw;top:46%}.nombre{top:31%;font-size:27vw}.entrada{bottom:auto;top:66svh}.entrada h1{font-size:34px}.tonos{left:max(5vw,18px);right:auto;align-items:flex-start;bottom:3svh}.ficha span{display:none}.ficha{padding:0 10px}.nota{width:min(240px,60vw)}.n1,.n3{top:11svh}.n2{top:11svh}.nombre{top:36%}.entrada p{display:none}}
-
-/* ---------- 2. a través del lente ---------- */
-#lente{position:relative;height:100vh;height:100svh;overflow:hidden;cursor:none;touch-action:pan-y;background:#e9d8c8}
-#lente .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.3) brightness(1.45) contrast(.7);transform:scale(1.04)}
-#lente .velo{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,#fff6,#fff0)}
-.par{position:absolute;left:0;top:0;width:min(46vw,560px);aspect-ratio:2.25;will-change:transform;pointer-events:none}
+:root{--tono:#F08AA0;--crema:#FFF1E6;--tinta:#1B1430;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px)}
+:root[data-t="ambar"]{--tono:#FFB35C}:root[data-t="mar"]{--tono:#7CC4FF}:root[data-t="bosque"]{--tono:#8FD6A4}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{background:#1B2350;color:var(--crema);font:400 clamp(15px,1.1vw,18px)/1.55 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--tono);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+/* cielo fijo: seis capas que se cruzan según la hora */
+.cielo{position:fixed;inset:0}
+.cielo i{position:absolute;inset:0;opacity:0}
+.sol{position:fixed;left:62%;top:0;width:min(34vw,52svh);aspect-ratio:1;margin-left:calc(min(34vw,52svh)/-2);border-radius:50%;background:radial-gradient(closest-side,#FFF4D6,#FFC27A 55%,#FF8A5B00 100%);filter:blur(2px);will-change:transform;opacity:.9}
+.horizonte{position:fixed;left:0;right:0;bottom:0;height:24svh;background:linear-gradient(#0000,#140F2Acc);pointer-events:none}
+/* el carrete horizontal */
+.carrete{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.carrete::-webkit-scrollbar{display:none}
+.hora{flex:none;width:100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:grid;align-content:center;padding:90px var(--pad) 110px}
+.texto{max-width:min(500px,42vw);position:relative;z-index:3}
+.hora h1{font-size:min(15vw,24svh)}
+.hora h2{font-size:clamp(34px,4.2vw,72px)}
+.hora p{margin-top:16px;max-width:24em;color:#FFE4D3}
+.etiqueta{display:inline-block;font:500 13px/1 Unbounded,sans-serif;letter-spacing:.04em;padding:8px 12px;border-radius:99px;background:#FFF1E61f;border:1px solid #FFF1E640;margin-bottom:18px}
+.texto>*{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.hora.activa .texto>*{opacity:1;transform:none}
+.hora.activa .texto>*:nth-child(2){transition-delay:.06s}.hora.activa .texto>*:nth-child(3){transition-delay:.12s}.hora.activa .texto>*:nth-child(4){transition-delay:.18s}
+/* gafas fijas que giran con el paso de las horas */
+.gafas{position:fixed;left:67%;top:52%;width:min(58vw,84svh);aspect-ratio:1100/726;transform:translate(-50%,-50%);z-index:2;pointer-events:none;transition:opacity .5s var(--ease)}
+.gafas canvas{width:100%;height:100%;filter:var(--filtro,saturate(1.5) contrast(1.15));transition:filter .6s}
+.gafas.fuera{opacity:0}
+/* tonos */
+.tonos{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tonos button{display:flex;align-items:center;gap:8px;padding:10px 14px 10px 10px;border-radius:99px;border:1px solid #FFF1E650;background:#FFF1E614;color:var(--crema);transition:background .2s,transform .15s var(--ease)}
+.tonos button:active{transform:scale(.96)}
+.tonos button i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #0003}
+.tonos button[aria-pressed="true"]{background:var(--crema);color:var(--tinta)}
+/* a través del lente */
+.h-lente{padding:0;cursor:none;touch-action:pan-x}
+.h-lente .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.3) brightness(1.4) contrast(.72)}
+.h-lente .texto{position:absolute;left:var(--pad);top:90px;color:var(--tinta)}
+.h-lente .texto p{color:#3A2A44}
+.par{position:absolute;left:0;top:0;width:min(46vw,560px);aspect-ratio:2.25;will-change:transform;pointer-events:none;z-index:4}
 .vidrio{position:absolute;top:0;width:44%;height:100%;overflow:hidden;border-radius:48% 52% 56% 44%/38% 40% 62% 60%;box-shadow:0 0 0 3px #d7d4d0,0 0 0 4.5px #8c8984,0 30px 50px -20px #0008;background:#000}
 .vidrio.d{right:0;border-radius:52% 48% 44% 56%/40% 38% 60% 62%}
 .vidrio img{position:absolute;left:0;top:0;max-width:none;object-fit:cover;will-change:transform;filter:var(--filtro,saturate(1.5) contrast(1.15))}
-.vidrio::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#ffffff40,#fff0 40%,#fff0 70%,#ffffff1a)}
 .puente{position:absolute;left:41%;right:41%;top:14%;height:9%;border-top:3px solid #d7d4d0;border-radius:50% 50% 0 0}
-.lentetxt{position:absolute;left:max(5vw,18px);top:12svh;width:min(460px,86vw);color:#2a1424;pointer-events:none}
-.lentetxt h2{font-size:clamp(40px,5vw,76px);margin-bottom:14px}
-.lentetxt p{font-size:18px;max-width:22em}
-.pista2{position:absolute;right:max(5vw,18px);bottom:6svh;color:#2a1424;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
-@media(max-width:760px){.par{width:84vw}.lentetxt{top:9svh}}
-
-/* ---------- 3. pídelas ---------- */
-#pide{padding:clamp(90px,12vw,170px) max(5vw,18px);background:linear-gradient(180deg,var(--noche),var(--ciruela))}
-.pidecaja{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
-.pidetxt{grid-column:1/span 5}.pidetxt h2{font-size:clamp(42px,5.4vw,84px);margin-bottom:18px}.pidetxt p{color:var(--suave);margin-bottom:28px;max-width:26em}
-.precio{display:block;font:800 clamp(34px,3.4vw,48px)/1 Syne,sans-serif;letter-spacing:-.03em;margin-bottom:26px}
-.precio small{font:600 14px "DM Sans",sans-serif;color:var(--suave);letter-spacing:0;margin-left:8px}
-.vistas{grid-column:7/span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vista{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:radial-gradient(80% 60% at 50% 70%,color-mix(in srgb,var(--tono) 30%,#262A63),#141A45);border:1px solid #ffffff1a;transition:transform .5s var(--curva)}
-.vista img{position:absolute;left:-30%;width:160%;max-width:none;top:50%;transform:translateY(-50%);transition:transform .7s var(--curva)}
-.vista span{position:absolute;left:16px;bottom:14px;font-weight:700;font-size:14px}
-@media(hover:hover){.vista:hover{transform:translateY(-6px)}.vista:hover img{transform:translateY(-50%) scale(1.08)}}
-@media(max-width:900px){.pidetxt,.vistas{grid-column:1/-1}}
-.aviso{position:fixed;z-index:50;left:50%;bottom:22px;transform:translate3d(-50%,calc(100% + 40px),0);background:var(--crema);color:var(--noche);padding:14px 22px;border-radius:16px;font-weight:600;box-shadow:0 20px 40px -16px #000;transition:transform .5s var(--curva)}
-.aviso.si{transform:translate3d(-50%,0,0)}
-footer{background:#0f0812;color:var(--suave);padding:34px max(5vw,18px);display:grid;gap:10px;font-size:14px;line-height:1.6}
-footer a{text-underline-offset:3px}
+/* compra */
+.precio{font:800 clamp(34px,3.6vw,58px)/1 Unbounded,sans-serif;margin-top:18px}
+.precio small{font:400 14px/1 Sora,sans-serif;margin-left:8px;color:#FFE4D3}
+.boton{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:16px 24px;border-radius:99px;border:0;background:var(--tono);color:var(--tinta);font-weight:600;transition:transform .2s var(--ease),background .6s}
+.boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.97)}
+.aviso{margin-top:12px;font-size:14px;min-height:1.4em}
+/* controles */
+.barra{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);pointer-events:none}
+.barra>*{pointer-events:auto}
+.barra a{text-decoration:none;font-weight:600;font-size:14px;padding:11px 16px;border-radius:99px;background:#140F2A99;border:1px solid #FFF1E633;backdrop-filter:blur(6px);transition:transform .2s var(--ease)}
+.barra a:active{transform:scale(.96)}
+.marca{font:800 16px/1 Unbounded,sans-serif;letter-spacing:.02em}
+.pie{position:fixed;left:var(--pad);right:var(--pad);bottom:20px;z-index:10;display:flex;align-items:center;gap:16px}
+.reloj{font:800 clamp(22px,2vw,30px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.puntos{display:flex;gap:6px;flex:1}
+.puntos button{flex:1;height:4px;border:0;border-radius:4px;background:#FFF1E640;padding:0;position:relative}
+.puntos button::after{content:"";position:absolute;inset:-12px 0}
+.puntos button[aria-current="true"]{background:var(--tono)}
+.flechas{display:flex;gap:8px}
+.flechas button{width:46px;height:46px;border-radius:50%;border:1px solid #FFF1E660;background:#140F2A66;color:var(--crema);font-size:18px;transition:transform .15s var(--ease),background .2s}
+.flechas button:hover{background:var(--crema);color:var(--tinta)}.flechas button:active{transform:scale(.94)}
+.creditos{font-size:12px;line-height:1.5;color:#FFE4D3;margin-top:22px;max-width:36em}
+.creditos a{color:inherit}
+@media(max-width:820px){
+  .hora{align-content:start;padding-top:96px}
+  .texto{max-width:100%}
+  .gafas{left:50%;top:70%;width:110vw}
+  .sol{left:50%}
+  .flechas{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="volver" id="volver" href="../index.html">← Mi página</a>
-<div class="marca"><i aria-hidden="true"></i>Ocaso</div>
-<main>
-<section id="portada"><div class="fija">
-  <div class="sol" id="sol" aria-hidden="true"></div>
-  <p class="nombre" id="nombre" aria-hidden="true">OCASO</p>
-  <div id="escena"><div class="sombra" aria-hidden="true"></div><canvas id="gafas" width="1100" height="726" role="img" aria-label="Gafas de sol de marco plateado y lente espejado, girando"></canvas></div>
-  <div class="nota n1" id="n1"><b>Marco</b><p>Acero plateado y liviano, con bisagras que no se aflojan.</p></div>
-  <div class="nota n2" id="n2"><b>Lente</b><p>Espejado por fuera, oscuro por dentro. Corta el brillo del mediodía.</p></div>
-  <div class="nota n3" id="n3"><b>Patas</b><p>Punta de goma suave que no aprieta detrás de la oreja.</p></div>
-  <div class="entrada"><h1 class="revela">Para mirar el atardecer de frente.</h1><p>Baja y las gafas dan la vuelta. Elige el tono del lente y la página entera cambia de color.</p></div>
-  <div class="tonos"><small>Tono del lente</small><div class="fichas" id="fichas"><span class="pildora" id="pildora" aria-hidden="true"></span>
-    <button class="ficha" data-t="rosa" data-g="0" style="--c:#f08aa0" aria-pressed="true"><i></i><span>Rosa</span></button>
-    <button class="ficha" data-t="ambar" data-g="70" style="--c:#ffb35c" aria-pressed="false"><i></i><span>Ámbar</span></button>
-    <button class="ficha" data-t="mar" data-g="-115" style="--c:#7cc4ff" aria-pressed="false"><i></i><span>Mar</span></button>
-    <button class="ficha" data-t="bosque" data-g="175" style="--c:#8fd6a4" aria-pressed="false"><i></i><span>Bosque</span></button></div></div>
-  <div class="pista" aria-hidden="true"><i id="pista"></i></div>
-</div></section>
-
-<section id="lente" aria-label="Mira a través de los lentes">
-  <img class="base" src="img/palmeras.webp" width="1343" height="894" alt="Palmeras en silueta contra un cielo de atardecer, vistas sin gafas" loading="lazy">
-  <div class="velo" aria-hidden="true"></div>
-  <div class="lentetxt"><h2 class="revela">Mira a través de ellas.</h2><p>Sin gafas, el sol lo lava todo. Mueve el mouse o el dedo y mira el mismo cielo con el tono que elegiste.</p></div>
-  <div class="par" id="par" aria-hidden="true"><div class="vidrio i"><img src="img/palmeras.webp" alt=""></div><div class="puente"></div><div class="vidrio d"><img src="img/palmeras.webp" alt=""></div></div>
-  <p class="pista2" aria-hidden="true">Muévete por la foto</p>
-</section>
-
-<section id="pide"><div class="pidecaja">
-  <div class="pidetxt"><h2 class="revela">Las tuyas, en el tono que elegiste.</h2><p>Vienen con estuche rígido y paño. Si el tono no te convence, lo cambias en los primeros quince días.</p>
-    <span class="precio">$189.000 <small>de ejemplo</small></span><button class="boton" id="agregar">Agregar a la bolsa</button></div>
-  <div class="vistas"><figure class="vista" style="margin:0"><img src="img/g00.webp" alt="Gafas vistas de frente" loading="lazy" width="1100" height="726"><span>De frente</span></figure>
-    <figure class="vista" style="margin:0"><img src="img/g07.webp" alt="Gafas vistas de tres cuartos" loading="lazy" width="1100" height="726"><span>Tres cuartos</span></figure>
-    <figure class="vista" style="margin:0"><img src="img/g15.webp" alt="Gafas vistas de lado" loading="lazy" width="1100" height="726"><span>De lado</span></figure></div>
-</div></section>
+<div class="cielo" id="cielo" aria-hidden="true"></div>
+<div class="sol" id="sol" aria-hidden="true"></div>
+<div class="horizonte" aria-hidden="true"></div>
+<div class="gafas" id="gafasbox"><canvas id="gafas" width="1100" height="726" role="img" aria-label="Gafas de sol de marco plateado y lente espejado"></canvas></div>
+<nav class="barra"><a class="volver" id="volver" href="../index.html">← Mi página</a><span class="marca">Ocaso</span></nav>
+<main class="carrete" id="carrete" tabindex="0" aria-label="Seis momentos del atardecer; pasa de lado">
+  <section class="hora"><div class="texto"><span class="etiqueta">Gafas de sol</span><h1>Ocaso</h1><p>Para mirar el atardecer de frente. Pasa de lado: el sol baja y las gafas dan la vuelta.</p></div></section>
+  <section class="hora"><div class="texto"><span class="etiqueta">El marco</span><h2>Acero que no pesa</h2><p>Acero plateado y liviano, con bisagras que no se aflojan.</p></div></section>
+  <section class="hora"><div class="texto"><span class="etiqueta">El lente</span><h2>Espejado por fuera</h2><p>Oscuro por dentro. Corta el brillo del mediodía. Elige el tono:</p>
+    <div class="tonos" id="tonos">
+      <button data-t="rosa" style="--c:#F08AA0" aria-pressed="true"><i></i>Rosa</button>
+      <button data-t="ambar" style="--c:#FFB35C" aria-pressed="false"><i></i>Ámbar</button>
+      <button data-t="mar" style="--c:#7CC4FF" aria-pressed="false"><i></i>Mar</button>
+      <button data-t="bosque" style="--c:#8FD6A4" aria-pressed="false"><i></i>Bosque</button>
+    </div></div></section>
+  <section class="hora"><div class="texto"><span class="etiqueta">Las patas</span><h2>Nada que apriete</h2><p>Punta de goma suave que no aprieta detrás de la oreja.</p></div></section>
+  <section class="hora h-lente" id="lente">
+    <img class="base" src="img/palmeras.webp" width="1343" height="894" alt="Palmeras en silueta contra un cielo de atardecer, vistas sin gafas" loading="lazy">
+    <div class="texto"><span class="etiqueta" style="color:var(--tinta);border-color:#1B143040">Pruébalas</span><h2>Mira a través de ellas</h2><p>Sin gafas, el sol lo lava todo. Mueve el mouse o el dedo y mira el mismo cielo con el tono que elegiste.</p></div>
+    <div class="par" id="par" aria-hidden="true"><div class="vidrio i"><img src="img/palmeras.webp" alt=""></div><div class="puente"></div><div class="vidrio d"><img src="img/palmeras.webp" alt=""></div></div>
+  </section>
+  <section class="hora"><div class="texto"><span class="etiqueta">Las tuyas</span><h2>En el tono que elegiste</h2><p>Vienen con estuche rígido y paño. Si el tono no te convence, lo cambias en los primeros quince días.</p>
+    <p class="precio">$189.000<small>de ejemplo</small></p><button class="boton" id="agregar">Agregar a la bolsa</button><p class="aviso" id="aviso" aria-live="polite"></p>
+    <p class="creditos">Página de muestra: la marca, las medidas y los precios son de ejemplo. Gafas: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender sin los logos de las patas. Palmeras: foto de Stuart Guest-Smith en Wikimedia Commons, licencia <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>.</p></div></section>
 </main>
-<div class="aviso" id="aviso" role="status"></div>
-<footer>
-  <p>Página de muestra: la marca, las medidas y los precios son de ejemplo.</p>
-  <p>Gafas: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender sin los logos de las patas. Palmeras: foto de Stuart Guest-Smith en Wikimedia Commons, licencia <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>.</p>
-</footer>
+<div class="pie"><span class="reloj" id="reloj">17:42</span><div class="puntos" id="puntos"></div><div class="flechas"><button id="ant" aria-label="Anterior">←</button><button id="sig" aria-label="Siguiente">→</button></div></div>
 <script>
-{
-const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=v=>v*v*(3-2*v),tramo=(v,a,b)=>suave(lim((v-a)/(b-a)));
-// reveal de palabras
-function partir(el){const t=el.textContent.trim();el.setAttribute("aria-label",t);el.innerHTML=t.split(/\s+/).map((p,i)=>`<span class="pal" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(" ")}
-document.querySelectorAll(".revela").forEach(partir);
-const N=$("nombre");N.innerHTML=[..."OCASO"].map((l,i)=>`<span style="--i:${i}">${l}</span>`).join("");
-const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
-document.querySelectorAll(".revela").forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("listo")));
-
-// ---------- las 60 vistas de las gafas ----------
-const NF=60,lienzo=$("gafas"),cx=lienzo.getContext("2d"),fotos=[];
-const carga=i=>new Promise(ok=>{const m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{fotos[i]=m;ok()});m.onerror=ok;m.src=`img/g${String(i).padStart(2,"0")}.webp`});
-let sucio=true,visto=-1;
-carga(0).then(async()=>{sucio=true;const cola=[];for(let i=1;i<NF;i++)cola.push(i);await Promise.all([0,1,2,3,4,5].map(async()=>{while(cola.length){await carga(cola.shift());sucio=true}}))});
-const cerca=i=>{for(let d=0;d<NF;d++){if(fotos[(i+d)%NF])return(i+d)%NF;if(fotos[(i-d+NF)%NF])return(i-d+NF)%NF}return-1};
-// funde las dos vistas vecinas para que el giro sea continuo
-function dibuja(x){x=((x%NF)+NF)%NF;let i=Math.floor(x),t=x-i,j=(i+1)%NF;if(!(fotos[i]&&fotos[j])){i=cerca(Math.round(x)%NF);t=0;if(i<0)return}
-  const llave=i*100+Math.round(t*64);if(llave===visto&&!sucio)return;visto=llave;sucio=false;
-  cx.clearRect(0,0,1100,726);cx.globalAlpha=1;cx.drawImage(fotos[i],0,0);if(t>.008){cx.globalAlpha=t;cx.drawImage(fotos[j],0,0);cx.globalAlpha=1}}
-
-// ---------- tonos: cambian el lente y toda la página, sin reiniciar el giro ----------
-const fichas=[...document.querySelectorAll(".ficha")],pil=$("pildora"),FILTROS={rosa:"saturate(1.5) contrast(1.15)",ambar:"sepia(.45) saturate(1.7) contrast(1.12)",mar:"saturate(1.1) hue-rotate(-28deg) contrast(1.1) brightness(.92)",bosque:"sepia(.25) saturate(1.2) hue-rotate(40deg) contrast(1.1) brightness(.9)"};
-function pildora(b){pil.style.width=b.offsetWidth+"px";pil.style.transform=`translate3d(${b.offsetLeft-6}px,0,0)`}
-function tono(b){fichas.forEach(f=>f.setAttribute("aria-pressed",f===b));document.documentElement.dataset.t=b.dataset.t;lienzo.style.filter=+b.dataset.g?`hue-rotate(${b.dataset.g}deg)`:"";
-  document.querySelectorAll(".vista img").forEach(m=>m.style.filter=lienzo.style.filter);$("par").style.setProperty("--filtro",FILTROS[b.dataset.t]);pildora(b)}
-fichas.forEach(b=>b.addEventListener("click",()=>tono(b)));
-addEventListener("load",()=>pildora(fichas.find(f=>f.getAttribute("aria-pressed")==="true")));document.fonts?.ready.then(()=>pildora(fichas.find(f=>f.getAttribute("aria-pressed")==="true")));
-
-// ---------- scroll suave y mouse ----------
-const P=$("portada"),esc=$("escena"),sol=$("sol"),notas=[$("n1"),$("n2"),$("n3")],barra=$("pista"),L=$("lente"),par=$("par"),vid=[...par.querySelectorAll(".vidrio")];
-let w,h,lP,yL,hL,Y=NaN,previo=0,mx=0,my=0,sx=0,sy=0,giro=0,ultimo=0,lx=.5,ly=.55,tx=.5,ty=.55,toque=-1e9;
-function medir(){w=innerWidth;h=innerHeight;lP=P.offsetHeight-h;const r=L.getBoundingClientRect();yL=r.top+scrollY;hL=L.offsetHeight;
-  vid.forEach(v=>{const m=v.querySelector("img");m.style.width=w+"px";m.style.height=hL+"px"});Y=NaN}
-if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/w-.5;my=e.clientY/h-.5});
-L.addEventListener("pointermove",e=>{const r=L.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;toque=performance.now()});
-L.addEventListener("pointerdown",e=>{const r=L.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;toque=performance.now()});
-function cuadro(ms){if(innerWidth!==w||Math.abs(innerHeight-h)>120)medir();
-  const dt=Math.min(.05,(ms-previo)/1000)||.016;previo=ms;const meta=scrollY;
-  if(Number.isNaN(Y)||quieto)Y=meta;else Y+=(meta-Y)*(1-Math.exp(-dt*7));
-  sx+=(mx-sx)*(1-Math.exp(-dt*4));sy+=(my-sy)*(1-Math.exp(-dt*4));
-  // portada
-  if(Y<lP+h){const p=lim(Y/lP);
-    giro+=dt*(quieto?0:.9)*(1-tramo(p,0,.06));  // al llegar se mece sola; al bajar manda el scroll
-    const vuelta=p*NF+giro;dibuja(vuelta);
-    const s=1+.06*tramo(p,.1,.5)-.06*tramo(p,.8,1);
-    esc.style.transform=`translate3d(calc(-50% + ${sx*-30}px),calc(-50% + ${sy*-18+Math.sin(ms/900)*6}px),0) scale(${s}) rotate(${sx*4}deg)`;
-    sol.style.transform=`translate3d(calc(-50% + ${sx*40}px),calc(-50% + ${sy*30-p*h*.18}px),0) scale(${1+p*.5})`;
-    N.style.transform=`translate3d(${sx*-60}px,calc(-62% + ${w<760?0:p*-h*.25}px),0)`;
-    notas.forEach((n,k)=>{const a=.18+k*.24,on=p>a&&p<a+.2;if(n.classList.contains("si")!==on)n.classList.toggle("si",on)});
-    barra.style.transform=`scaleX(${p})`}
-  // lente
-  if(Y+h>yL&&Y<yL+hL){if(performance.now()-toque>2500&&!quieto){const t=ms/1000;tx=.5+Math.sin(t*.5)*(w<760?.14:.28);ty=(w<760?.72:.55)+Math.sin(t*.8)*(w<760?.1:.18)}
-    lx+=(tx-lx)*(1-Math.exp(-dt*9));ly+=(ty-ly)*(1-Math.exp(-dt*9));
-    const pw=par.offsetWidth,ph=par.offsetHeight,X=lx*w-pw/2,Yp=ly*hL-ph/2;par.style.transform=`translate3d(${X}px,${Yp}px,0)`;
-    vid.forEach(v=>{v.firstElementChild.style.transform=`translate3d(${-X-v.offsetLeft}px,${-Yp}px,0) scale(1.04)`})}
-  requestAnimationFrame(cuadro);
-}
-// ---------- bolsa de muestra ----------
-const av=$("aviso");let reloj;$("agregar").onclick=()=>{const t=fichas.find(f=>f.getAttribute("aria-pressed")==="true").textContent.trim();av.textContent=`Agregadas, tono ${t}. Es una página de muestra, no se cobra nada.`;av.classList.add("si");clearTimeout(reloj);reloj=setTimeout(()=>av.classList.remove("si"),3200)};
-addEventListener("resize",medir);addEventListener("load",medir);medir();requestAnimationFrame(cuadro);
-}
-</script>
-<script>
-{// botón para volver a la página principal de Frank
 const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
 if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let sucio=true;const C=$("carrete"),horas=[...C.children],n=horas.length;
+// cielo: un degradado por hora, de azul a rosa a naranja y de vuelta al violeta
+const CIELOS=["linear-gradient(#141B46,#2C3A86 55%,#6B5BA8)","linear-gradient(#1D2560,#5A4C9E 50%,#C77AA6)","linear-gradient(#2E2C70,#A15C9C 45%,#F2967E)","linear-gradient(#3B2A6B,#D06B85 40%,#FFB074)","linear-gradient(#E9D8C8,#E9D8C8)","linear-gradient(#1A1236,#4A2A63 50%,#B5577A)"];
+const capas=CIELOS.map(g=>{const i=document.createElement("i");i.style.background=g;$("cielo").append(i);return i});
+const MIN=[17*60+42,17*60+55,18*60+3,18*60+10,18*60+16,18*60+24];
+// puntos de navegación
+const pts=horas.map((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label",`Ir al momento ${i+1}`);b.onclick=()=>ir(i);$("puntos").append(b);return b});
+const ir=i=>{i=Math.max(0,Math.min(n-1,i));C.scrollTo({left:i*C.clientWidth,behavior:quieto?"auto":"smooth"})};
+$("ant").onclick=()=>ir(Math.round(C.scrollLeft/C.clientWidth)-1);$("sig").onclick=()=>ir(Math.round(C.scrollLeft/C.clientWidth)+1);
+// con la rueda del mouse: un momento por gesto
+let bloqueo=0;C.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t<bloqueo||Math.abs(e.deltaY)<4)return;bloqueo=t+650;ir(Math.round(C.scrollLeft/C.clientWidth)+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();$("sig").click()}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();$("ant").click()}});
+// tonos
+const FILTROS={rosa:"saturate(1.5) contrast(1.15)",ambar:"sepia(.45) saturate(1.7) contrast(1.12) hue-rotate(70deg)",mar:"saturate(1.1) hue-rotate(-115deg) contrast(1.1) brightness(.95)",bosque:"sepia(.25) saturate(1.2) hue-rotate(175deg) contrast(1.1) brightness(.92)"};
+const VISTA={rosa:"saturate(1.5) contrast(1.15)",ambar:"sepia(.45) saturate(1.7) contrast(1.12)",mar:"saturate(1.1) hue-rotate(-28deg) contrast(1.1) brightness(.92)",bosque:"sepia(.25) saturate(1.2) hue-rotate(40deg) contrast(1.1) brightness(.9)"};
+document.querySelectorAll("#tonos button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;document.documentElement.dataset.t=t;document.querySelectorAll("#tonos button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("gafas").style.filter=FILTROS[t];$("par").style.setProperty("--filtro",VISTA[t])});
+// bolsa
+let bolsa=0;$("agregar").onclick=()=>{bolsa++;$("aviso").textContent=bolsa===1?"Agregadas a la bolsa.":`Llevas ${bolsa} en la bolsa.`};
+// fotos de las gafas: 60 ángulos
+const N=60,fotos=[],cx=$("gafas").getContext("2d");let dib=-1;
+for(let i=0;i<N;i++){const m=new Image();m.decoding="async";m.onload=()=>m.decode().then(()=>{m.listo=true;sucio=true},()=>{});m.src=`img/g${String(i).padStart(2,"0")}.webp`;fotos[i]=m}
+function pinta(f){const i=((Math.round(f)%N)+N)%N;let j=-1;for(let d=0;d<N/2;d++){if(fotos[(i+d)%N].listo){j=(i+d)%N;break}if(fotos[(i-d+N)%N].listo){j=(i-d+N)%N;break}}if(j<0||j===dib)return;cx.clearRect(0,0,1100,726);cx.drawImage(fotos[j],0,0);dib=j}
+// a través del lente
+const L=$("lente"),par=$("par"),vid=[...par.querySelectorAll(".vidrio")];let lx=.55,ly=.55,tx=.55,ty=.55;
+L.addEventListener("pointermove",e=>{const r=L.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;sucio=true});
+function medir(){const w=innerWidth,h=innerHeight;vid.forEach(v=>{const m=v.querySelector("img");m.style.width=w+"px";m.style.height=h+"px"});sucio=true}
+addEventListener("resize",medir);medir();
+const gbox=$("gafasbox"),sol=$("sol"),reloj=$("reloj");let x=NaN,previo=0,act=-1;
+function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-previo)/1000);previo=ms;
+  const W=C.clientWidth,meta=C.scrollLeft/W;if(Number.isNaN(x)||quieto)x=meta;else if(Math.abs(meta-x)>.0005)x+=(meta-x)*(1-Math.exp(-dt*12));else if(!sucio)return;else x=meta;
+  sucio=false;
+  const k=Math.round(x);if(k!==act){act=k;horas.forEach((s,i)=>s.classList.toggle("activa",i===k));pts.forEach((b,i)=>b.setAttribute("aria-current",i===k))}
+  capas.forEach((c,i)=>{c.style.opacity=Math.max(0,1-Math.abs(x-i)).toFixed(3)});
+  const h=innerHeight;sol.style.transform=`translate3d(0,${(h*.12+x/(n-1)*h*.78).toFixed(1)}px,0)`;sol.style.opacity=(x>3.5&&x<4.5?.15:.9);
+  const i0=Math.min(n-2,Math.floor(x)),fr=x-i0,mm=MIN[i0]+(MIN[i0+1]-MIN[i0])*fr;reloj.textContent=`${Math.floor(mm/60)}:${String(Math.round(mm%60)%60).padStart(2,"0")}`;
+  // una vuelta completa entre el primer y el cuarto momento; de frente en la compra
+  const f=x<=3?x/3*N:x>=4.5?0:N;pinta(f);gbox.classList.toggle("fuera",(x>3.45&&x<4.55)||(innerWidth<=820&&x>4.4));
+  if(Math.abs(x-4)<.6){lx+=(tx-lx)*(1-Math.exp(-dt*9));ly+=(ty-ly)*(1-Math.exp(-dt*9));if(Math.abs(tx-lx)+Math.abs(ty-ly)>.001)sucio=true;
+    const pw=par.offsetWidth,ph=par.offsetHeight,X=lx*W-pw/2,Yp=ly*h-ph/2;par.style.transform=`translate3d(${X.toFixed(1)}px,${Yp.toFixed(1)}px,0)`;
+    vid.forEach(v=>{v.firstElementChild.style.transform=`translate3d(${(-X-v.offsetLeft).toFixed(1)}px,${(-Yp).toFixed(1)}px,0)`})}
 }
+C.addEventListener("scroll",()=>{sucio=true},{passive:true});
+requestAnimationFrame(cuadro);
 </script>
 </body>
 </html>

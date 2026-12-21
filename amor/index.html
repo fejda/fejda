@@ -2,150 +2,125 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Para Sofía, una carta</title>
-<meta name="claude:search" content="Página de muestra de un detalle virtual de amor: un sobre que se abre con un toque, una carta que sube con el texto apareciendo palabra por palabra, corazones que flotan y tres tarjetas que se voltean con lo que más te gusta de la otra persona.">
+<title>Para Sofía, de Andrés</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E2A5A">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{--vino:#1E2A5A;--rosa:#F2C4B5;--crema:#F4F0E8;--papel:#FBF8F2;--tinta:#1B2140;--suave:#6F7590;--ease:cubic-bezier(.16,1,.3,1);--sale:cubic-bezier(.5,0,.75,0)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--vino);color:var(--crema);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
-p{margin:0}button{font:inherit}a{color:inherit}
-:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
-.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s var(--ease)}
-.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
-.pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em .14em;margin:-.08em -.02em -.14em}
-.pal>span{display:inline-block;transform:translate3d(0,110%,0);transition:transform .7s var(--ease);transition-delay:calc(var(--i)*50ms + var(--base,0ms))}
-.ver .pal>span{transform:none}
-
-/* ---------- 1. el sobre ---------- */
-#sobre{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#2E3F7F 0%,var(--vino) 70%)}
-.corazones{position:absolute;inset:0;pointer-events:none}
-.corazones i{position:absolute;bottom:-60px;width:var(--t);aspect-ratio:1;opacity:0;animation:sube var(--d) cubic-bezier(.33,0,.67,1) var(--r) infinite}
-.corazones i::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:path("M12 21.6l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.8z");transform:scale(calc(var(--t) / 24px));transform-origin:0 0}
-@keyframes sube{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}12%{opacity:.85}100%{transform:translate3d(var(--x),-112vh,0) rotate(10deg);opacity:0}}
-.escena{position:relative;width:min(86vw,460px);text-align:center}
-.para{font:italic 500 clamp(22px,3vw,30px)/1.2 Newsreader,serif;color:var(--rosa);margin-bottom:28px}
-.sobre{position:relative;width:100%;aspect-ratio:1.5;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
-.sobre .cuerpo{position:absolute;inset:0;border-radius:14px;background:#EAE0CF;box-shadow:0 40px 70px -30px #000b}
-.sobre .bolsillo{position:absolute;inset:0;border-radius:14px;z-index:3;background:linear-gradient(160deg,#F4EEE2 0 50%,#0000 50%) left/50% 100% no-repeat,linear-gradient(200deg,#F4EEE2 0 50%,#0000 50%) right/50% 100% no-repeat,linear-gradient(0deg,#EFE7D8 0 55%,#0000 55%)}
-.sobre .tapa{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .7s var(--ease)}
-.sobre .tapa::before{content:"";position:absolute;inset:0;background:#E0D3BE;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;filter:drop-shadow(0 4px 6px #0002)}
-.sello{position:absolute;left:50%;top:62%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8453A,#B3262E);display:grid;place-items:center;color:#FFE0D4;font:600 22px Newsreader,serif;box-shadow:0 6px 14px -4px #0008;transition:transform .45s var(--ease),opacity .3s}
-.carta{position:absolute;left:6%;right:6%;top:8%;bottom:6%;z-index:2;border-radius:10px;background:var(--papel);color:var(--tinta);padding:22px;text-align:left;box-shadow:0 20px 40px -20px #0007;transform:translate3d(0,0,0);transition:transform .9s var(--ease) .25s}
-.carta small{display:block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--suave);margin-bottom:8px}
-.carta b{display:block;font:600 22px/1.1 Newsreader,serif}
-.pista{margin-top:30px;color:var(--rosa);font-weight:700;letter-spacing:.06em;transition:opacity .3s}
-.pista i{display:inline-block;animation:late 1.6s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes late{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}}
-.abierto .tapa{transform:rotateX(180deg)}
-.abierto .tapa{z-index:1}
-.abierto .sello{transform:scale(.4) translate3d(0,-40px,0);opacity:0}
-.abierto .carta{transform:translate3d(0,-58%,0)}
-.abierto + .pista{opacity:0}
-
-/* ---------- 2. la carta completa ---------- */
-#carta{position:relative;padding:clamp(80px,12vw,150px) max(6vw,20px);background:var(--crema);color:var(--tinta);border-radius:clamp(28px,5vw,60px) clamp(28px,5vw,60px) 0 0;margin-top:-40px}
-.hoja{max-width:640px;margin:0 auto}
-.hoja h2{font-size:clamp(38px,5.6vw,72px);margin-bottom:26px;color:var(--vino)}
-.hoja p{font-size:clamp(18px,1.9vw,22px);line-height:1.65;margin-bottom:18px}
-.hoja .firma{font:italic 500 26px Newsreader,serif;color:var(--vino);margin-top:30px}
-.hoja .linea{opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n)*80ms)}
-.hoja.ver .linea{opacity:1;transform:none}
-
-/* ---------- 3. lo que me gusta de ti ---------- */
-#gusta{padding:clamp(70px,10vw,130px) max(6vw,20px) clamp(90px,12vw,150px);background:var(--crema);color:var(--tinta)}
-#gusta h2{text-align:center;font-size:clamp(32px,4.4vw,56px);margin-bottom:12px;color:var(--vino)}
-#gusta>p{text-align:center;color:var(--suave);margin-bottom:clamp(30px,5vw,56px)}
-.tarjetas{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:760px){.tarjetas{grid-template-columns:1fr;max-width:360px}}
-.tarjeta{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;-webkit-tap-highlight-color:transparent}
-@media(max-width:760px){.tarjeta{aspect-ratio:5/3}}
-.tarjeta .gira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--ease)}
-.tarjeta .cara{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:grid;place-items:center;padding:24px;text-align:center}
-.tarjeta .frente{background:var(--vino);color:var(--rosa);box-shadow:0 24px 40px -26px #1E2A5A}
-.tarjeta .frente b{font:600 64px/1 Newsreader,serif}.tarjeta .frente span{display:block;font-weight:700;font-size:14px;letter-spacing:.08em;margin-top:8px}
-.tarjeta .reverso{background:#fff;color:var(--tinta);border:1px solid #E6E1D6;transform:rotateY(180deg);font:500 21px/1.35 Newsreader,serif}
-.tarjeta.volteada .gira{transform:rotateY(180deg)}
-@media(hover:hover){.tarjeta:not(.volteada):hover .gira{transform:rotateY(10deg) translate3d(0,-4px,0)}}
-.cierre{text-align:center;margin-top:clamp(40px,6vw,70px)}
-.boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--vino);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s var(--ease)}
-.boton:active{transform:scale(.96)}@media(hover:hover){.boton:hover{transform:translateY(-2px)}}
-.lluvia{position:fixed;inset:0;pointer-events:none;z-index:30}
-.lluvia i{position:absolute;width:20px;height:20px;left:var(--x);top:var(--y);background:var(--c);clip-path:path("M10 18l-1.2-1.1C4.5 13 1.7 10.5 1.7 7.4 1.7 4.9 3.6 3 6.1 3c1.4 0 2.8.7 3.9 1.7C11 3.7 12.4 3 13.9 3c2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.8 5.6-7.1 9.5z");animation:estalla .9s var(--ease) forwards}
-@keyframes estalla{0%{transform:translate3d(0,0,0) scale(.3);opacity:1}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1) rotate(var(--g));opacity:0}}
-footer{background:#121A3D;color:#DCD5C7;padding:30px max(6vw,20px);display:grid;gap:8px;font-size:14px}
+:root{--azul:#1E2A5A;--hondo:#121A3D;--papel:#F7F1E6;--lacre:#C2302B;--tinta:#1B2140;--suave:#6F7590;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--azul);color:var(--papel);font:400 clamp(16px,1.15vw,19px)/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #F2C4B5;outline-offset:3px}
+.volver{position:fixed;left:var(--pad);top:16px;z-index:30;text-decoration:none;font-weight:600;font-size:14px;padding:11px 16px;border-radius:99px;background:#121A3DCC;border:1px solid #F7F1E633;backdrop-filter:blur(6px)}
+/* 1. el sobre */
+#sobre{min-height:100svh;display:grid;place-items:center;padding:90px var(--pad);position:relative;overflow:hidden}
+.cielo{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,#2E3F7F,var(--azul) 60%,var(--hondo))}
+.estrellas i{position:absolute;width:3px;height:3px;border-radius:50%;background:#F7F1E6;opacity:.5;animation:brilla var(--d) ease-in-out infinite alternate;animation-delay:var(--r)}
+@keyframes brilla{to{opacity:.12}}
+.centro{position:relative;text-align:center;display:grid;justify-items:center;gap:22px}
+.para{font-family:Newsreader,serif;font-style:italic;font-size:clamp(22px,2.4vw,34px)}
+.env{position:relative;width:min(78vw,440px);aspect-ratio:1.5;perspective:1200px;border:0;background:none;padding:0}
+.env .cuerpo{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#F7F1E6,#E9DFCD);box-shadow:0 40px 70px -30px #0009}
+.env .carta{position:absolute;left:6%;right:6%;top:8%;bottom:10%;border-radius:8px;background:#FFFCF6;box-shadow:0 2px 10px #0002;display:grid;place-items:center;color:var(--tinta);font-family:Newsreader,serif;font-style:italic;font-size:clamp(18px,2vw,24px);transition:transform .8s var(--ease) .35s}
+.env .bolsillo{position:absolute;inset:0;border-radius:14px;background:linear-gradient(200deg,#EFE6D5,#E2D6C1);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 -2px 0 #0001}
+.env .solapa{position:absolute;left:0;right:0;top:0;height:64%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.env .solapa::before{content:"";position:absolute;inset:0;background:linear-gradient(#E9DFCD,#DCCFB8);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0}
+.sello{position:absolute;left:50%;top:64%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E14A3D,var(--lacre) 60%,#8E1D1A);display:grid;place-items:center;font:600 24px/1 Newsreader,serif;color:#FFD9CC;box-shadow:0 6px 14px #0005;transition:transform .45s var(--ease),opacity .3s}
+.env.abierto .sello{transform:scale(.4);opacity:0}
+.env.abierto .solapa{transform:rotateX(178deg)}
+.env.abierto .carta{transform:translate3d(0,-44%,0)}
+.toca{font-weight:600;font-size:14px;letter-spacing:.04em;color:#F2C4B5}
+/* 2. la carta */
+#carta{background:var(--papel);color:var(--tinta);padding:clamp(80px,11vw,150px) var(--pad);border-radius:clamp(26px,4vw,52px) clamp(26px,4vw,52px) 0 0}
+.hoja{max-width:640px;margin:auto}
+.hoja h1{font-size:clamp(44px,6vw,86px);margin-bottom:clamp(26px,3vw,40px)}
+.hoja p{font-family:Newsreader,serif;font-size:clamp(19px,1.6vw,24px);line-height:1.55;margin-bottom:1em}
+.hoja .firma{font-style:italic;color:var(--lacre)}
+.linea{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.linea.ver{opacity:1;transform:none}
+/* 3. el tendedero: tarjetas colgadas de lado que giran al tocarlas */
+#tendedero{background:var(--papel);color:var(--tinta);padding:20px 0 clamp(90px,11vw,150px);overflow:hidden}
+#tendedero h2{font-size:clamp(34px,4vw,60px);text-align:center;padding:0 var(--pad)}
+#tendedero .sub{text-align:center;color:var(--suave);margin-top:8px}
+.cuerda{position:relative;height:clamp(360px,46vw,520px);margin-top:clamp(30px,4vw,60px)}
+.cuerda svg{position:absolute;left:0;top:0;width:100%;height:60px}
+.colgada{position:absolute;top:28px;width:clamp(150px,19vw,250px);aspect-ratio:3/4;margin-left:calc(clamp(150px,19vw,250px)/-2);perspective:900px;border:0;background:none;padding:0;transition:left .7s var(--ease)}
+.colgada .pinza{position:absolute;left:50%;top:-12px;width:14px;height:30px;margin-left:-7px;border-radius:3px;background:#C9A57A;z-index:2;box-shadow:0 2px 4px #0003}
+.colgada .t{position:absolute;inset:0;border-radius:6px;transform-origin:50% 0;transform:rotateY(-72deg) rotateZ(var(--zz,0deg));transition:transform .75s var(--ease),filter .75s;filter:brightness(.8);box-shadow:0 22px 30px -16px #0007;animation:mece 4s ease-in-out infinite alternate;animation-delay:var(--r)}
+@keyframes mece{from{--zz:-1.5deg}to{--zz:1.5deg}}
+@property --zz{syntax:"<angle>";inherits:false;initial-value:0deg}
+.colgada .t{background:var(--c);color:var(--k);display:flex;flex-direction:column;justify-content:space-between;padding:18px;text-align:left}
+.colgada .t b{font:500 clamp(40px,4vw,64px)/1 Newsreader,serif}
+.colgada .t span{font-family:Newsreader,serif;font-size:clamp(16px,1.4vw,21px);line-height:1.3}
+.colgada.frente .t{transform:rotateY(0) rotateZ(var(--zz,0deg));filter:none}
+/* 4. abrazo */
+#abrazo{background:var(--lacre);color:#FFE9E2;text-align:center;padding:clamp(80px,10vw,140px) var(--pad);position:relative;overflow:hidden}
+#abrazo h2{font-size:clamp(40px,5vw,80px)}
+#abrazo p{margin:10px auto 28px;max-width:26em}
+.boton{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:99px;border:0;background:#FFF4EF;color:var(--lacre);font-weight:700;font-size:17px;transition:transform .2s var(--ease)}
+.boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.95)}
+.corazon{position:absolute;pointer-events:none;font-size:22px;color:#FFD9CC;will-change:transform,opacity}
+footer{background:var(--hondo);color:#B9BFD9;padding:34px var(--pad) 44px;font-size:14px}
+footer p+p{margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.linea{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <a class="volver" id="volver" href="../index.html">← Mi página</a>
-<main>
-<section id="sobre" aria-label="Un sobre para abrir">
-  <div class="corazones" id="corazones" aria-hidden="true"></div>
-  <div class="escena">
+<section id="sobre">
+  <div class="cielo" aria-hidden="true"><div class="estrellas" id="estrellas"></div></div>
+  <div class="centro">
     <p class="para">Para Sofía, de Andrés</p>
-    <button class="sobre" id="abrir" aria-label="Abrir el sobre">
-      <span class="cuerpo"></span>
-      <span class="carta"><small>Una carta para ti</small><b>Baja despacio, que esto lo escribí con calma.</b></span>
-      <span class="bolsillo"></span><span class="tapa"></span><span class="sello" aria-hidden="true">S</span>
-    </button>
-    <p class="pista" aria-hidden="true">Toca el sobre <i>♥</i></p>
+    <button class="env" id="env" aria-label="Abrir el sobre"><span class="cuerpo"></span><span class="carta">Baja despacio</span><span class="bolsillo"></span><span class="solapa"></span><span class="sello">S</span></button>
+    <p class="toca" id="toca">Toca el sobre ♥</p>
   </div>
 </section>
-
-<section id="carta" aria-label="La carta">
-  <div class="hoja" id="hoja">
-    <h2 class="revela">Feliz aniversario, Sofía.</h2>
-    <p class="linea" style="--n:1">Hace un año me dijiste que el café de la esquina era el mejor de la ciudad. No lo era, pero desde ese día no he querido tomarlo en otro lado.</p>
-    <p class="linea" style="--n:2">Gracias por reírte de mis chistes malos, por esperarme cuando llego tarde y por hacer que los domingos se sientan cortos.</p>
-    <p class="linea" style="--n:3">Esta página es pequeña, pero cada palabra es tuya.</p>
-    <p class="firma linea" style="--n:4">Con todo mi cariño, Andrés</p>
+<section id="carta">
+  <div class="hoja">
+    <h1 class="linea">Feliz aniversario, Sofía.</h1>
+    <p class="linea">Hace un año me dijiste que el café de la esquina era el mejor de la ciudad. No lo era, pero desde ese día no he querido tomarlo en otro lado.</p>
+    <p class="linea">Gracias por reírte de mis chistes malos, por esperarme cuando llego tarde y por hacer que los domingos se sientan cortos.</p>
+    <p class="linea">Esta página es pequeña, pero cada palabra es tuya.</p>
+    <p class="linea firma">Con todo mi cariño, Andrés</p>
   </div>
 </section>
-
-<section id="gusta" aria-label="Lo que me gusta de ti">
-  <h2 class="revela">Tres cosas que me gustan de ti</h2>
-  <p>Toca cada tarjeta para darle la vuelta.</p>
-  <div class="tarjetas">
-    <button class="tarjeta" aria-label="Tarjeta uno"><span class="gira"><span class="cara frente"><span><b>1</b><span>TOCA</span></span></span><span class="cara reverso">Cómo cantas en el carro, aunque no te sepas la letra.</span></span></button>
-    <button class="tarjeta" aria-label="Tarjeta dos"><span class="gira"><span class="cara frente"><span><b>2</b><span>TOCA</span></span></span><span class="cara reverso">Que siempre guardas el último pedazo para mí.</span></span></button>
-    <button class="tarjeta" aria-label="Tarjeta tres"><span class="gira"><span class="cara frente"><span><b>3</b><span>TOCA</span></span></span><span class="cara reverso">Tu risa cuando algo te da pena.</span></span></button>
+<section id="tendedero">
+  <h2>Tres cosas que me gustan de ti</h2><p class="sub">Toca cada tarjeta para que se dé la vuelta.</p>
+  <div class="cuerda" id="cuerda">
+    <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 9 100 2" fill="none" stroke="#B99B78" stroke-width=".35" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>
+    <button class="colgada" style="--c:#1E2A5A;--k:#F7F1E6;--r:0s" aria-pressed="false"><span class="pinza"></span><span class="t"><b>1</b><span>Cómo cantas en el carro, aunque no te sepas la letra.</span></span></button>
+    <button class="colgada" style="--c:#C2302B;--k:#FFE9E2;--r:-1.3s" aria-pressed="false"><span class="pinza"></span><span class="t"><b>2</b><span>Que siempre guardas el último pedazo para mí.</span></span></button>
+    <button class="colgada" style="--c:#F2C4B5;--k:#1B2140;--r:-2.6s" aria-pressed="false"><span class="pinza"></span><span class="t"><b>3</b><span>Tu risa cuando algo te da pena.</span></span></button>
   </div>
-  <div class="cierre"><button class="boton" id="lanzar">Mandar un abrazo ♥</button></div>
 </section>
-</main>
-<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+<section id="abrazo">
+  <h2>¿Un abrazo desde aquí?</h2><p>Toca el botón todas las veces que quieras.</p>
+  <button class="boton" id="mandar">Mandar un abrazo ♥</button>
+</section>
 <footer><p>Página de muestra: los nombres, las fechas y los textos son de ejemplo. Se cambian por los tuyos.</p><p>Todo está dibujado con código, sin fotos.</p></footer>
 <script>
-{
-const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function partir(el){const t=el.textContent.trim();el.setAttribute("aria-label",t);el.innerHTML=t.split(/\s+/).map((p,i)=>`<span class="pal" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(" ")}
-document.querySelectorAll(".revela").forEach(partir);
-const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});
-[...document.querySelectorAll(".revela"),$("hoja")].forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
-// corazones que suben: pocos y livianos
-const C=["#F2C4B5","#FFD9CC","#E98C7E","#ffffff"];
-$("corazones").innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;--t:${14+(i*7)%22}px;--d:${7+(i%5)*1.4}s;--r:${-i*1.1}s;--x:${((i*53)%60)-30}px;--c:${C[i%4]}"></i>`).join("");
-// el sobre se abre una vez; luego la página baja sola hasta la carta
-const S=$("abrir");S.addEventListener("click",()=>{if(S.classList.contains("abierto"))return;S.classList.add("abierto");S.setAttribute("aria-label","Sobre abierto");
-  setTimeout(()=>$("carta").scrollIntoView({behavior:quieto?"auto":"smooth"}),quieto?0:1500)});
-// tarjetas que se voltean
-document.querySelectorAll(".tarjeta").forEach(t=>t.addEventListener("click",()=>t.classList.toggle("volteada")));
-// lluvia de corazones desde el botón
-$("lanzar").addEventListener("click",e=>{if(quieto)return;const r=e.currentTarget.getBoundingClientRect(),L=$("lluvia"),x=r.left+r.width/2,y=r.top+r.height/2;
-  const f=document.createDocumentFragment();for(let i=0;i<22;i++){const a=i/22*Math.PI*2,d=90+(i%4)*40,el=document.createElement("i");
-    el.style.cssText=`--x:${x-10}px;--y:${y-10}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px;--g:${(i%2?1:-1)*30}deg;--c:${C[i%3]};animation-delay:${(i%6)*40}ms`;f.append(el)}
-  L.append(f);setTimeout(()=>L.replaceChildren(),1400)});
-}
-</script>
-<script>
-{// botón para volver a la página principal de Frank
 const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
 if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
-}
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("estrellas").innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%;--d:${2+(i%5)}s;--r:${-i*.3}s"></i>`).join("");
+// sobre
+const env=$("env");env.onclick=()=>{const ab=env.classList.toggle("abierto");env.setAttribute("aria-label",ab?"Cerrar el sobre":"Abrir el sobre");$("toca").textContent=ab?"Ahora baja y lee ♥":"Toca el sobre ♥";if(ab)setTimeout(()=>$("carta").scrollIntoView({behavior:quieto?"auto":"smooth"}),quieto?0:1300)};
+// la carta aparece línea por línea
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -14% 0px"});
+document.querySelectorAll(".linea").forEach((el,i)=>{el.style.transitionDelay=(i%5)*.08+"s";quieto?el.classList.add("ver"):ver.observe(el)});
+// tendedero: al tocar una tarjeta gira de frente y las otras se apartan
+const cols=[...document.querySelectorAll(".colgada")];let frente=-1;
+function ordena(){const n=cols.length;cols.forEach((c,i)=>{const base=50+(i-(n-1)/2)*(innerWidth<700?22:18);const x=frente<0||i===frente?base:base+Math.sign(i-frente)*(innerWidth<700?10:8);c.style.left=x+"%";c.classList.toggle("frente",i===frente);c.setAttribute("aria-pressed",i===frente)})}
+cols.forEach((c,i)=>c.onclick=()=>{frente=frente===i?-1:i;ordena()});addEventListener("resize",ordena);ordena();
+// abrazo: corazones que suben
+$("mandar").onclick=e=>{if(quieto)return;const A=$("abrazo"),r=A.getBoundingClientRect(),b=e.currentTarget.getBoundingClientRect();
+  for(let i=0;i<14;i++){const h=document.createElement("span");h.className="corazon";h.textContent="♥";h.style.left=(b.left-r.left+b.width/2)+"px";h.style.top=(b.top-r.top)+"px";A.append(h);
+    const dx=(Math.random()-.5)*360,dy=-140-Math.random()*240,s=.7+Math.random()*1.2;
+    h.animate([{transform:"translate(-50%,0) scale(.4)",opacity:1},{transform:`translate(calc(-50% + ${dx}px),${dy}px) scale(${s}) rotate(${dx/10}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:"cubic-bezier(.16,1,.3,1)"}).finished.then(()=>h.remove())}};
 </script>
 </body>
 </html>

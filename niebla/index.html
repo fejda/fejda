@@ -3,183 +3,193 @@
 <head>
 <meta charset="utf-8">
 <title>Niebla, café de montaña</title>
-<meta name="claude:search" content="Menú de muestra de una cafetería llamada Niebla. Al bajar, la cámara sube sobre una taza de café hecha en 3D y se acerca hasta quedar encima del café; luego vienen el espresso, el capuchino y el cortado con su precio, el origen del grano y la carta completa con foto de cada producto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F1E7DA">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{--niebla:#DCE3E5;--bruma:#F2F5F5;--tueste:#2B1C16;--noche:#1A110D;--cobre:#B5612F;--gris:#5E6A6E;--curva:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--niebla);color:var(--tueste);font:400 17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--cobre);outline-offset:3px;border-radius:6px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
-.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--bruma);color:var(--tueste);box-shadow:0 6px 18px -10px #0006;font:700 15px Manrope,sans-serif;text-decoration:none;transition:transform .2s var(--curva)}
-.volver:active{transform:scale(.96)}
-.ir{position:fixed;z-index:39;right:max(2vw,10px);top:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--bruma);color:var(--tueste);font-weight:700;text-decoration:none;box-shadow:0 6px 18px -10px #0006;transition:transform .2s var(--curva)}
-@media(hover:hover){.volver:hover,.ir:hover{transform:translateY(-2px)}}
-.precio{font:400 30px/1 Gloock,serif;color:var(--cobre);margin-top:18px;font-variant-numeric:tabular-nums}
-
-/* ---------- 1. la taza (fija mientras se baja) ---------- */
-#taza{position:relative;height:340vh}
-.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid}
-.lado{position:absolute;left:max(6vw,22px);top:50%;transform:translateY(-50%);width:min(40vw,520px);z-index:3;will-change:transform,opacity}
-.lado h1{font-size:clamp(84px,11vw,180px);line-height:.85;letter-spacing:-.03em}
-.lado h1 span{display:inline-block;animation:sube 1s var(--curva) both;animation-delay:calc(var(--i)*60ms + .1s)}
-@keyframes sube{from{transform:translate3d(0,50%,0);opacity:0}}
-.lado p{margin-top:24px;font-size:clamp(18px,1.5vw,22px);max-width:20em;animation:sube .9s var(--curva) .5s both}
-.lado small{display:block;margin-top:14px;color:var(--gris);font-size:15px;animation:sube .9s var(--curva) .6s both}
-.escena{position:absolute;inset:0;z-index:1}
-#toma{position:absolute;left:0;top:0;width:1200px;height:960px;transform-origin:0 0;will-change:transform;-webkit-mask-image:radial-gradient(closest-side at 50% 56%,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 56%,#000 66%,transparent 100%)}
-#toma img{position:absolute;inset:0;width:100%;height:100%;max-width:none}#tB{opacity:0}
-.vapor{position:absolute;width:var(--vw);transform-origin:50% 100%;animation:humo 7s linear infinite;opacity:0;pointer-events:none}
-.vapor+.vapor{animation-delay:-3.5s}
-@keyframes humo{0%{transform:translate3d(-50%,-70%,0) scale(.8,.7);opacity:0}25%{opacity:.7}70%{opacity:.4}100%{transform:translate3d(-46%,-110%,0) scale(1.2,1.15);opacity:0}}
-#humo{position:absolute;inset:0;z-index:2;will-change:opacity}
-.oscuro{position:absolute;inset:0;z-index:4;background:var(--noche);opacity:0;pointer-events:none}
-.pista{position:absolute;left:50%;bottom:max(22px,4svh);z-index:3;transform:translateX(-50%);color:var(--gris);font-size:14px;display:flex;align-items:center;gap:8px}
-.pista i{width:1.5px;height:26px;background:currentColor;transform-origin:50% 0;animation:linea 1.6s var(--curva) infinite}
-@keyframes linea{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-@media(max-width:820px){
-  .lado{left:0;right:0;top:max(84px,11svh);transform:none;width:auto;padding:0 22px;text-align:center}
-  .lado h1{font-size:min(26vw,15svh)}
-  .lado p{margin:14px auto 0;font-size:17px}
-  .lado small{display:none}
-}
-
-/* ---------- 2. la casa: tres bebidas ---------- */
-#casa{background:var(--noche);color:#F1E7DF;padding:clamp(70px,10vw,140px) max(6vw,22px)}
-#casa .intro{max-width:1160px;margin:0 auto clamp(40px,6vw,80px)}
-#casa .intro h2{font-size:clamp(44px,6vw,92px)}
-#casa .intro p{margin-top:16px;color:#B9A89C;max-width:30em}
-.bebida{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
-.bebida+.bebida{margin-top:clamp(60px,9vw,130px)}
-.bebida:nth-of-type(even) .foto{order:2}
-.bebida .foto{position:relative;overflow:hidden;aspect-ratio:5/4;border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
-.bebida .foto img{position:absolute;inset:-8% 0;width:100%;height:116%;max-width:none;object-fit:cover;will-change:transform}
-.bebida .foto.cobre{background:radial-gradient(circle at 50% 60%,#C97440,#7E3A18 75%)}
-.bebida .foto.cobre img{inset:12% 8%;width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 30px 30px #0007)}
-.bebida h3{font-size:clamp(40px,4.8vw,72px)}
-.bebida p{margin-top:14px;color:#D9CCC2;max-width:24em}
-.bebida .precio{color:#E08A55}
-@media(max-width:760px){.bebida{grid-template-columns:1fr}.bebida:nth-of-type(even) .foto{order:0}}
-
-/* ---------- 3. origen ---------- */
-#origen{padding:clamp(70px,10vw,140px) max(6vw,22px)}
-#origen>div{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
-#origen .foto{border-radius:28px;overflow:hidden;aspect-ratio:4/3.2}
-#origen .foto img{width:100%;height:100%;object-fit:cover}
-#origen h2{font-size:clamp(40px,5vw,76px)}
-#origen p{margin-top:16px;max-width:28em}
-@media(max-width:760px){#origen>div{grid-template-columns:1fr}}
-
-/* ---------- 4. la carta ---------- */
-#carta{background:var(--bruma);padding:clamp(70px,10vw,140px) max(6vw,22px)}
-#carta>*{max-width:1160px;margin-inline:auto}
-#carta h2{font-size:clamp(52px,8vw,124px)}
-#carta>p{margin-top:12px;color:var(--gris)}
-#platos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
-#platos h3{font-size:30px;padding-bottom:12px;border-bottom:1.5px solid var(--tueste)}
-#platos ul{list-style:none;margin:0;padding:0}
-#platos li{display:grid;grid-template-columns:64px 1fr auto;gap:0 14px;align-items:center;padding:12px 0;border-bottom:1px solid #2B1C1622}
-#platos li img{grid-row:1/3;width:64px;height:64px;border-radius:50%;object-fit:cover;background:#E6DDD5;transition:transform .5s var(--curva)}
-#platos b{font-weight:700;align-self:end}
-#platos .p{font-variant-numeric:tabular-nums;align-self:end;font-weight:700;color:var(--cobre)}
-#platos .d{grid-column:2/-1;color:var(--gris);font-size:15px;align-self:start}
-@media(hover:hover){#platos li:hover img{transform:scale(1.1) rotate(-6deg)}}
-@media(max-width:960px){#platos{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){#platos{grid-template-columns:1fr}}
-footer{background:var(--noche);color:#CBBDB2;padding:34px max(6vw,22px) 44px;font-size:15px;display:grid;gap:10px}
-footer summary{cursor:pointer;font-weight:700;color:#fff}
+:root{--leche:#F1E7DA;--espresso:#2E1A12;--grano:#4A2B1C;--caramelo:#C9732E;--crema:#FFF8EE;--suave:#8A6A58;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--leche);color:var(--espresso);font:400 clamp(16px,1.15vw,19px)/1.6 "Libre Caslon Text",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:4px}
+/* barra */
+.barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);pointer-events:none}
+.barra a{pointer-events:auto;text-decoration:none;font:800 15px/1 "Big Shoulders Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border-radius:99px;background:var(--crema);color:var(--espresso);box-shadow:0 6px 20px -10px #2e1a1280;transition:transform .2s var(--ease)}
+.barra a:active{transform:scale(.96)}
+.barra a.carta{background:var(--espresso);color:var(--crema)}
+/* portada: un iris que se abre sobre la taza */
+#subida{height:420vh;position:relative}
+.escena{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.nombre{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:min(36vmin,420px);pointer-events:none;z-index:2}
+.nombre span{font-size:min(31vw,46svh);color:var(--espresso);will-change:transform}
+#iris{position:absolute;left:50%;top:50%;width:var(--r);height:var(--r);margin:calc(var(--r)/-2) 0 0 calc(var(--r)/-2);border-radius:50%;overflow:hidden;z-index:1;will-change:transform;box-shadow:0 30px 80px -30px #2e1a1299}
+.film{position:absolute;left:50%;top:50%;will-change:transform}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#oscuro{position:absolute;inset:0;background:var(--espresso);opacity:0;z-index:3;pointer-events:none}
+.lema{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7svh,70px);z-index:4;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.lema p{max-width:24em;font-size:clamp(16px,1.3vw,20px)}
+.lema small{font:700 13px/1 "Big Shoulders Display",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.final{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);color:var(--crema);text-align:center;opacity:0}
+.final .disp{font-size:min(13vw,17svh)}
+.final p{font-style:italic;margin-top:18px;font-size:clamp(17px,1.5vw,23px)}
+/* lo que más se pide */
+#casa{background:var(--espresso);color:var(--crema);padding:clamp(80px,12vw,170px) var(--pad);border-radius:0 0 clamp(28px,5vw,64px) clamp(28px,5vw,64px)}
+#casa>header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(48px,7vw,110px)}
+#casa h2{font-size:clamp(56px,8vw,140px)}
+#casa header p{max-width:22em;color:#E6D3BF;font-style:italic}
+.bebidas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.bebida{display:flex;flex-direction:column}
+.arco{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--grano);position:relative}
+.arco img{width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.bebida:nth-child(2){margin-top:clamp(40px,8vw,140px)}
+.bebida:nth-child(3){margin-top:clamp(20px,4vw,70px)}
+.bebida h3{font-size:clamp(40px,4.4vw,72px);margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bebida h3 b{font-size:.55em;color:var(--caramelo)}
+.bebida p{color:#E6D3BF;margin-top:10px;max-width:24em}
+/* origen: línea de tiempo */
+#origen{padding:clamp(90px,12vw,170px) var(--pad);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(36px,6vw,110px);align-items:start}
+#origen h2{font-size:clamp(52px,7vw,120px);position:sticky;top:90px}
+#origen h2 em{display:block;font-family:"Libre Caslon Text",serif;font-style:italic;font-weight:400;text-transform:none;font-size:.32em;line-height:1.3;color:var(--suave);margin-top:18px;letter-spacing:0}
+.pasos{list-style:none;position:relative;padding-left:44px}
+.pasos::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:#D8C4AE}
+.pasos .llena{position:absolute;left:11px;top:8px;width:2px;height:calc(100% - 16px);background:var(--caramelo);transform-origin:top;transform:scaleY(var(--lleno,0))}
+.pasos li{position:relative;padding-bottom:clamp(36px,5vw,64px)}
+.pasos li::before{content:"";position:absolute;left:-41px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--leche);border:2px solid var(--caramelo)}
+.pasos b{display:block;font:800 clamp(26px,2.4vw,38px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-bottom:8px}
+.foto-origen{grid-column:1/-1;border-radius:clamp(20px,3vw,40px);overflow:hidden;aspect-ratio:21/8}
+.foto-origen img{width:100%;height:100%;object-fit:cover}
+/* carta con pestañas */
+#carta{background:var(--caramelo);color:var(--espresso);padding:clamp(80px,10vw,150px) var(--pad);border-radius:clamp(28px,5vw,64px) clamp(28px,5vw,64px) 0 0}
+#carta h2{font-size:clamp(60px,9vw,150px)}
+#carta .sub{font-style:italic;margin:6px 0 34px}
+.pestanas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,54px)}
+.pestanas button{font:800 16px/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--espresso);background:transparent;color:var(--espresso);padding:12px 20px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,transform .15s var(--ease)}
+.pestanas button:active{transform:scale(.96)}
+.pestanas button[aria-selected="true"]{background:var(--espresso);color:var(--crema)}
+.panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(18px,2.4vw,34px)}
+.panel[hidden]{display:none}
+.item{background:var(--crema);border-radius:22px;padding:18px;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;animation:entra .5s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes entra{from{opacity:0;transform:translate3d(0,16px,0)}}
+.item img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.item b{display:block;font:800 22px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.item span{display:block;font-size:14px;color:var(--suave);line-height:1.35}
+.item i{font-style:normal;font:800 19px/1 "Big Shoulders Display",sans-serif;color:var(--caramelo);display:block;margin-top:6px}
+footer{background:var(--espresso);color:#D9C6B2;padding:40px var(--pad) 46px;font-size:14px}
+footer p+details{margin-top:10px}
+footer summary{cursor:pointer;color:var(--crema)}
 footer details p{margin-top:8px;max-width:70em}
-.aparece{transition:transform .8s var(--curva),opacity .6s}.aparece:not(.ver){transform:translate3d(0,30px,0);opacity:0}
+.aparece{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.aparece.ver{opacity:1;transform:none}
+@media(max-width:820px){
+  .bebidas{grid-template-columns:1fr;gap:56px}.bebida:nth-child(n){margin-top:0}
+  .arco{aspect-ratio:4/4.4}
+  #origen{grid-template-columns:1fr}#origen h2{position:static}
+  .foto-origen{aspect-ratio:4/3}
+  .nombre{flex-direction:column;gap:min(62vmin,420px);bottom:8svh}
+  .nombre span{font-size:min(36vw,22svh)}
+  .lema{flex-direction:column;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.aparece{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="volver" id="volver" href="../index.html">← Mi página</a>
-<a class="ir" href="#carta">Ver la carta</a>
-<main>
-<section id="taza" aria-label="Portada"><div class="fija">
-  <div class="escena"><div id="toma" role="img" aria-label="Taza de café blanca sobre un plato, rodeada de granos tostados"><img id="tA" alt=""><img id="tB" alt=""></div>
-    <div id="humo" aria-hidden="true"><img class="vapor" src="img/vapor0.webp" alt=""><img class="vapor" src="img/vapor1.webp" alt=""></div></div>
-  <div class="lado" id="lado"><h1 aria-label="Niebla"><span style="--i:0" aria-hidden="true">N</span><span style="--i:1" aria-hidden="true">i</span><span style="--i:2" aria-hidden="true">e</span><span style="--i:3" aria-hidden="true">b</span><span style="--i:4" aria-hidden="true">l</span><span style="--i:5" aria-hidden="true">a</span></h1>
-    <p>Café de montaña, tostado en casa y servido sin afán.</p><small>Abierto todos los días, de 7 a. m. a 8 p. m.</small></div>
-  <p class="pista" id="pista" aria-hidden="true"><i></i>Baja despacio</p>
-  <div class="oscuro" id="oscuro"></div>
-</div></section>
-
-<section id="casa" aria-labelledby="t-casa">
-  <div class="intro aparece"><h2 id="t-casa">Lo que más se pide</h2><p>Tres bebidas que salen de la misma máquina y saben distinto.</p></div>
-  <article class="bebida"><div class="foto"><img data-p=".08" src="img/espresso.webp" alt="Espresso cayendo en dos tazas oscuras" loading="lazy"></div>
-    <div class="aparece"><h3>Espresso</h3><p>Treinta gramos en veintiocho segundos. Corto, brillante y con final de cacao.</p><p class="precio">$6.000</p></div></article>
-  <article class="bebida"><div class="foto cobre"><img data-p=".05" src="img/latte.webp" alt="Taza azul verdosa con arte latte en forma de hoja" loading="lazy"></div>
-    <div class="aparece"><h3>Capuchino</h3><p>Espresso doble y leche cremada hasta quedar como terciopelo. El dibujo cambia según quién lo sirva.</p><p class="precio">$8.900</p></div></article>
-  <article class="bebida"><div class="foto"><img data-p=".08" src="img/cortado.webp" alt="Vaso de cortado con dibujo en la espuma sobre una mesa de madera" loading="lazy"></div>
-    <div class="aparece"><h3>Cortado</h3><p>Mitad café, mitad leche tibia, en vaso de vidrio. Para quien quiere que sepa a café.</p><p class="precio">$7.200</p></div></article>
+<nav class="barra"><a class="volver" id="volver" href="../index.html">← Mi página</a><a class="carta" href="#carta">Ver la carta</a></nav>
+<section id="subida" aria-label="Portada">
+  <div class="escena">
+    <div class="nombre" aria-hidden="true"><span class="disp" id="nA">Nie</span><span class="disp" id="nB">bla</span></div>
+    <div id="iris"><div class="film" id="film"><img id="tA" alt="Una taza de café sobre granos tostados; la cámara sube hasta quedar encima del café"><img id="tB" alt="" style="opacity:0"></div></div>
+    <div id="oscuro"></div>
+    <div class="lema" id="lema"><p>Café de montaña, tostado en casa y servido sin afán.</p><small>Abierto todos los días, de 7 a. m. a 8 p. m. · Baja despacio</small></div>
+    <div class="final" id="final"><h1 class="disp">Niebla</h1><p>Treinta gramos, veintiocho segundos y nada de afán.</p></div>
+  </div>
 </section>
 
-<section id="origen" aria-labelledby="t-origen"><div>
-  <div class="foto"><img src="img/manos.webp" alt="Dos manos llenas de granos de café tostado" loading="lazy"></div>
-  <div class="aparece"><h2 id="t-origen">Del saco a la taza en nueve días</h2><p>Tostamos los martes en tandas de cinco kilos. El grano reposa una semana antes de llegar al molino.</p><p>En la bolsa va escrita la fecha de tueste. Pasadas cinco semanas, ese café ya no se sirve.</p></div>
-</div></section>
+<section id="casa">
+  <header class="aparece"><h2 class="disp">Lo que más<br>se pide</h2><p>Tres bebidas que salen de la misma máquina y saben distinto.</p></header>
+  <div class="bebidas">
+    <article class="bebida aparece"><div class="arco"><img src="img/espresso.webp" alt="Espresso en taza pequeña" loading="lazy"></div><h3 class="disp">Espresso <b>$6.000</b></h3><p>Treinta gramos en veintiocho segundos. Corto, brillante y con final de cacao.</p></article>
+    <article class="bebida aparece"><div class="arco"><img src="img/local.webp" alt="Capuchino con dibujo en la espuma" loading="lazy"></div><h3 class="disp">Capuchino <b>$8.900</b></h3><p>Espresso doble y leche cremada hasta quedar como terciopelo. El dibujo cambia según quién lo sirva.</p></article>
+    <article class="bebida aparece"><div class="arco"><img src="img/cortado.webp" alt="Cortado en vaso de vidrio" loading="lazy"></div><h3 class="disp">Cortado <b>$7.200</b></h3><p>Mitad café, mitad leche tibia, en vaso de vidrio. Para quien quiere que sepa a café.</p></article>
+  </div>
+</section>
 
-<section id="carta" aria-labelledby="t-carta"><h2 id="t-carta">La carta</h2><p>Precios en pesos colombianos.</p><div id="platos"></div></section>
-</main>
+<section id="origen">
+  <h2 class="disp aparece">Del saco a la taza en nueve días<em>Así llega el grano a tu taza.</em></h2>
+  <ol class="pasos" id="pasos"><span class="llena" aria-hidden="true"></span>
+    <li class="aparece"><b>Martes</b>Tostamos en tandas de cinco kilos, temprano, antes de abrir.</li>
+    <li class="aparece"><b>Siete días</b>El grano reposa una semana en bolsas con válvula antes de llegar al molino.</li>
+    <li class="aparece"><b>La fecha</b>En cada bolsa va escrita la fecha de tueste, a mano.</li>
+    <li class="aparece"><b>Cinco semanas</b>Pasado ese tiempo, ese café ya no se sirve.</li>
+  </ol>
+  <div class="foto-origen aparece"><img src="img/manos.webp" alt="Manos sosteniendo granos de café" loading="lazy"></div>
+</section>
+
+<section id="carta">
+  <h2 class="disp">La carta</h2><p class="sub">Precios en pesos colombianos.</p>
+  <div class="pestanas" role="tablist" id="pestanas"></div>
+  <div id="paneles"></div>
+</section>
+
 <footer><p>Abierto todos los días, de 7 a. m. a 8 p. m. Página de muestra: el café, los datos y los precios son de ejemplo.</p><details><summary>Créditos de las fotos</summary><p>Taza y granos: escena propia hecha en Blender. Fotos CC0 de Wikimedia Commons: Chevanon Photography, rawpixel.com, Matt Hoffman, Nathan Dumlao e Ilham Hanifa. Carta: café helado, cold brew, latte frío y tinto son fotos de Unsplash publicadas con CC0 en Wikimedia Commons; rollo de canela de Andy Li, CC0. Pandebono de El Mono Español, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, y almojábana de Hoako, licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>; las dos recortadas para esta página.</p></details></footer>
+
 <script>
-{
+const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
+if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
 const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),paso=(v,a,b)=>{const t=lim((v-a)/(b-a));return t*t*(3-2*t)};
+// carta en pestañas
 const CARTA={
-// cada producto: [nombre, precio, descripción, foto en img/carta]
 Calientes:[["Tinto","4.500","Taza corta, tueste medio","tinto"],["Espresso","6.000","Treinta gramos, sin prisa","espresso"],["Cortado","7.200","Mitad café, mitad leche","cortado"],["Capuchino","8.900","Espresso doble y leche cremada","capuchino"]],
 "Fríos":[["Café helado","10.500","Espresso, leche fría y hielo","helado"],["Latte frío","9.800","Leche fría, hielo y panela","lattefrio"],["Cold brew","9.500","Dieciocho horas de reposo","coldbrew"]],
 "Para acompañar":[["Almojábana","4.200","Recién horneada","almojabana"],["Rollo de canela","7.500","Con glaseado de panela","canela"],["Pandebono","4.000","Maíz, yuca y queso","pandebono"]]};
-$("platos").innerHTML=Object.entries(CARTA).map(([t,l])=>`<article class="aparece"><h3>${t}</h3><ul>${l.map(([n,p,d,f])=>`<li><img src="img/carta/${f}.webp" width="240" height="240" alt="" loading="lazy"><b>${n}</b><span class="p">$${p}</span><span class="d">${d}</span></li>`).join("")}</ul></article>`).join("");
-const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+const tabs=$("pestanas"),pan=$("paneles");
+Object.entries(CARTA).forEach(([t,l],k)=>{
+  const b=document.createElement("button");b.role="tab";b.id="tab"+k;b.textContent=t;b.setAttribute("aria-selected",k===0);b.setAttribute("aria-controls","pan"+k);tabs.append(b);
+  const p=document.createElement("div");p.className="panel";p.id="pan"+k;p.role="tabpanel";p.setAttribute("aria-labelledby","tab"+k);p.hidden=k!==0;
+  p.innerHTML=l.map(([n,pr,d,f],i)=>`<div class="item" style="--i:${i}"><img src="img/carta/${f}.webp" alt="" loading="lazy" width="84" height="84"><div><b>${n}</b><span>${d}</span><i>$${pr}</i></div></div>`).join("");pan.append(p);
+  b.onclick=()=>{tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));pan.querySelectorAll(".panel").forEach(x=>{x.hidden=x!==p});p.querySelectorAll(".item").forEach(x=>{x.style.animation="none";x.offsetWidth;x.style.animation=""})};
+});
+// aparecer al llegar
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".aparece").forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
-
-// ---------- las 60 fotos de la taza: se cargan en orden y se cambian con opacidad ----------
-const N=60,AW=1200,AH=960,fotos=[],toma=$("toma"),tA=$("tA"),tB=$("tB");
-const carga=i=>new Promise(ok=>{const m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{fotos[i]=m;ok()});m.onerror=ok;m.src=`img/t${String(i).padStart(2,"0")}.webp`});
-(async()=>{await carga(0);sucio=true;for(let i=1;i<N;i+=6){await Promise.all(Array.from({length:6},(_,k)=>i+k<N?carga(i+k):0));sucio=true}})();
+// la película de la taza dentro del iris
+const N=60,AW=1200,AH=960,fotos=[],tA=$("tA"),tB=$("tB");
+const carga=i=>new Promise(ok=>{const m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{fotos[i]=m.src;ok()});m.onerror=ok;m.src=`img/t${String(i).padStart(2,"0")}.webp`});
+(async()=>{await carga(0);sucio=true;const orden=[];for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)if(!orden.includes(i))orden.push(i);for(let i=0;i<orden.length;i+=5){await Promise.all(orden.slice(i,i+5).map(carga));sucio=true}})();
 const cerca=i=>{for(let d=0;d<N;d++){if(fotos[i-d])return i-d;if(fotos[i+d])return i+d}return-1};
-let srcA="",srcB="",opB=-1,sucio=true,w,h,lS,Y=NaN,previo=0;
-const S=$("taza"),lado=$("lado"),humo=$("humo"),osc=$("oscuro"),pista=$("pista"),vap=[...humo.children];
-function medir(){w=innerWidth;h=innerHeight;lS=S.offsetHeight-h;Y=NaN;sucio=true}
-// dónde va la taza: en computador a la derecha y entera; al bajar crece hasta llenar la pantalla
-function coloca(g,zoom){const ancho=w>h&&w>=820;
-  const s0=ancho?Math.min(h*.86/AH,w*.52/AW):Math.min(w*1.35/AW,h*.62/AH),x0=ancho?w*.66:w/2,y0=ancho?h*.53:h*.7;
-  const s1=Math.max(w/AW,h/AH)*1.05,x1=w/2,y1=h/2;
-  const s=(s0+(s1-s0)*g)*zoom,cx=x0+(x1-x0)*g,cy=y0+(y1-y0)*g;
-  toma.style.transform=`translate3d(${cx-AW*s/2}px,${cy-AH*s*.56}px,0) scale(${s})`;
-  const vw=AW*s*.28;for(const v of vap){v.style.setProperty("--vw",vw+"px");v.style.left=cx+"px";v.style.top=(cy-AH*s*.12)+"px"}}
-function dibuja(x){let i=Math.floor(x),t=x-i,j=Math.min(N-1,i+1);if(!(fotos[i]&&fotos[j])){i=cerca(Math.round(x));t=0;j=i;if(i<0)return}
-  const a=fotos[i].src,b=fotos[j].src;if(a!==srcA){srcA=a;tA.src=a}if(b!==srcB){srcB=b;tB.src=b}
-  const o=j===i?0:Math.round(t*100)/100;if(o!==opB){opB=o;tB.style.opacity=o}}
-function cuadro(ms){requestAnimationFrame(cuadro);if(innerWidth!==w||Math.abs(innerHeight-h)>120)medir();
-  const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
-  if(Number.isNaN(Y)||quieto)Y=meta;else Y+=(meta-Y)*(1-Math.exp(-dt*8));
-  if(Y>lS+h)return;
-  const p=lim(Y/lS),vai=quieto?0:(1-Math.cos(ms/1000*.55))*1.1*(1-paso(p,.1,.3));
-  dibuja(Math.min(N-1,paso(p,0,.62)*(N-1)+vai));
-  const g=paso(p,.18,.62),z=1+1.6*paso(p,.72,.95)**2;coloca(g,z);
-  lado.style.opacity=1-paso(p,.08,.3);lado.style.translate=`0 ${-paso(p,.05,.35)*60}px`;
-  humo.style.opacity=1-paso(p,.05,.3);pista.style.opacity=1-paso(p,0,.06);osc.style.opacity=paso(p,.82,1)}
-addEventListener("resize",medir);medir();requestAnimationFrame(cuadro);
-
-// fotos de las bebidas con un leve movimiento al bajar
-const mov=[...document.querySelectorAll("[data-p]")];
-if(!quieto)addEventListener("scroll",()=>{for(const m of mov){const r=m.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
-  const c=(r.top+r.height/2-innerHeight/2)/innerHeight;m.style.transform=`translate3d(0,${c*-r.height*m.dataset.p*2}px,0)`}},{passive:true});
+const S=$("subida"),iris=$("iris"),film=$("film"),nA=$("nA"),nB=$("nB"),osc=$("oscuro"),lema=$("lema"),fin=$("final"),pasos=$("pasos"),arcos=[...document.querySelectorAll(".arco img")];
+let w,h,R,cub,lS,Y=NaN,previo=0,sucio=true,srcA="",srcB="";
+function medir(){w=innerWidth;h=innerHeight;R=Math.min(w,h)*(w<820?.62:.52);iris.style.setProperty("--r",R+"px");
+  cub=Math.max(w/AW,h/AH);film.style.width=AW*cub+"px";film.style.height=AH*cub+"px";film.style.margin=`${-AH*cub/2}px 0 0 ${-AW*cub/2}px`;
+  lS=S.offsetHeight-h;Y=NaN;sucio=true}
+addEventListener("resize",medir);medir();
+const c01=x=>Math.min(1,Math.max(0,x)),paso=(x,a,b)=>c01((x-a)/(b-a)),suave=x=>x*x*(3-2*x);
+function pinta(p){
+  // fotos: la cámara sube durante casi todo el recorrido
+  const f=Math.min(N-1,suave(paso(p,.02,.9))*(N-1)),i=Math.floor(f),fr=f-i,a=cerca(i),b=cerca(Math.min(N-1,i+1));
+  if(a>=0&&fotos[a]!==srcA){tA.src=srcA=fotos[a]}
+  if(b>=0&&b!==a&&fr>.02){if(fotos[b]!==srcB)tB.src=srcB=fotos[b];tB.style.opacity=fr.toFixed(3)}else tB.style.opacity=0;
+  // el iris crece hasta cubrir toda la pantalla
+  const g=suave(paso(p,.06,.62)),full=Math.hypot(w,h)/R*1.02,s=1+(full-1)*g;
+  iris.style.transform=`scale(${s.toFixed(4)})`;film.style.transform=`scale(${(1/s).toFixed(4)})`;
+  // el nombre se abre hacia los lados
+  const ab=suave(paso(p,0,.5)),dx=ab*(w<820?h*.6:w*.55);
+  if(w<820){nA.style.transform=`translate3d(0,${-dx}px,0)`;nB.style.transform=`translate3d(0,${dx}px,0)`}else{nA.style.transform=`translate3d(${-dx}px,0,0)`;nB.style.transform=`translate3d(${dx}px,0,0)`}
+  lema.style.opacity=1-paso(p,.005,.06);
+  const o=paso(p,.78,.94);osc.style.opacity=(o*.72).toFixed(3);fin.style.opacity=o.toFixed(3);fin.style.transform=`translate3d(0,calc(-50% + ${(1-o)*30}px),0)`;
 }
-</script>
-<script>
-{// botón para volver a la página principal de Frank
-const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
-if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
+  if(Number.isNaN(Y)||quieto)Y=meta;else if(Math.abs(meta-Y)>.3)Y+=(meta-Y)*(1-Math.exp(-dt*8));else if(!sucio)return;else Y=meta;
+  sucio=false;
+  if(Y<=lS+h)pinta(c01(Y/lS));
+  // fotos de las bebidas con un poco de parallax
+  for(const im of arcos){const r=im.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<h){const k=(r.top+r.height/2-h/2)/h;im.style.setProperty("--py",(-9-k*9).toFixed(1)+"%")}}
+  const r=pasos.getBoundingClientRect();if(r.top<h&&r.bottom>0)pasos.style.setProperty("--lleno",c01((h*.6-r.top)/r.height).toFixed(3));
 }
+requestAnimationFrame(cuadro);
 </script>
 </body>
 </html>
