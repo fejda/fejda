@@ -200,7 +200,7 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
   <div class="probador" id="probar" aria-label="Probador de proyectos">
     <div class="prob-top"><b id="probNombre">Probador</b>
       <div class="selector" id="disp" role="group" aria-label="Ver como"><span class="pild" id="pild" aria-hidden="true"></span><button data-d="pc" aria-pressed="true">Computador</button><button data-d="cel" aria-pressed="false">Celular</button></div></div>
-    <div class="pantalla pc" id="pantalla"><div class="poster" id="poster"><img id="posterImg" src="img/taza.webp" alt=""></div><iframe id="marco" title="Vista del modelo" loading="lazy" tabindex="-1"></iframe><span class="carga" id="carga">Cargando…</span></div>
+    <div class="pantalla pc" id="pantalla"><div class="poster" id="poster"><img id="posterImg" src="img/taza.webp" alt=""></div><iframe id="marco" name="probador-fejda" title="Vista del proyecto" loading="lazy" tabindex="-1"></iframe><span class="carga" id="carga">Cargando…</span></div>
     <div class="como-uso" id="comoUso"></div>
     <div class="modelitos" id="modelitos" role="group" aria-label="Elegir proyecto"></div>
     <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el proyecto aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
@@ -340,6 +340,9 @@ function pinta(){const n=NEG[sel.neg],c=COL[sel.col],f=FOR[sel.for];
   if(!quieto)L.animate([{transform:"scale(.985)",opacity:.85},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
   $("pedir").href=wa(`Hola, vi en FEJDA un proyecto de ${n[0].toLowerCase()} con este estilo y me interesa: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
 pinta();
+// ---------- una sola música a la vez ----------
+function callaProbador(){try{const w=F.contentWindow;if(!w)return;w.document.querySelectorAll("audio").forEach(a=>a.pause());w.eval('if(typeof Musica!=="undefined"&&Musica.audio){Musica.audio.pause();Musica.on=false;if(Musica.marca)Musica.marca()}')}catch(e){}}
+addEventListener("blur",()=>{setTimeout(()=>{if(document.activeElement===F)musica.pausa()},0)});
 // ---------- temas: claro, oscuro y Navidad ----------
 $("verTodos").textContent=`Ver los ${MODELOS.length} proyectos`;
 const raiz=document.documentElement,metaColor=document.querySelector('meta[name="theme-color"]');
@@ -366,7 +369,7 @@ const musica=(()=>{const L=[["Navidad, Navidad","navidad-1-navidad-navidad"],["L
   let i=0,a=null;const bt=$("vPlay");
   function marca(){const on=a&&!a.paused;bt.innerHTML=on?PAUSA:PLAY;bt.setAttribute("aria-label",on?"Pausar la música navideña":"Poner la música navideña");$("vNombre").textContent=L[i][0]}
   function carga(){if(!a){a=new Audio();a.preload="none";a.volume=.55;a.addEventListener("ended",()=>{i=(i+1)%L.length;carga();toca()});a.addEventListener("play",marca);a.addEventListener("pause",marca)}a.src=`img/navidad/${L[i][1]}.mp3`}
-  function toca(){if(!a)carga();a.play().catch(()=>{});marca()}
+  function toca(){if(!a)carga();callaProbador();a.play().catch(()=>{});marca()}
   bt.onclick=()=>{if(a&&!a.paused)a.pause();else toca()};
   $("vSig").onclick=()=>{i=(i+1)%L.length;carga();toca()};
   marca();
@@ -374,7 +377,7 @@ const musica=(()=>{const L=[["Navidad, Navidad","navidad-1-navidad-navidad"],["L
 ponTema(raiz.dataset.tema||"claro",false);
 // ---------- vista en grande ----------
 const V=$("vista"),VF=$("vmarco");
-function abre(i){const m=MODELOS[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;V.hidden=false;document.body.style.overflow="hidden";VF.src=`${m.k}/index.html`;$("vcerrar").focus({preventScroll:true})}
+function abre(i){callaProbador();musica.pausa();const m=MODELOS[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;V.hidden=false;document.body.style.overflow="hidden";VF.src=`${m.k}/index.html`;$("vcerrar").focus({preventScroll:true})}
 function cierra(){V.hidden=true;VF.src="about:blank";document.body.style.overflow="";$("grande").focus({preventScroll:true})}
 $("vcerrar").onclick=cierra;addEventListener("keydown",e=>{if(e.key==="Escape"&&!V.hidden)cierra()});
 addEventListener("message",e=>{if(e.data==="cerrar-modelo"&&!V.hidden)cierra()});
