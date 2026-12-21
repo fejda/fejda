@@ -3,216 +3,319 @@
 <head>
 <meta charset="utf-8">
 <title>FEJDA, páginas web con movimiento</title>
-<meta name="description" content="Frank hace páginas web con movimiento: menús, páginas de muestra, detalles virtuales y páginas que funcionan.">
+<meta name="description" content="Frank hace páginas web con movimiento para negocios y regalos: menús, tiendas de muestra y detalles virtuales. Pruébalas en computador y en celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14111F">
+<meta name="theme-color" content="#F2F3F7">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&family=Space+Grotesk:wght@500;700&family=Caveat:wght@600&display=swap">
 <style>
-:root{--noche:#14111F;--tinta:#14111F;--papel:#F4F1FA;--lila:#B9A7FF;--durazno:#FFB38A;--suave:#A9A3BD;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px)}
+:root{--fondo:#F2F3F7;--blanco:#FFFFFF;--tinta:#161827;--gris:#5B6074;--linea:#DCDFE8;--violeta:#5B45F0;--mandarina:#FF7A45;--verde:#1FAF74;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px);--radio:22px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
-body{background:var(--noche);color:var(--papel);font:400 clamp(15px,1.05vw,17px)/1.55 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--fondo);color:var(--tinta);font:400 clamp(16px,1.05vw,17.5px)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3,.marca{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.95}
-:focus-visible{outline:3px solid var(--durazno);outline-offset:3px}
-button{font:inherit;cursor:pointer}
-.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--papel);color:var(--tinta);font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--tinta);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
 .boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.97)}
-.boton.claro{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1.5px #F4F1FA55}
-.boton.wa{background:#25D366;color:#06301A}
+.boton.claro{background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.boton.wa{background:var(--verde)}
+.seccion{padding:clamp(70px,9vw,130px) var(--pad)}
+.cab{max-width:760px;margin-bottom:clamp(30px,4vw,56px)}
+.cab h2{font-size:clamp(34px,4.2vw,64px)}
+.cab p{color:var(--gris);margin-top:12px;font-size:clamp(17px,1.25vw,20px)}
 /* barra */
-#arriba{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);transition:transform .35s var(--ease),background .3s}
-#arriba.baja{transform:translateY(-100%)}
-#arriba.solida{background:#14111FE6;backdrop-filter:blur(8px)}
-.marca{font-size:24px;text-decoration:none}
-#arriba nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-weight:500;font-size:15px}
-#arriba nav a:not(.boton){text-decoration:none;opacity:.8}#arriba nav a:not(.boton):hover{opacity:1}
-#arriba .boton{min-height:40px;padding:0 16px}
-/* el carrusel curvo: los modelos giran por dentro de un cilindro */
-#modelos{position:relative}
-.escena{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#2A2342 0%,var(--noche) 70%)}
-.cil{position:absolute;inset:0;perspective:1300px;perspective-origin:50% 52%}
-.anillo{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.carta{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:22px;overflow:hidden;background:var(--c);backface-visibility:hidden;cursor:pointer;border:0;padding:0;color:inherit;text-align:left}
-.carta img{position:absolute;left:50%;top:46%;width:var(--w);transform:translate(-50%,-50%);pointer-events:none}
-.carta .sombra{position:absolute;inset:0;background:#0B0915;opacity:var(--o,0);pointer-events:none}
-.carta .grupo{position:absolute;left:14px;top:14px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px;background:#0003;color:var(--t);backdrop-filter:blur(4px)}
-.carta b{position:absolute;left:16px;bottom:14px;font:800 22px/1 Syne,sans-serif;color:var(--t)}
-.rotulo{position:absolute;left:var(--pad);bottom:clamp(22px,5svh,54px);right:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:24px;z-index:3;pointer-events:none}
-.rotulo>*{pointer-events:auto}
-.nombre{overflow:hidden;height:min(13vw,17svh)}
-.nombre h1{font-size:min(13vw,17svh);line-height:1;white-space:nowrap;transition:transform .55s var(--ease),opacity .4s}
-.nombre h1.sale{transform:translate3d(0,-100%,0);opacity:0}
-.nombre h1.entra{transform:translate3d(0,100%,0);opacity:0;transition:none}
-.info{max-width:360px}
-.info .tipo{color:var(--durazno);font-weight:600}
-.info p{color:#D7D2E6;margin:6px 0 16px;min-height:4.6em}
-.info .acc{display:flex;gap:10px;flex-wrap:wrap}
-.lema{position:absolute;left:var(--pad);top:clamp(80px,13svh,130px);max-width:min(560px,86vw);z-index:3}
-.lema h2{font-size:clamp(26px,2.8vw,44px);line-height:1.02}
-.lema p{color:var(--suave);margin-top:10px;max-width:30em}
-.contador{position:absolute;right:var(--pad);top:clamp(86px,14svh,136px);z-index:3;text-align:right;font:800 15px/1 Syne,sans-serif;color:var(--suave)}
-.contador b{display:block;font-size:clamp(34px,3.4vw,52px);color:var(--papel);font-variant-numeric:tabular-nums}
-.contador .gira{display:flex;gap:8px;justify-content:end;margin-top:12px}
-.contador .gira button{width:44px;height:44px;border-radius:50%;border:1px solid #F4F1FA44;background:#14111F80;color:var(--papel);font-size:17px;transition:transform .15s var(--ease),background .2s}
-.contador .gira button:hover{background:var(--papel);color:var(--tinta)}.contador .gira button:active{transform:scale(.93)}
-/* tipos */
-#tipos{padding:clamp(80px,11vw,160px) var(--pad);background:var(--papel);color:var(--tinta);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0}
-#tipos h2{font-size:clamp(44px,6vw,104px);max-width:12em}
-.lista-tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(40px,5vw,70px)}
-.tipo-c{border-radius:22px;padding:24px;background:#E7E1F5;display:flex;flex-direction:column;gap:10px;min-height:220px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
-.tipo-c:hover{transform:translateY(-4px);background:var(--lila)}
-.tipo-c h3{font-size:clamp(24px,2vw,32px)}
-.tipo-c p{color:#4C465E}
-.tipo-c span{margin-top:auto;font-weight:600}
-/* cómo trabajo */
-#como{background:var(--papel);color:var(--tinta);padding:0 var(--pad) clamp(80px,11vw,160px)}
-#como h2{font-size:clamp(40px,5vw,86px);margin-bottom:clamp(30px,4vw,60px)}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);list-style:none;counter-reset:p}
-.pasos li{border-top:3px solid var(--tinta);padding-top:18px;counter-increment:p}
-.pasos li::before{content:counter(p);font:800 clamp(40px,4vw,64px)/1 Syne,sans-serif;color:#7C6BD6;display:block;margin-bottom:12px}
-.pasos b{display:block;font:800 22px/1.1 Syne,sans-serif;margin-bottom:6px}
-.pasos p{color:#4C465E}
+#arriba{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:#F2F3F7E8;backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+#arriba.linea{border-color:var(--linea)}
+.marca{font:700 22px/1 "Familjen Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.marca i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--violeta),var(--mandarina),var(--violeta))}
+#arriba nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,26px);font-weight:700;font-size:15px}
+#arriba nav a:not(.boton){text-decoration:none;color:var(--gris)}#arriba nav a:not(.boton):hover{color:var(--tinta)}
+#arriba .boton{min-height:40px;padding:0 14px}
+/* portada con probador */
+#inicio{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,90px) var(--pad) clamp(60px,7vw,100px)}
+#inicio h1{font-size:clamp(42px,5.2vw,86px)}
+#inicio .bajada{color:var(--gris);font-size:clamp(18px,1.35vw,21px);margin:18px 0 22px;max-width:30em}
+.checks{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.checks li{display:flex;gap:12px;align-items:start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#E6E2FF;color:var(--violeta);font-weight:700;font-size:14px;margin-top:1px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap}
+.probador{background:var(--blanco);border-radius:28px;padding:16px;box-shadow:0 30px 80px -40px #161827AA,0 0 0 1px var(--linea)}
+.prob-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.prob-top b{font:700 15px/1 "Familjen Grotesk",sans-serif}
+.selector{display:inline-flex;padding:4px;border-radius:12px;background:var(--fondo);position:relative}
+.selector button{position:relative;z-index:1;border:0;background:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:14px;color:var(--gris);transition:color .25s}
+.selector button[aria-pressed="true"]{color:var(--tinta)}
+.selector .pild{position:absolute;top:4px;bottom:4px;border-radius:9px;background:var(--blanco);box-shadow:0 2px 8px #0001;transition:transform .35s var(--ease),width .35s var(--ease)}
+.pantalla{position:relative;margin:auto;overflow:hidden;background:#0D0E17;transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease)}
+.pantalla.pc{width:100%;aspect-ratio:16/10;border-radius:14px}
+.pantalla.cel{width:min(300px,72%);aspect-ratio:390/780;border-radius:34px;box-shadow:0 0 0 8px #0D0E17}
+.pantalla iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .35s}
+.pantalla iframe.lista{opacity:1}
+.pantalla .poster{position:absolute;inset:0;display:grid;place-items:center;background:var(--c,#222);transition:opacity .35s}
+.pantalla .poster img{width:60%;max-height:70%;object-fit:contain}
+.pantalla .poster.fuera{opacity:0;pointer-events:none}
+.pantalla .carga{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;font-weight:700;color:#fff;background:#0008;padding:6px 12px;border-radius:99px}
+.modelitos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-bottom:2px}
+.modelitos::-webkit-scrollbar{display:none}
+.modelitos button{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:6px 12px 6px 6px;font-weight:700;font-size:14px;transition:border-color .2s,background .2s}
+.modelitos button i{width:28px;height:28px;border-radius:8px;background:var(--c)}
+.modelitos button[aria-pressed="true"]{border-color:var(--tinta);background:var(--fondo)}
+.como-uso{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:var(--gris)}
+.gesto{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#FFF0E8;color:#9A3A10;font-weight:700}
+.prob-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.prob-pie a,.prob-pie button{font-weight:700;font-size:14px}
+/* modelos */
+#modelos{background:var(--blanco);border-radius:clamp(26px,4vw,48px)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filtros button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.filtros button span{color:var(--gris);font-weight:400;margin-left:4px}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.filtros button[aria-pressed="true"] span{color:#fff9}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(14px,2vw,24px)}
+.ficha{display:flex;flex-direction:column;border-radius:var(--radio);background:var(--fondo);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.ficha:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px #16182799}
+.ficha[hidden]{display:none}
+.ficha .vis{position:relative;aspect-ratio:16/10;background:var(--c);display:grid;place-items:center;overflow:hidden}
+.ficha .vis img{width:var(--w);max-height:82%;object-fit:contain;transition:transform .6s var(--ease)}
+.ficha:hover .vis img{transform:scale(1.05) rotate(-2deg)}
+.ficha .tag{position:absolute;left:12px;top:12px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px;background:#ffffffE6;color:var(--tinta)}
+.ficha .cuerpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ficha h3{font-size:26px}
+.ficha .tipo{color:var(--gris);font-weight:700;font-size:14px;margin-top:-6px}
+.ficha dl{display:grid;gap:8px;font-size:15px}
+.ficha dt{font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--violeta)}
+.ficha dd{color:#30344A}
+.pasitos{display:flex;flex-wrap:wrap;gap:6px}
+.pasitos span{font-size:13.5px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--blanco);border:1px solid var(--linea)}
+.ficha .acc{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.ficha .acc .boton{min-height:42px;font-size:14.5px;flex:1}
+/* mezclador de estilos */
+#estilos .mezcla{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,3vw,48px);align-items:start}
+.controles{display:grid;gap:22px;position:sticky;top:90px}
+.grupo-c b{display:block;font:700 15px/1 "Familjen Grotesk",sans-serif;margin-bottom:10px}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;transition:all .2s}
+.opciones button[aria-pressed="true"]{border-color:var(--violeta);background:#ECE9FF;color:var(--violeta)}
+.pedir{margin-top:6px}
+.lienzo{--a:#B5642B;--b:#F6EBDD;--t:#2B1A12;--f:"Young Serif",serif;border-radius:24px;overflow:hidden;background:var(--b);color:var(--t);box-shadow:0 30px 70px -40px #161827AA,0 0 0 1px var(--linea);transition:background .6s var(--ease),color .6s var(--ease)}
+.l-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-weight:700;font-size:14px}
+.l-nav .l-logo{font-family:var(--f);font-size:22px}
+.l-nav span:last-child{padding:8px 12px;border-radius:99px;background:var(--a);color:var(--b);transition:background .6s}
+.l-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:clamp(18px,3vw,40px) 22px clamp(26px,4vw,50px)}
+.l-hero h3{font-family:var(--f);font-weight:400;font-size:clamp(32px,3.6vw,58px);line-height:1;letter-spacing:-.01em}
+.l-hero p{margin:12px 0 18px;opacity:.8;font-size:15.5px}
+.l-hero .l-btn{display:inline-block;padding:12px 18px;border-radius:var(--r,99px);background:var(--a);color:var(--b);font-weight:700;font-size:14.5px;transition:background .6s,border-radius .4s}
+.l-img{aspect-ratio:1;border-radius:var(--fr,50%);background:color-mix(in srgb,var(--a) 22%,var(--b));display:grid;place-items:center;overflow:hidden;transition:border-radius .5s var(--ease),background .6s}
+.l-img img{width:78%;transition:transform .6s var(--ease)}
+.lienzo.animado .l-img img{animation:flota 3s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-10px) rotate(3deg)}}
+.l-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 22px}
+.l-items div{border-radius:14px;padding:14px;background:color-mix(in srgb,var(--a) 12%,var(--b));font-size:14px;transition:background .6s}
+.l-items b{display:block;font-family:var(--f);font-weight:400;font-size:19px;margin-bottom:2px}
+.nota-l{color:var(--gris);font-size:14.5px;margin-top:12px}
+/* incluye */
+.incluye{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.incluye div{background:var(--blanco);border-radius:18px;padding:20px;box-shadow:0 0 0 1px var(--linea)}
+.incluye b{display:block;font:700 19px/1.15 "Familjen Grotesk",sans-serif;margin-bottom:6px}
+.incluye p{color:var(--gris);font-size:15px}
+.incluye i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#E6E2FF;color:var(--violeta);font-style:normal;font-size:20px;margin-bottom:14px}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:p;margin-top:clamp(40px,5vw,70px)}
+.pasos li{counter-increment:p;position:relative;padding:20px;border-radius:18px;background:var(--tinta);color:#fff}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mandarina);color:var(--tinta);font-weight:700;margin-bottom:14px}
+.pasos b{display:block;font:700 19px/1.15 "Familjen Grotesk",sans-serif;margin-bottom:4px}
+.pasos p{color:#C9CCDA;font-size:15px}
+/* preguntas */
+.preguntas{max-width:860px}
+.preguntas details{border-bottom:1px solid var(--linea);padding:18px 0}
+.preguntas summary{cursor:pointer;font:700 clamp(18px,1.4vw,21px)/1.3 "Familjen Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.preguntas summary::after{content:"+";font-size:24px;line-height:1;transition:transform .25s var(--ease)}
+.preguntas details[open] summary::after{transform:rotate(45deg)}
+.preguntas p{color:var(--gris);margin-top:10px;max-width:46em}
 /* contacto */
-#contacto{background:var(--durazno);color:var(--tinta);padding:clamp(80px,11vw,170px) var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
-#contacto h2{font-size:clamp(52px,8vw,140px)}
-#contacto p{font-size:clamp(17px,1.4vw,21px);max-width:24em;margin-bottom:22px}
-#contacto .boton{background:var(--tinta);color:var(--papel)}
-#contacto .boton.wa{background:#25D366;color:#06301A}
-footer{padding:36px var(--pad) 46px;color:var(--suave);font-size:14px}
-footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--papel)}footer details p{margin-top:8px;max-width:70em}
-.globo{position:fixed;right:18px;bottom:18px;z-index:35;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px #0009;transition:transform .25s var(--ease),opacity .3s}
-.globo:hover{transform:scale(1.06)}.globo.oculto{opacity:0;pointer-events:none;transform:scale(.8)}
-.globo svg{width:30px;height:30px}
+#contacto{margin:0 var(--pad) clamp(40px,5vw,70px);border-radius:clamp(26px,4vw,48px);background:linear-gradient(120deg,var(--violeta),#7B5BFF 50%,var(--mandarina));color:#fff;padding:clamp(56px,8vw,110px) clamp(24px,5vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:end}
+#contacto h2{font-size:clamp(40px,5.6vw,92px)}
+#contacto p{font-size:clamp(17px,1.3vw,20px);margin-bottom:20px;max-width:26em}
+#contacto .boton{background:#fff;color:var(--tinta)}
+footer{padding:0 var(--pad) 44px;color:var(--gris);font-size:14px}
+footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);font-weight:700}footer details p{margin-top:8px;max-width:70em}
+.globo{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;height:56px;border-radius:99px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px #0008;transition:transform .25s var(--ease)}
+.globo:hover{transform:translateY(-2px)}
+.globo span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffff26}
+.globo svg{width:26px;height:26px}
 /* vista en grande */
-#vista{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto 1fr;background:var(--tinta);transform-origin:0 0;will-change:transform}
+#vista{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto 1fr;background:var(--tinta);color:#fff}
 #vista[hidden]{display:none}
 #vista header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(2vw,10px)}
-#vista header b{font:800 20px/1.1 Syne,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vista header b{font:700 18px/1.1 "Familjen Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vista header div{display:flex;gap:8px;flex:none}
-#vista header .boton{min-height:44px}
-#vista iframe{width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .3s}
-#vista.lista iframe{opacity:1}
-@media(max-width:900px){
-  .lista-tipos,.pasos{grid-template-columns:1fr 1fr}
+#vista iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:980px){
+  #inicio,#estilos .mezcla{grid-template-columns:1fr}
+  .controles{position:static}
+  .pasos{grid-template-columns:1fr 1fr}
   #contacto{grid-template-columns:1fr}
-  .rotulo{flex-direction:column;align-items:start;gap:10px}
-  .info p{min-height:0}
-  .contador{top:auto;bottom:clamp(22px,5svh,54px)}
-  .contador{display:none}
-  .lema h2{font-size:24px}.lema p{display:none}
   #arriba nav a:not(.boton){display:none}
 }
-@media(max-width:520px){.lista-tipos,.pasos{grid-template-columns:1fr}#vista header .boton.claro{display:none}}
+@media(max-width:560px){.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header id="arriba"><a class="marca" href="#modelos">FEJDA</a><nav><a href="#tipos">Tipos</a><a href="#como">Cómo trabajo</a><a class="boton wa" data-wa href="#contacto">WhatsApp</a></nav></header>
-<section id="modelos" aria-label="Modelos de ejemplo">
-  <div class="escena">
-    <div class="lema"><h2>Hago páginas web que se mueven.</h2><p>Baja o arrastra: los modelos giran. Toca uno para verlo aquí mismo.</p></div>
-    <div class="contador"><span>Modelo</span><b id="num">01 / 08</b><div class="gira"><button id="ant" aria-label="Modelo anterior">←</button><button id="sig" aria-label="Modelo siguiente">→</button></div></div>
-    <div class="cil" id="cil"><div class="anillo" id="anillo"></div></div>
-    <div class="rotulo">
-      <div class="nombre" aria-live="polite"><h1 id="titulo">Niebla</h1></div>
-      <div class="info"><span class="tipo" id="tipo"></span><p id="linea"></p><div class="acc" id="acc"></div></div>
+<header id="arriba"><a class="marca" href="#inicio"><i aria-hidden="true"></i>FEJDA</a><nav><a href="#probar">Probar</a><a href="#modelos">Modelos</a><a href="#estilos">Estilos</a><a href="#como">Cómo trabajo</a><a class="boton wa" data-wa href="#contacto">WhatsApp</a></nav></header>
+<main>
+<section id="inicio">
+  <div>
+    <h1>Páginas web que se mueven, hechas para tu negocio</h1>
+    <p class="bajada">Menús, tiendas y detalles para regalar. Cada modelo se mueve distinto y aquí mismo lo pruebas en computador y en celular.</p>
+    <ul class="checks"><li>Se ven bien en celular y en computador.</li><li>Las animaciones son livianas, para que carguen rápido.</li><li>Tus clientes te escriben directo por WhatsApp.</li></ul>
+    <div class="acciones"><a class="boton" href="#modelos">Ver los 8 modelos</a><a class="boton claro" data-wa href="#">Escribir por WhatsApp</a></div>
+  </div>
+  <div class="probador" id="probar" aria-label="Probador de modelos">
+    <div class="prob-top"><b id="probNombre">Probador</b>
+      <div class="selector" id="disp" role="group" aria-label="Ver como"><span class="pild" id="pild" aria-hidden="true"></span><button data-d="pc" aria-pressed="true">Computador</button><button data-d="cel" aria-pressed="false">Celular</button></div></div>
+    <div class="pantalla pc" id="pantalla"><div class="poster" id="poster"><img id="posterImg" alt=""></div><iframe id="marco" title="Vista del modelo" loading="lazy" tabindex="-1"></iframe><span class="carga" id="carga">Cargando…</span></div>
+    <div class="como-uso" id="comoUso"></div>
+    <div class="modelitos" id="modelitos" role="group" aria-label="Elegir modelo"></div>
+    <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el modelo aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
+  </div>
+</section>
+
+<section class="seccion" id="modelos">
+  <div class="cab"><h2>Ocho modelos, cada uno con su forma de moverse</h2><p>Mira qué hace cada uno, cómo se usa y para qué tipo de negocio sirve. Los nombres y precios son de ejemplo.</p></div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+  <div class="fichas" id="fichas"></div>
+</section>
+
+<section class="seccion" id="estilos">
+  <div class="cab"><h2>Mezcla un estilo y mira cómo cambia</h2><p>Escoge el tipo de negocio, los colores y el movimiento. La vista de la derecha cambia al instante. Si te gusta, me lo pides tal cual por WhatsApp.</p></div>
+  <div class="mezcla">
+    <div class="controles">
+      <div class="grupo-c"><b>Tu negocio</b><div class="opciones" data-k="neg"></div></div>
+      <div class="grupo-c"><b>Colores</b><div class="opciones" data-k="col"></div></div>
+      <div class="grupo-c"><b>Letra</b><div class="opciones" data-k="let"></div></div>
+      <div class="grupo-c"><b>Formas</b><div class="opciones" data-k="for"></div></div>
+      <div class="grupo-c"><b>Movimiento</b><div class="opciones" data-k="mov"></div></div>
+      <a class="boton wa pedir" id="pedir" href="#" target="_blank" rel="noopener">Pedir este estilo por WhatsApp</a>
+    </div>
+    <div>
+      <div class="lienzo" id="lienzo" aria-live="polite">
+        <div class="l-nav"><span class="l-logo" id="lLogo">Niebla</span><span id="lNav">Pedir</span></div>
+        <div class="l-hero"><div><h3 id="lTit">Café de montaña</h3><p id="lTxt">Tostado en casa y servido sin afán.</p><span class="l-btn" id="lBtn">Ver la carta</span></div><div class="l-img"><img id="lImg" src="img/taza.webp" alt=""></div></div>
+        <div class="l-items" id="lItems"></div>
+      </div>
+      <p class="nota-l">Es una vista rápida para elegir. La página de verdad lleva tus fotos, tus textos y su propio movimiento.</p>
     </div>
   </div>
 </section>
-<section id="tipos">
-  <h2>Cuatro tipos de página, cada una con su forma de moverse</h2>
-  <div class="lista-tipos" id="ltipos"></div>
-</section>
-<section id="como">
-  <h2>Así pasamos de una idea a tu página</h2>
+
+<section class="seccion" id="como">
+  <div class="cab"><h2>Qué trae tu página</h2><p>Lo mismo que ves en los modelos, con tu marca.</p></div>
+  <div class="incluye">
+    <div><i aria-hidden="true">▢</i><b>Celular y computador</b><p>Cada parte se acomoda al tamaño de la pantalla, sin cortes.</p></div>
+    <div><i aria-hidden="true">↯</i><b>Movimiento liviano</b><p>Animaciones que no traban equipos sencillos ni celulares.</p></div>
+    <div><i aria-hidden="true">✆</i><b>Botón de WhatsApp</b><p>Tus clientes te escriben con un toque, con el mensaje listo.</p></div>
+    <div><i aria-hidden="true">◐</i><b>Tus fotos o fotos libres</b><p>Uso tus fotos o fotos con licencia libre, con su crédito.</p></div>
+    <div><i aria-hidden="true">↗</i><b>Un enlace para compartir</b><p>La pasas por WhatsApp, redes o un código QR.</p></div>
+  </div>
   <ol class="pasos">
     <li><b>Me escribes</b><p>Por WhatsApp me cuentas qué vendes y a quién le quieres llegar.</p></li>
-    <li><b>Eliges un modelo</b><p>Un menú, una página de muestra, un detalle o algo nuevo.</p></li>
+    <li><b>Eliges un modelo</b><p>Uno de los ocho o una mezcla de estilos.</p></li>
     <li><b>La adapto</b><p>Pongo tu marca, tus fotos, tus productos y tus precios.</p></li>
-    <li><b>Queda lista</b><p>Rápida en celular y en computador, para compartir con un enlace.</p></li>
+    <li><b>Queda lista</b><p>La revisas en tu celular y la compartes con un enlace.</p></li>
   </ol>
 </section>
+
+<section class="seccion" id="preguntas" style="padding-top:0">
+  <div class="cab"><h2>Preguntas</h2></div>
+  <div class="preguntas">
+    <details><summary>¿Los negocios de los modelos son reales?</summary><p>No. Niebla, Encino, Trote, Ocaso y los detalles son ejemplos para mostrar lo que se puede hacer. Las marcas, los nombres y los precios son de muestra.</p></details>
+    <details><summary>¿Puedo poner mis propias fotos?</summary><p>Sí. Lo mejor son tus fotos. Si no tienes, uso fotos con licencia libre y pongo su crédito al pie.</p></details>
+    <details><summary>¿Se ve bien en celular?</summary><p>Sí. Prueba cualquier modelo arriba con el botón Celular: así se ve en un teléfono.</p></details>
+    <details><summary>¿Cómo empiezo?</summary><p>Escríbeme por WhatsApp con el nombre de tu negocio y el modelo o el estilo que te gustó.</p></details>
+  </div>
+</section>
+
 <section id="contacto">
   <h2>¿Hacemos la de tu negocio?</h2>
-  <div><p>Todos los modelos de arriba son de ejemplo. La tuya la hago a la medida, con lo que vendes y como lo cuentas.</p><a class="boton wa" data-wa href="#">Escribir por WhatsApp</a> <a class="boton" href="#modelos">Ver los modelos otra vez</a></div>
+  <div><p>Cuéntame qué vendes y cuál modelo te gustó. Te respondo por WhatsApp.</p><a class="boton" data-wa href="#">Escribir por WhatsApp</a></div>
 </section>
+</main>
 <footer><p>Página de muestra: las marcas, los nombres, las medidas y los precios de los modelos son de ejemplo.</p><details><summary>Créditos</summary><p>Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Taza y granos: escena propia hecha en Blender. Pizza: Izzo1993, Wikimedia Commons, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada. Horno y fuego: fotos CC0 de Wikimedia Commons. Gafas de sol: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Palmeras: Stuart Guest-Smith, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>. La imagen de nn-tienda es una captura de su pantalla de ingreso. Los créditos completos están al pie de cada modelo.</p></details></footer>
-<a class="globo" id="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
-<div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir en otra pestaña</a><button class="boton" id="vcerrar" type="button">Cerrar</button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
+<a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>¿Quieres una?</b></a>
+<div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir en otra pestaña</a><button class="boton" id="vcerrar" type="button" style="background:#fff;color:var(--tinta)">Cerrar</button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
 <script>
 {
-const WHATSAPP="573217811219",MENSAJE="Hola, vi tus páginas de ejemplo y quiero una para mi negocio.";
+const WHATSAPP="573217811219";
+const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll("[data-wa]").forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;a.target="_blank";a.rel="noopener"});
-const GRUPOS={menu:"Menú",muestra:"Página de muestra",detalle:"Detalle virtual",funcional:"Página funcional"};
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi tus páginas de ejemplo y quiero una para mi negocio.");a.target="_blank";a.rel="noopener"});
+addEventListener("scroll",()=>$("arriba").classList.toggle("linea",scrollY>10),{passive:true});
+const GRUPOS={menu:["Menú","Menús"],muestra:["Tienda de muestra","Tiendas"],detalle:["Detalle virtual","Detalles"],funcional:["Página funcional","Funcionales"]};
 const MODELOS=[
- {g:"menu",k:"niebla",nombre:"Niebla",tipo:"Café de montaña",linea:"Una ventana redonda se abre sobre la taza y la cámara sube hasta el café.",foto:"img/taza.webp",c:"#C9732E",t:"#FFF8EE",w:"84%"},
- {g:"menu",k:"encino",nombre:"Encino",tipo:"Restaurante de leña",linea:"Un paseo de lado por la cocina: el horno se calienta y los platos giran al pasar.",foto:"img/pizza.webp",c:"#2A1A10",t:"#F3EADB",w:"78%"},
- {g:"muestra",k:"trote",nombre:"Trote",tipo:"Tienda de zapatillas",linea:"Bajas y la zapatilla da una vuelta completa; en cada lado te cuenta qué tiene.",foto:"img/zapatilla.webp",c:"#E7E7E5",t:"#121212",w:"88%"},
- {g:"muestra",k:"ocaso",nombre:"Ocaso",tipo:"Gafas de sol",linea:"Seis momentos del atardecer que pasan de lado; el sol baja y las gafas giran.",foto:"ocaso/img/g07.webp",c:"#3B2A6B",t:"#FFF1E6",w:"90%"},
- {g:"detalle",k:"amor",nombre:"Para ti",tipo:"Carta de amor",linea:"Un sobre que se abre con un toque y una carta que aparece línea por línea.",foto:"img/sobre.webp",c:"#1E2A5A",t:"#F2E8DA",w:"70%"},
- {g:"detalle",k:"cumple",nombre:"Feliz día",tipo:"Tarjeta de cumpleaños",linea:"Apagas las velas con el dedo, cae el confeti y se abre un regalo.",foto:"img/pastel.webp",c:"#0F4C4F",t:"#FFF4E0",w:"62%"},
- {g:"detalle",k:"ramo",nombre:"Un ramo",tipo:"Ramo de flores en 3D",linea:"Una mariposa arma el ramo punto por punto y después lo giras con el dedo.",foto:"img/ramo.webp",c:"#0F2219",t:"#F2F1EA",w:"52%"},
- {g:"funcional",k:"nn",nombre:"nn-tienda",tipo:"Sistema de tienda",linea:"Inventario, ventas y cierre de caja. Tiene usuarios de prueba para entrar y usarla.",foto:"img/nn-tienda.webp",c:"#123A30",t:"#D8F3E8",w:"86%",url:"https://nn-tienda-beta.vercel.app"}];
-const n=MODELOS.length,PASO=360/n;
-// cartas sobre el cilindro
-const A=$("anillo");
-A.innerHTML=MODELOS.map((m,i)=>`<button class="carta" data-i="${i}" style="--c:${m.c};--t:${m.t};--w:${m.w}" aria-label="${m.nombre}, ${m.tipo}"><span class="grupo">${GRUPOS[m.g]}</span><img src="${m.foto}" alt="" decoding="async"><b>${m.nombre}</b><span class="sombra"></span></button>`).join("");
-const cartas=[...A.children];
-// tipos
-$("ltipos").innerHTML=Object.entries(GRUPOS).map(([g,t])=>{const ms=MODELOS.filter(m=>m.g===g);const i=MODELOS.indexOf(ms[0]);return`<a class="tipo-c" href="#modelos" data-ir="${i}"><h3>${t==="Menú"?"Menús":t==="Página de muestra"?"Páginas de muestra":t==="Detalle virtual"?"Detalles virtuales":"Páginas funcionales"}</h3><p>${ms.map(m=>m.nombre).join(", ")}</p><span>Ver ${ms.length===1?"el modelo":"los "+ms.length}</span></a>`}).join("");
-$("ltipos").addEventListener("click",e=>{const a=e.target.closest("[data-ir]");if(!a)return;e.preventDefault();ir(+a.dataset.ir)});
-// medidas
-const M=$("modelos");let w,h,R,cw,ch,lS,Y=NaN,previo=0,arr=null,act=-1,sucio=true;
-function medir(){w=innerWidth;h=innerHeight;const cel=w<900;cw=cel?Math.min(w*.58,h*.36,300):Math.min(w*.2,h*.33,360);ch=cw*1.3;
-  R=cw/(2*Math.tan(Math.PI/n))*(cel?1.18:1.08);
-  A.style.setProperty("--cw",cw+"px");A.style.setProperty("--ch",ch+"px");
-  cartas.forEach((c,i)=>{c.style.transform=`rotateY(${-i*PASO}deg) translateZ(${-R}px)`});
-  M.style.height=(h+(n-1)*h*.55)+"px";lS=M.offsetHeight-h;Y=NaN;sucio=true}
-addEventListener("resize",medir);medir();
-const c01=x=>Math.min(1,Math.max(0,x));
-// ir a un modelo: mueve el scroll de la página hasta su lugar
-function ir(i){i=Math.max(0,Math.min(n-1,i));scrollTo({top:M.offsetTop+i/(n-1)*lS,behavior:quieto?"auto":"smooth"})}
-$("ant").onclick=()=>ir(act-1);$("sig").onclick=()=>ir(act+1);
-// arrastrar el cilindro con el mouse o el dedo
-const cil=$("cil");
-cil.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;arr={x:e.clientX,y:scrollY,mov:0};cil.setPointerCapture(e.pointerId)});
-cil.addEventListener("pointermove",e=>{if(!arr)return;const dx=e.clientX-arr.x;arr.mov=Math.max(arr.mov,Math.abs(dx));scrollTo({top:arr.y-dx*(lS/(n-1))/(cw*1.1),behavior:"auto"})});
-const suelta=()=>{if(!arr)return;const m=arr.mov;arr=null;if(m>6){const i=Math.round(c01((Y-M.offsetTop)/lS)*(n-1));ir(i)}};
-cil.addEventListener("pointerup",suelta);cil.addEventListener("pointercancel",suelta);
-cil.addEventListener("click",e=>{const c=e.target.closest(".carta");if(!c)return;const i=+c.dataset.i;if(i!==act){ir(i);return}abrirModelo(i)});
-// rótulo del modelo actual
-const T=$("titulo");
-function rotula(i){const m=MODELOS[i];$("num").textContent=`${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`;$("tipo").textContent=`${GRUPOS[m.g]} · ${m.tipo}`;$("linea").textContent=m.linea;
-  $("acc").innerHTML=m.url?`<a class="boton" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a>`:`<button class="boton" type="button" id="verAqui">Ver aquí</button><a class="boton claro" href="${m.k}/index.html">Abrir página</a>`;
-  $("verAqui")?.addEventListener("click",()=>abrirModelo(i));
-  if(quieto){T.textContent=m.nombre;return}
-  T.classList.add("sale");setTimeout(()=>{T.textContent=m.nombre;T.classList.remove("sale");T.classList.add("entra");T.offsetWidth;T.classList.remove("entra")},220)}
-function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
-  if(Number.isNaN(Y)||quieto)Y=meta;else if(Math.abs(meta-Y)>.2)Y+=(meta-Y)*(1-Math.exp(-dt*(arr?18:9)));else if(!sucio)return;else Y=meta;
-  sucio=false;const top=M.offsetTop;if(Y>top+lS+h)return;
-  const p=c01((Y-top)/lS),a=p*(n-1),giro=a*PASO;
-  A.style.transform=`translateZ(${R}px) rotateY(${giro.toFixed(3)}deg)`;
-  cartas.forEach((c,i)=>{const d=Math.abs(((i*PASO-giro)%360+540)%360-180);c.style.visibility=d>100?"hidden":"visible";c.style.setProperty("--o",Math.min(.72,d/PASO*.42).toFixed(3))});
-  const k=Math.round(a);if(k!==act){act=k;rotula(k)}}
-requestAnimationFrame(cuadro);
-// barra de arriba y globo
-{const B=$("arriba");let ult=0;addEventListener("scroll",()=>{const y=scrollY;B.classList.toggle("solida",y>M.offsetTop+lS-10);B.classList.toggle("baja",y>ult&&y>M.offsetTop+lS+200&&$("vista").hidden);ult=y;sucio=true;$("globo").classList.toggle("oculto",innerWidth<900&&y<M.offsetTop+lS+h*.3)},{passive:true})}
-$("globo").classList.toggle("oculto",innerWidth<900);
-// vista en grande: se abre desde la carta del centro
-const V=$("vista"),F=$("vmarco");let origen=null;
-function desde(r){return`translate3d(${r.left}px,${r.top}px,0) scale(${r.width/innerWidth},${r.height/innerHeight})`}
-function abrirModelo(i){const m=MODELOS[i];if(m.url){window.open(m.url,"_blank","noopener");return}origen=cartas[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;
-  V.hidden=false;document.body.style.overflow="hidden";F.src=`${m.k}/index.html`;
-  if(quieto){V.classList.add("lista");$("vcerrar").focus({preventScroll:true});return}
-  V.style.transition="none";V.style.transform=desde(origen.getBoundingClientRect());V.style.borderRadius="22px";
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{V.style.transition="transform .55s cubic-bezier(.16,1,.3,1),border-radius .55s";V.style.transform="none";V.style.borderRadius="0";setTimeout(()=>{V.classList.add("lista");$("vcerrar").focus({preventScroll:true})},380)}))}
-function cierra(){V.classList.remove("lista");const fin=()=>{V.hidden=true;F.src="about:blank";document.body.style.overflow="";V.style.transform=""};
-  if(quieto||!origen)return fin();V.style.transition="transform .4s cubic-bezier(.5,0,.75,0),border-radius .4s";V.style.transform=desde(origen.getBoundingClientRect());V.style.borderRadius="22px";setTimeout(fin,400)}
-$("vcerrar").onclick=cierra;addEventListener("keydown",e=>{if(e.key==="Escape"&&!V.hidden)cierra();if(V.hidden&&scrollY<M.offsetTop+lS){if(e.key==="ArrowRight"){e.preventDefault();ir(act+1)}if(e.key==="ArrowLeft"){e.preventDefault();ir(act-1)}}});
+ {g:"menu",k:"niebla",nombre:"Niebla",tipo:"Café de montaña",hace:"Una ventana redonda se abre sobre la taza y la cámara sube hasta el café. Abajo, la carta va en pestañas.",uso:["↓ Baja despacio","☝ Toca las pestañas"],ideal:"Cafeterías, panaderías, heladerías.",foto:"img/taza.webp",c:"#C9732E",w:"80%"},
+ {g:"menu",k:"encino",nombre:"Encino",tipo:"Restaurante de leña",hace:"En computador la cocina pasa de lado mientras bajas; un termómetro sube y los platos giran. En celular va en vertical.",uso:["↓ Baja","⇆ Pasa de lado sola"],ideal:"Restaurantes, pizzerías, asaderos.",foto:"img/pizza.webp",c:"#2A1A10",w:"62%"},
+ {g:"muestra",k:"trote",nombre:"Trote",tipo:"Tienda de zapatillas",hace:"Al bajar, la zapatilla da una vuelta completa y en cada lado aparece qué tiene. Abajo eliges el color y la agregas a la bolsa.",uso:["↓ Baja","☝ Elige color","↔ Arrastra"],ideal:"Tiendas de ropa, calzado y deporte.",foto:"img/zapatilla.webp",c:"#E7E7E5",w:"82%"},
+ {g:"muestra",k:"ocaso",nombre:"Ocaso",tipo:"Gafas de sol",hace:"Seis momentos del atardecer que pasas de lado; el sol baja y las gafas giran. Puedes mirar una foto a través de los lentes.",uso:["⇆ Pasa de lado","☝ Elige el tono","↔ Mueve el dedo"],ideal:"Ópticas, relojes, accesorios.",foto:"ocaso/img/g07.webp",c:"#3B2A6B",w:"86%"},
+ {g:"detalle",k:"amor",nombre:"Para ti",tipo:"Carta de amor",hace:"Un sobre que se abre, una carta que aparece línea por línea y tres tarjetas colgadas que giran al tocarlas.",uso:["☝ Toca el sobre","↓ Baja","☝ Toca las tarjetas"],ideal:"Aniversarios, pedidas, sorpresas.",foto:"img/sobre.webp",c:"#1E2A5A",w:"66%"},
+ {g:"detalle",k:"cumple",nombre:"Feliz día",tipo:"Tarjeta de cumpleaños",hace:"Tres globos que se revientan para mostrar la edad, los días vividos y el regalo. Después se apagan las velas.",uso:["☝ Toca los globos","☝ Apaga las velas"],ideal:"Cumpleaños, fiestas, invitaciones.",foto:"img/pastel.webp",c:"#FFE27A",w:"60%"},
+ {g:"detalle",k:"ramo",nombre:"Un ramo",tipo:"Ramo de flores en 3D",hace:"Una mariposa arma el ramo punto por punto; luego el ramo gira y lo mueves con el dedo.",uso:["☝ Toca para empezar","↔ Arrastra el ramo"],ideal:"Detalles, disculpas, día de la madre.",foto:"img/ramo.webp",c:"#0F2219",w:"48%"},
+ {g:"funcional",k:"nn",nombre:"nn-tienda",tipo:"Sistema de tienda",hace:"Una tienda que funciona: inventario, ventas y cierre de caja, con usuarios de prueba para entrar.",uso:["☝ Entra con un usuario de prueba"],ideal:"Tiendas de barrio, misceláneas.",foto:"img/nn-tienda.webp",c:"#123A30",w:"86%",url:"https://nn-tienda-beta.vercel.app"}];
+// ---------- probador ----------
+const P=$("pantalla"),F=$("marco"),post=$("poster"),pImg=$("posterImg"),carga=$("carga");let actual=0,disp="pc",cargado=false;
+$("modelitos").innerHTML=MODELOS.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><i style="--c:${m.c}"></i>${m.nombre}</button>`).join("");
+function medirMarco(){const r=P.getBoundingClientRect(),W=disp==="pc"?1280:390,H=disp==="pc"?800:780,s=r.width/W;F.style.width=W+"px";F.style.height=H+"px";F.style.transform=`scale(${s})`}
+function prueba(i,ver=true){actual=i;const m=MODELOS[i];$("probNombre").textContent=`${m.nombre} · ${m.tipo}`;
+  document.querySelectorAll("#modelitos button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+  $("comoUso").innerHTML=`<span>Cómo se usa:</span>${m.uso.map(u=>`<span class="gesto">${u}</span>`).join("")}`;
+  post.style.setProperty("--c",m.c);pImg.src=m.foto;post.classList.remove("fuera");F.classList.remove("lista");
+  if(m.url){carga.textContent="Esta tienda se abre en otra pestaña";F.removeAttribute("src");$("grande").textContent="Abrir la tienda";return}
+  $("grande").textContent="Pantalla completa";
+  if(!ver)return;carga.textContent="Cargando…";carga.hidden=false;F.src=`${m.k}/index.html`}
+F.addEventListener("load",()=>{if(!F.getAttribute("src"))return;F.classList.add("lista");post.classList.add("fuera");carga.hidden=true});
+$("modelitos").addEventListener("click",e=>{const b=e.target.closest("button");if(b)prueba(+b.dataset.i)});
+function ponDisp(d){disp=d;P.className="pantalla "+d;document.querySelectorAll("#disp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===d));const b=document.querySelector(`#disp button[data-d="${d}"]`),pi=$("pild");pi.style.width=b.offsetWidth+"px";pi.style.transform=`translateX(${b.offsetLeft-4}px)`;setTimeout(medirMarco,quieto?0:520);medirMarco()}
+$("disp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ponDisp(b.dataset.d)});
+addEventListener("resize",medirMarco);
+ponDisp(innerWidth<700?"cel":"pc");prueba(0,false);
+// el primer modelo carga cuando la página ya terminó de cargar, para no frenar la entrada
+addEventListener("load",()=>setTimeout(()=>{if(!F.getAttribute("src")&&!MODELOS[actual].url)prueba(actual)},700));
+$("grande").onclick=()=>{const m=MODELOS[actual];if(m.url){window.open(m.url,"_blank","noopener");return}abre(actual)};
+// ---------- fichas ----------
+$("fichas").innerHTML=MODELOS.map((m,i)=>`<article class="ficha" data-g="${m.g}"><div class="vis" style="--c:${m.c};--w:${m.w}"><span class="tag">${GRUPOS[m.g][0]}</span><img src="${m.foto}" alt="" loading="lazy" decoding="async"></div>
+<div class="cuerpo"><h3>${m.nombre}</h3><p class="tipo">${m.tipo}</p><dl><div><dt>QUÉ HACE</dt><dd>${m.hace}</dd></div><div><dt>CÓMO SE USA</dt><dd class="pasitos">${m.uso.map(u=>`<span>${u}</span>`).join("")}</dd></div><div><dt>IDEAL PARA</dt><dd>${m.ideal}</dd></div></dl>
+<div class="acc">${m.url?`<a class="boton" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a>`:`<button class="boton" data-probar="${i}">Probar arriba</button><a class="boton claro" href="${m.k}/index.html">Abrir</a>`}</div></div></article>`).join("");
+$("fichas").addEventListener("click",e=>{const b=e.target.closest("[data-probar]");if(!b)return;prueba(+b.dataset.probar);$("probar").scrollIntoView({behavior:quieto?"auto":"smooth",block:"center"})});
+const fichas=[...document.querySelectorAll(".ficha")];
+$("filtros").innerHTML=[["todos","Todos",MODELOS.length],...Object.entries(GRUPOS).map(([g,[_,pl]])=>[g,pl,MODELOS.filter(m=>m.g===g).length])].map(([g,t,n],i)=>`<button data-g="${g}" aria-pressed="${i===0}">${t}<span>${n}</span></button>`).join("");
+$("filtros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;document.querySelectorAll("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));fichas.forEach(f=>f.hidden=g!=="todos"&&f.dataset.g!==g)});
+// ---------- mezclador de estilos ----------
+const NEG={cafe:["Café","Niebla","Café de montaña","Tostado en casa y servido sin afán.","Ver la carta","img/taza.webp",[["Tinto","$4.500"],["Capuchino","$8.900"],["Pandebono","$4.000"]]],
+ rest:["Restaurante","Encino","Cocina de leña","Masa madre y verduras al rescoldo.","Reservar por WhatsApp","img/pizza.webp",[["Margarita","$34.000"],["Pasta","$38.000"],["Postre","$18.000"]]],
+ tienda:["Tienda","Trote","Zapatillas para correr","Livianas, frescas y en tres colores.","Comprar","img/zapatilla.webp",[["Arena","$289.000"],["Noche","$289.000"],["Calle","$309.000"]]],
+ regalo:["Regalo","Para ti","Una carta para Sofía","Un año juntos, contado en una página.","Abrir la carta","img/sobre.webp",[["Te quiero","♥"],["Gracias","♥"],["Siempre","♥"]]]};
+const COL={calido:["Cálido","#B5642B","#F6EBDD","#2B1A12"],noche:["Nocturno","#FFB38A","#171A2E","#F4F1FA"],fresco:["Fresco","#1E9E78","#E8F6F0","#10302A"],vivo:["Vivo","#5B45F0","#FFE27A","#1B1430"]};
+const LET={serif:["Clásica",'"Young Serif",serif'],moderna:["Moderna",'"Space Grotesk",sans-serif'],mano:["A mano",'"Caveat",cursive']};
+const FOR={redonda:["Redondas","50%","99px"],suave:["Suaves","28px","14px"],recta:["Rectas","4px","4px"]};
+const MOV={quieto:["Quieto"],animado:["Animado"]};
+const sel={neg:"cafe",col:"calido",let:"serif",for:"redonda",mov:"animado"};const OPC={neg:NEG,col:COL,let:LET,for:FOR,mov:MOV};
+document.querySelectorAll(".opciones").forEach(o=>{const k=o.dataset.k;o.innerHTML=Object.entries(OPC[k]).map(([v,d])=>`<button data-v="${v}" aria-pressed="${sel[k]===v}">${d[0]}</button>`).join("");
+  o.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel[k]=b.dataset.v;o.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));pinta()})});
+const L=$("lienzo");
+function pinta(){const n=NEG[sel.neg],c=COL[sel.col],f=FOR[sel.for];
+  L.style.setProperty("--a",c[1]);L.style.setProperty("--b",c[2]);L.style.setProperty("--t",c[3]);L.style.setProperty("--f",LET[sel.let][1]);L.style.setProperty("--fr",f[1]);L.style.setProperty("--r",f[2]);
+  L.classList.toggle("animado",sel.mov==="animado");
+  $("lLogo").textContent=n[1];$("lTit").textContent=n[2];$("lTxt").textContent=n[3];$("lBtn").textContent=n[4];$("lNav").textContent=n[4];$("lImg").src=n[5];
+  $("lItems").innerHTML=n[6].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+  if(!quieto)L.animate([{transform:"scale(.985)",opacity:.85},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
+  $("pedir").href=wa(`Hola, quiero una página para mi ${n[0].toLowerCase()} con este estilo: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
+pinta();
+// ---------- vista en grande ----------
+const V=$("vista"),VF=$("vmarco");
+function abre(i){const m=MODELOS[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;V.hidden=false;document.body.style.overflow="hidden";VF.src=`${m.k}/index.html`;$("vcerrar").focus({preventScroll:true})}
+function cierra(){V.hidden=true;VF.src="about:blank";document.body.style.overflow="";$("grande").focus({preventScroll:true})}
+$("vcerrar").onclick=cierra;addEventListener("keydown",e=>{if(e.key==="Escape"&&!V.hidden)cierra()});
 addEventListener("message",e=>{if(e.data==="cerrar-modelo"&&!V.hidden)cierra()});
 }
 </script>
