@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz cumpleaños, Camila · opción I: la tarjeta que se despliega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0E5E5A;--verde2:#0A4744;--menta:#BFE8D8;--papel:#FFF7EA;--coral:#FF7A59;--sol:#FFC857;--tinta:#1C2B2A;--curva:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--verde);color:var(--papel);font-family:Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:4px}
+.volver,.sonido{position:fixed;top:14px;z-index:60;font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px;background:#0a4744e6;border:1px solid #bfe8d855;text-decoration:none;color:var(--papel)}
+.volver{left:16px}.sonido{right:16px;display:flex;gap:8px;align-items:center}
+.sonido[hidden]{display:none}.sonido i{width:8px;height:8px;border-radius:50%;background:var(--sol)}.sonido[aria-pressed=false] i{background:#fff4}
+/* ---------- la tarjeta ---------- */
+#tarjeta{min-height:100svh;display:grid;place-items:center;padding:86px 18px 40px;text-align:center;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#ffffff10 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(70% 60% at 50% 50%,#147a74,var(--verde) 70%,var(--verde2))}
+.mesa{perspective:1600px;width:min(92vw,760px);height:min(62svh,440px);position:relative;margin:0 auto}
+.libro{position:absolute;inset:0;transform-style:preserve-3d;transform:translateX(-25%) rotateX(8deg);transition:transform 1.4s var(--curva)}
+.abierta .libro{transform:translateX(0) rotateX(8deg)}
+.abierta .izq{opacity:1}
+.hoja{position:absolute;top:0;bottom:0;width:50%;border-radius:10px;backface-visibility:hidden}
+.izq{opacity:0;transition:opacity .3s .3s;left:0;background:var(--papel);color:var(--tinta);box-shadow:inset -14px 0 24px -16px #0003;display:grid;place-items:center;padding:20px;transform-origin:100% 50%;transform:rotateY(0)}
+.izq img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.der{right:0;background:var(--papel);color:var(--tinta);box-shadow:inset 14px 0 24px -16px #0003;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(16px,3vw,36px);text-align:left;overflow:hidden}
+.portada{position:absolute;top:0;bottom:0;right:0;width:50%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.6s var(--curva);z-index:5}
+.abierta .portada{transform:rotateY(-178deg)}
+.portada .frente,.portada .reves{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden}
+.portada .frente{background:#D9482D;display:grid;place-items:center;text-align:center;padding:18px;box-shadow:0 30px 50px #0006;overflow:hidden}
+.portada .frente::before{content:"";position:absolute;inset:12px;border:2px dashed #fff8;border-radius:6px}
+.portada .frente b{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(34px,5vw,60px);line-height:.95;color:#fff;text-shadow:3px 3px 0 #c4432a}
+.portada .frente span{display:block;margin-top:12px;font-weight:800;color:#fff;font-size:15px}
+.portada .reves{transform:rotateY(180deg);background:var(--papel);display:grid;place-items:center;padding:20px}
+.portada .reves img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.der h2{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(26px,3.2vw,42px);color:#C2412A;line-height:1;margin-bottom:10px}
+.der p{font-size:clamp(14px,1.35vw,17px);line-height:1.55}
+.der .firma{font-family:Caveat,cursive;font-size:clamp(22px,2.2vw,30px);color:var(--verde);margin-top:10px}
+/* el pastel de papel que se levanta del pliegue */
+.popup{position:absolute;left:36%;bottom:4%;width:min(22vw,160px);margin-left:calc(min(22vw,160px) / -2);height:30%;transform-origin:50% 100%;transform:rotateX(90deg);transition:transform 1.2s .9s cubic-bezier(.34,1.56,.64,1);z-index:6;pointer-events:none;display:none}
+.abierta .popup{transform:rotateX(-6deg)}
+.popup div{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border-radius:8px 8px 4px 4px}
+.popup .a{width:100%;height:34%;background:var(--sol);border:3px solid var(--tinta)}
+.popup .b{width:72%;height:30%;bottom:32%;background:#ff9fb0;border:3px solid var(--tinta)}
+.popup .c{width:46%;height:24%;bottom:60%;background:var(--menta);border:3px solid var(--tinta)}
+.popup i{position:absolute;bottom:82%;width:6px;height:18%;background:var(--coral);border:2px solid var(--tinta);border-radius:2px}
+.popup i::after{content:"";position:absolute;left:50%;bottom:100%;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 40% 40%;background:var(--sol);animation:llama 1s ease-in-out infinite alternate}
+@keyframes llama{to{transform:scaleY(1.2) rotate(6deg)}}
+.abrir{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--sol);color:var(--tinta);font-weight:800;font-size:18px;padding:16px 30px;border-radius:99px;box-shadow:0 10px 0 #c8962f,0 20px 30px #0005;transition:transform .15s,box-shadow .15s}
+.abrir:active{transform:translateY(6px);box-shadow:0 4px 0 #c8962f,0 10px 20px #0005}
+.abierta .abrir{display:none}
+.guia{margin-top:14px;font-size:15px;opacity:.8}
+.abierta .guia{display:none}
+/* ---------- muro de deseos ---------- */
+#muro{padding:100px 18px 110px;background:var(--menta);color:var(--tinta);position:relative;overflow:hidden}
+#muro h2,#cabina h2{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(36px,5.2vw,70px);text-align:center;line-height:1;color:var(--verde)}
+.sub{text-align:center;font-size:18px;margin:12px 0 44px}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:26px;max-width:1080px;margin:0 auto}
+.nota{background:#fff9b8;padding:24px 20px 20px;min-height:180px;box-shadow:0 18px 28px -10px #1c2b2a55;position:relative;font-size:17px;line-height:1.5;transform:translateY(-60px) rotate(var(--r)) scale(.9);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.nota::before{content:"";position:absolute;left:50%;top:-12px;width:86px;height:24px;margin-left:-43px;background:#ffffff99;transform:rotate(-3deg)}
+.nota.ver{transform:translateY(0) rotate(var(--r));opacity:1}
+.nota:nth-child(4n+2){background:#ffd3e0}.nota:nth-child(4n+3){background:#cde9ff}.nota:nth-child(4n+4){background:#d9f7c7}
+.nota b{display:block;font-family:Caveat,cursive;font-size:24px;margin-top:10px;color:var(--verde)}
+/* ---------- cabina de fotos ---------- */
+#cabina{padding:100px 18px 100px;text-align:center;background:var(--verde2)}
+#cabina h2{color:var(--sol)}
+.tira{display:inline-flex;flex-direction:column;gap:12px;background:#fff;padding:14px 14px 50px;margin-top:40px;box-shadow:0 30px 60px #0008;transform:rotate(-2deg);position:relative}
+.tira figure{width:min(70vw,300px);aspect-ratio:1.45;background:#111;overflow:hidden;position:relative}
+.tira img{width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(1) contrast(1.1);transition:opacity .8s,filter 2s}
+.tira figure.listo img{opacity:1;filter:grayscale(0)}
+.tira figure::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tira figure.flash::after{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.tira p{position:absolute;left:0;right:0;bottom:12px;font-family:Caveat,cursive;font-size:26px;color:var(--tinta)}
+.disparar{display:block;margin:34px auto 0;background:#C2412A;color:#fff;font-weight:800;font-size:17px;padding:15px 28px;border-radius:99px}
+.cumple25{font-family:Shrikhand,serif;font-size:clamp(60px,12vw,150px);color:var(--coral);margin-top:60px;line-height:1;text-shadow:5px 5px 0 #0a4744}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .8s,transform 1s var(--curva)}
+.aparece.ver{opacity:1;transform:none}
+footer{padding:30px 18px 54px;text-align:center;font-size:13px;line-height:1.6;max-width:760px;margin:0 auto;color:#bfe8d8cc;background:var(--verde2)}
+@media (max-width:640px){
+ .mesa{height:auto;width:min(92vw,400px);perspective:none}
+ .libro{position:relative;transform:none!important;display:grid;gap:10px}
+ .hoja{position:relative;width:auto;inset:auto}
+ .izq{aspect-ratio:1.3;order:2}.der{order:3;min-height:220px}
+ .portada{position:relative;width:auto;aspect-ratio:1.05;order:1;transition:none}
+ .abierta .portada{display:none}
+ .libro .izq,.libro .der{display:none}.abierta .libro .izq{display:grid}.abierta .libro .der{display:flex}
+ .popup{display:none!important}
+}
+@media (min-width:641px){.popup{display:block}}
+@media (prefers-reduced-motion:reduce){.aparece{transition:none;opacity:1;transform:none}.nota{transition:none}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<section id="tarjeta">
+ <div>
+  <div class="mesa">
+   <div class="libro">
+    <div class="hoja izq"><img src="img/soplar-p.webp" alt="Una chica soplando las velas de su pastel"></div>
+    <div class="hoja der">
+     <h2>¡Feliz cumple, Camila!</h2>
+     <p>Que tus 25 vengan con música alta, viajes improvisados y amigos que te sigan en todas. Gracias por hacer más bonitos nuestros días.</p>
+     <p class="firma">Con cariño, tu familia y tus amigos</p>
+    </div>
+    <div class="portada"><div class="frente"><div><b>Para<br>Camila</b><span>Una tarjeta para sus 25</span></div></div><div class="reves"><img src="img/velas-letras-p.webp" alt=""></div></div>
+    <div class="popup" aria-hidden="true"><div class="a"></div><div class="b"></div><div class="c"></div><i style="left:38%"></i><i style="left:49%"></i><i style="left:60%"></i></div>
+   </div>
+  </div>
+  <button class="abrir" id="abrir">Abrir la tarjeta</button>
+  <p class="guia">Tiene música: sube el volumen</p>
+ </div>
+</section>
+
+<section id="muro">
+ <h2 class="aparece">El muro de deseos</h2>
+ <p class="sub aparece">Todos dejaron una nota para ti</p>
+ <div class="notas" id="notas">
+  <div class="nota" style="--r:-3deg">Que nunca pierdas esa risa que se escucha desde la otra cuadra.<b>— Sofi</b></div>
+  <div class="nota" style="--r:2deg">Feliz cumple a la que siempre se acuerda de todos. Hoy nos toca a nosotros.<b>— Andrés</b></div>
+  <div class="nota" style="--r:-1deg">Que este año por fin hagamos ese viaje a la playa.<b>— Valen</b></div>
+  <div class="nota" style="--r:3deg">Mi hija hermosa, que Dios te llene de cosas bonitas.<b>— Mamá</b></div>
+  <div class="nota" style="--r:-2deg">25 y todavía bailas como en el colegio. Nunca cambies.<b>— Juli</b></div>
+  <div class="nota" style="--r:1deg">Gracias por el café de cada lunes. Te debo cien.<b>— Daniel</b></div>
+ </div>
+</section>
+
+<section id="cabina">
+ <h2 class="aparece">La cabina de fotos</h2>
+ <p class="sub aparece" style="color:#bfe8d8">Cuatro disparos, cuatro recuerdos</p>
+ <div class="tira" id="tira">
+  <figure><img src="img/globos-p.webp" alt="Globos de colores en el cielo"></figure>
+  <figure><img src="img/pastel-colores-p.webp" alt="Pastel de colores cortado"></figure>
+  <figure><img src="img/bengalas-p.webp" alt="Bengalas encendidas"></figure>
+  <figure><img src="img/pastel-velas-p.webp" alt="Pastel con velas encendidas"></figure>
+  <p>Camila · 25</p>
+ </div>
+ <button class="disparar" id="disparar">Tomar las fotos otra vez</button>
+ <p class="cumple25 aparece" id="fin">¡25!</p>
+</section>
+
+<footer>Página de muestra: el nombre, la edad y los mensajes son de ejemplo.<br>
+Fotos libres (CC0) de Unsplash vía Wikimedia Commons: Sergei Solovev, Annie Spratt, Andreas Weiland, Priscilla Du Preez y Stephanie McCabe.<br>
+Música «Fiesta de marimba» compuesta para FEJDA, libre de derechos. Los sonidos están hechos con código.</footer>
+
+<script src="comun/fiesta.js"></script>
+<script>
+let abierta=false;
+$("#abrir").addEventListener("click",()=>{if(abierta)return;abierta=true;Musica.preparar("musica/fiesta-marimba.mp3");$("#tarjeta").classList.add("abierta");Sfx.soplo();
+ setTimeout(()=>{Musica.soltar(.6);Sfx.trompeta();Confeti.lanza(innerWidth/2,innerHeight*.5,150)},quieto?0:1200)});
+// las notas caen una por una al llegar
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();$$(".nota").forEach((n,i)=>setTimeout(()=>{n.classList.add("ver");Sfx.pop()},quieto?0:i*260))}}),{threshold:.2}).observe($("#notas"));
+// la cabina dispara cuatro fotos con flash
+const figs=$$("#tira figure");let disparando=false;
+async function dispara(){if(disparando)return;disparando=true;figs.forEach(f=>f.classList.remove("listo","flash"));
+ for(const f of figs){await espera(quieto?0:900);f.classList.add("flash","listo");Sfx.tic();Sfx.campana(0,2093)}
+ await espera(400);Confeti.lanza(innerWidth/2,innerHeight*.7,90);disparando=false}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();dispara()}}),{threshold:.35}).observe($("#tira"));
+$("#disparar").addEventListener("click",dispara);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Sfx.trompeta();Confeti.lluvia(140)}}),{threshold:.8}).observe($("#fin"));
+</script>
+</body>
+</html>

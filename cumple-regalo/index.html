@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz cumpleaños, Camila · opción H: abre tu regalo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#CFEFFF;--azul:#2D5BFF;--rojo:#FF4D5E;--amarillo:#FFC83D;--verde:#2EC4A6;--tinta:#16163A;--curva:cubic-bezier(.16,1,.3,1);--rebote:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFF8EC;color:var(--tinta);font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+.volver,.sonido{position:fixed;top:14px;z-index:60;font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px;background:#fff;border:2px solid var(--tinta);text-decoration:none;color:var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.volver{left:16px}.sonido{right:16px;display:flex;gap:8px;align-items:center}
+.sonido[hidden]{display:none}.sonido i{width:9px;height:9px;border-radius:50%;background:var(--rojo)}.sonido[aria-pressed=false] i{background:#ccc}
+/* ---------- el regalo ---------- */
+#regalo{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 18px 40px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 20% 20%,#ffe3a3 0 12%,transparent 13%),radial-gradient(circle at 85% 30%,#bfe7ff 0 10%,transparent 11%),radial-gradient(circle at 75% 85%,#ffc9cf 0 14%,transparent 15%),#FFF8EC}
+.antes{font-weight:800;font-size:clamp(18px,1.8vw,22px);color:var(--azul)}
+h1{font-weight:800;font-size:clamp(42px,min(7vw,10svh),104px);line-height:.92;letter-spacing:-.03em;margin:6px 0 18px}
+h1 span{display:inline-block}
+.caja{position:relative;width:min(56vw,260px);aspect-ratio:1;margin:10px auto 26px;cursor:pointer;animation:salta 1.6s var(--curva) infinite}
+@keyframes salta{0%,60%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-14px) rotate(-3deg)}80%{transform:translateY(0) rotate(2deg)}88%{transform:translateY(-6px)}}
+.abierto .caja{animation:none;cursor:default}
+.caja .base{position:absolute;left:6%;right:6%;bottom:0;height:68%;background:var(--rojo);border:3px solid var(--tinta);border-radius:10px;box-shadow:6px 6px 0 var(--tinta)}
+.caja .base::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:18%;margin-left:-9%;background:var(--amarillo);border-left:3px solid var(--tinta);border-right:3px solid var(--tinta)}
+.caja .tapa{position:absolute;left:0;right:0;top:20%;height:20%;background:#ff6b78;border:3px solid var(--tinta);border-radius:10px;z-index:3;transition:transform 1s var(--curva)}
+.caja .tapa::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;margin-left:-8%;background:var(--amarillo);border-left:3px solid var(--tinta);border-right:3px solid var(--tinta)}
+.caja .mono{position:absolute;left:50%;bottom:100%;width:60%;height:60%;margin-left:-30%}
+.mono i{position:absolute;bottom:-6px;width:48%;height:70%;border:3px solid var(--tinta);background:var(--amarillo);border-radius:60% 60% 10% 60%}
+.mono i:first-child{left:2%;transform:rotate(-28deg)}.mono i:last-child{right:2%;transform:scaleX(-1) rotate(-28deg)}
+.abierto .caja .tapa{transform:translate(40px,-240px) rotate(38deg);opacity:0;transition:transform 1s var(--curva),opacity .6s .5s}
+.sale{position:absolute;left:50%;bottom:30%;width:min(62vw,300px);margin-left:calc(min(62vw,300px) / -2);aspect-ratio:.86;background:#fff;border:3px solid var(--tinta);padding:10px 10px 46px;border-radius:6px;box-shadow:6px 6px 0 var(--tinta);transform:translateY(40%) scale(.2) rotate(0);opacity:0;z-index:2;transition:transform 1.2s .35s var(--rebote),opacity .4s .35s}
+.sale img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.sale p{position:absolute;left:0;right:0;bottom:10px;font-weight:800;font-size:clamp(16px,1.6vw,20px)}
+.abierto .sale{transform:translateY(-6%) scale(.92) rotate(-4deg);opacity:1}
+.antes,#titulo{transition:opacity .4s}.abierto .antes,.abierto #titulo{opacity:0}
+.abrir{display:inline-flex;gap:10px;align-items:center;background:var(--azul);color:#fff;font-weight:800;font-size:18px;padding:16px 30px;border-radius:99px;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
+.abrir:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.abierto .abrir{visibility:hidden}
+.sorpresa{font-weight:800;font-size:clamp(20px,2vw,26px);color:var(--rojo);opacity:0;transition:opacity .6s 1s}
+.abierto .sorpresa{opacity:1}
+/* ---------- muro de globos ---------- */
+#globos{padding:90px 18px 90px;background:var(--cielo);position:relative;overflow:hidden}
+h2{font-weight:800;font-size:clamp(34px,5vw,68px);letter-spacing:-.02em;text-align:center;line-height:1}
+.sub{text-align:center;font-size:18px;margin:10px 0 8px}
+.cuenta{text-align:center;font-weight:800;font-size:18px;color:var(--azul);margin-bottom:34px}
+.muro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px;margin:0 auto}
+.celda{position:relative;aspect-ratio:.8;border-radius:16px;overflow:hidden;background:#fff;border:3px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta)}
+.celda .dentro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-weight:800;font-size:clamp(16px,1.6vw,20px);line-height:1.2}
+.celda .dentro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.celda .dentro.msj{background:var(--amarillo)}
+.celda .dentro.msj:nth-of-type(odd){background:#ffd6dc}
+.globo{position:absolute;inset:0;display:grid;place-items:center;background:var(--cielo);z-index:2;cursor:pointer;transition:opacity .25s}
+.globo b{width:62%;aspect-ratio:.82;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;background:radial-gradient(circle at 32% 28%,#ffffffaa 0 9%,transparent 10%),var(--g);border:3px solid var(--tinta);position:relative;animation:flota 3s ease-in-out infinite alternate}
+.globo b::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40%;background:var(--tinta);margin-left:-1px}
+.globo b::before{content:"";position:absolute;left:50%;top:97%;width:12px;height:9px;margin-left:-6px;background:var(--g);border:3px solid var(--tinta);border-top:0;clip-path:polygon(0 100%,50% 0,100% 100%)}
+@keyframes flota{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
+.celda:nth-child(2n) .globo b{animation-delay:-1.2s}.celda:nth-child(3n) .globo b{animation-delay:-2s}
+.celda.reventado .globo{opacity:0;pointer-events:none}
+.celda.reventado .globo b{animation:revienta .22s ease-out forwards}
+@keyframes revienta{to{transform:scale(1.5);opacity:0}}
+.pedazo{position:absolute;width:10px;height:10px;background:var(--g);border:2px solid var(--tinta);z-index:3;pointer-events:none;animation:pedazo .6s var(--curva) forwards}
+@keyframes pedazo{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* ---------- cuenta regresiva a la fiesta ---------- */
+#fiesta{padding:100px 18px;text-align:center;background:var(--tinta);color:#fff}
+#fiesta h2{color:#fff}
+.reloj{display:flex;justify-content:center;gap:clamp(10px,2vw,22px);margin:34px 0 30px;flex-wrap:wrap}
+.reloj div{background:#fff;color:var(--tinta);border-radius:16px;padding:16px 10px;min-width:clamp(80px,12vw,130px);border:3px solid #fff;box-shadow:5px 5px 0 var(--rojo)}
+.reloj b{display:block;font-size:clamp(40px,6vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.reloj span{font-size:14px;font-weight:500}
+.lugar{font-size:18px;opacity:.85;margin-bottom:26px}
+.lanzar{background:var(--amarillo);color:var(--tinta);font-weight:800;font-size:18px;padding:16px 30px;border-radius:99px;border:3px solid #fff;box-shadow:4px 4px 0 var(--rojo)}
+.toca-todo{margin-top:14px;font-size:14px;opacity:.7}
+.aparece{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .7s,transform .9s var(--rebote)}
+.aparece.ver{opacity:1;transform:none}
+footer{padding:30px 18px 54px;text-align:center;font-size:13px;line-height:1.6;max-width:760px;margin:0 auto;color:#55557a}
+@media (max-width:700px){.muro{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (prefers-reduced-motion:reduce){.caja,.globo b{animation:none}.aparece{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<section id="regalo">
+ <div>
+  <p class="antes">Camila, llegó algo para ti</p>
+  <h1 id="titulo">Feliz cumple</h1>
+  <div class="caja" id="caja" role="button" tabindex="0" aria-label="Abrir el regalo">
+   <div class="sale"><img src="img/globos-lunares-p.webp" alt="Globos de colores con lunares"><p>¡Feliz cumple, Camila!</p></div>
+   <div class="tapa"><div class="mono"><i></i><i></i></div></div>
+   <div class="base"></div>
+  </div>
+  <button class="abrir" id="abrir">Abrir el regalo</button>
+  <p class="sorpresa">Baja: hay 8 globos esperando</p>
+ </div>
+</section>
+
+<section id="globos">
+ <h2 class="aparece">Revienta los globos</h2>
+ <p class="sub aparece">Detrás de cada uno hay una foto o un mensaje</p>
+ <p class="cuenta" id="cuenta">0 de 8</p>
+ <div class="muro" id="muro"></div>
+</section>
+
+<section id="fiesta">
+ <h2 class="aparece">Tu fiesta empieza en</h2>
+ <div class="reloj" aria-live="polite"><div><b id="dd">0</b><span>días</span></div><div><b id="hh">0</b><span>horas</span></div><div><b id="mm">0</b><span>minutos</span></div><div><b id="ss">0</b><span>segundos</span></div></div>
+ <p class="lugar">Sábado a las 8:00 p. m. · Trae tus mejores pasos</p>
+ <button class="lanzar" id="lanzar">Lanzar confeti</button>
+ <p class="toca-todo">O toca cualquier parte de esta sección</p>
+</section>
+
+<footer>Página de muestra: el nombre, la edad, la fecha y los mensajes son de ejemplo.<br>
+Fotos libres (CC0) de Unsplash vía Wikimedia Commons: Sofiya Levchenko, Andreas Weiland, Annie Spratt, Priscilla Du Preez y Stephanie McCabe.<br>
+Música «Pop alegre» compuesta para FEJDA, libre de derechos. Los sonidos están hechos con código.</footer>
+
+<script src="comun/fiesta.js"></script>
+<script>
+// el título salta letra por letra
+const h=$("#titulo");h.innerHTML=[...h.textContent].map((c,i)=>c===" "?" ":`<span style="animation:salta 1.6s ${i*60}ms var(--curva) infinite">${c}</span>`).join("");
+let abierto=false;
+function abrir(){if(abierto)return;abierto=true;Musica.preparar("musica/pop-alegre.mp3");$("#regalo").classList.add("abierto");Sfx.soplo();
+ setTimeout(()=>{Musica.soltar(.6);Sfx.trompeta();const r=$("#caja").getBoundingClientRect();Confeti.lanza(r.left+r.width/2,r.top+r.height*.3,170,1.15)},450)}
+$("#abrir").addEventListener("click",abrir);$("#caja").addEventListener("click",abrir);$("#caja").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abrir()}});
+// muro de globos
+const DENTRO=[["img","globos-p","Globos al cielo"],["msj","Que nunca te falten razones para reír."],["img","pastel-colores-p","Pastel de colores"],["msj","Eres la amiga que todos quisieran tener."],
+ ["img","bengalas-p","Bengalas"],["msj","Que los 25 te queden pequeños de tanta alegría."],["img","pastel-velas-p","Velas encendidas"],["msj","Te queremos mucho, Camila."]];
+const COLG=["#FF4D5E","#FFC83D","#2D5BFF","#2EC4A6","#FF8A3D","#B46BFF","#FF6FB0","#4DD0FF"];
+$("#muro").innerHTML=DENTRO.map(([t,a,b],i)=>`<div class="celda" style="--g:${COLG[i]}"><div class="dentro ${t==="msj"?"msj":""}">${t==="img"?`<img src="img/${a}.webp" alt="${b}" loading="lazy">`:a}</div><button class="globo" aria-label="Reventar el globo ${i+1}"><b></b></button></div>`).join("");
+let rotos=0;
+$$(".globo").forEach(g=>g.addEventListener("click",()=>{const c=g.parentElement;if(c.classList.contains("reventado"))return;c.classList.add("reventado");Sfx.globo();rotos++;$("#cuenta").textContent=rotos===8?"¡Los reventaste todos!":`${rotos} de 8`;
+ if(!quieto)for(let k=0;k<10;k++){const p=document.createElement("i");p.className="pedazo";const a=Math.random()*6.28,d=60+Math.random()*70;p.style.cssText=`left:calc(50% - 5px);top:42%;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;c.appendChild(p);setTimeout(()=>p.remove(),700)}
+ if(rotos===8){Sfx.trompeta();Confeti.lluvia(180)}}));
+// cuenta regresiva al próximo sábado a las 8 p. m.
+const meta=(()=>{const d=new Date();d.setHours(20,0,0,0);const falta=(6-d.getDay()+7)%7;d.setDate(d.getDate()+falta);if(d<new Date())d.setDate(d.getDate()+7);return d})();
+function reloj(){let s=Math.max(0,Math.floor((meta-Date.now())/1000));const dd=Math.floor(s/86400);s%=86400;$("#dd").textContent=dd;$("#hh").textContent=String(Math.floor(s/3600)).padStart(2,"0");s%=3600;$("#mm").textContent=String(Math.floor(s/60)).padStart(2,"0");$("#ss").textContent=String(s%60).padStart(2,"0")}
+reloj();setInterval(reloj,1000);
+$("#lanzar").addEventListener("click",e=>{e.stopPropagation();Sfx.pop();Confeti.lanza(innerWidth/2,innerHeight*.8,150,1.2)});
+$("#fiesta").addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;Sfx.pop();Confeti.lanza(e.clientX,e.clientY,40,.7)});
+</script>
+</body>
+</html>
