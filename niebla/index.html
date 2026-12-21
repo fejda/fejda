@@ -31,7 +31,16 @@ header a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;b
 #taza{position:relative;height:430vh}.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint}
 #taza h1{position:absolute;left:0;right:0;top:5svh;text-align:center;font-size:min(29vw,54svh);line-height:.95;will-change:transform}
 #toma{position:absolute;left:0;top:0;width:1200px;height:960px;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
-#toma img{position:absolute;inset:0;width:100%;height:100%;max-width:none}#tB{opacity:0;will-change:opacity}
+#toma{-webkit-mask-image:radial-gradient(closest-side at 50% 57%,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 57%,#000 64%,transparent 100%)}
+#toma img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.orilla{display:none!important}
+/* ambiente: luz cálida detrás de la taza, motas de luz y viñeta */
+.luz{position:absolute;left:50%;top:62%;width:min(120vw,150svh);aspect-ratio:1;margin:calc(min(120vw,150svh)/-2) 0 0 calc(min(120vw,150svh)/-2);border-radius:50%;background:radial-gradient(closest-side,#ffb47a55,#ff8a5a22 45%,transparent 72%);animation:respira 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes respira{from{transform:scale(.92);opacity:.75}to{transform:scale(1.06);opacity:1}}
+.motas{position:absolute;inset:0;pointer-events:none;z-index:1}
+.motas i{position:absolute;left:var(--x);top:var(--y);width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(#ffe3c4cc,#ffe3c400 70%);opacity:0;animation:mota var(--d) ease-in-out var(--r) infinite}
+@keyframes mota{0%{transform:translate3d(0,20px,0);opacity:0}30%{opacity:.8}70%{opacity:.5}100%{transform:translate3d(var(--dx),-90px,0);opacity:0}}
+.vineta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 55%,transparent 55%,#3a0608b3 100%)}#tB{opacity:0;will-change:opacity}
 .orilla{position:absolute;top:0;height:100%;width:40vw;pointer-events:none;opacity:0;will-change:transform,opacity;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .orilla.izq{left:0;background:linear-gradient(90deg,var(--cereza) 62%,transparent)}.orilla.der{right:0;background:linear-gradient(270deg,var(--cereza) 62%,transparent)}
 @media(min-aspect-ratio:1/1) and (min-width:900px){#taza h1{font-size:min(19vw,30svh);top:8svh}}
@@ -57,7 +66,7 @@ header a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;b
 <header><a href="#carta">Ver la carta</a></header>
 <main>
 <section id="taza"><div class="fija">
-  <h1 aria-label="Niebla"><span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">i</span><span aria-hidden="true" style="--i:2">e</span><span aria-hidden="true" style="--i:3">b</span><span aria-hidden="true" style="--i:4">l</span><span aria-hidden="true" style="--i:5">a</span></h1><div id="toma" role="img" aria-label="Taza de café blanca sobre un plato, rodeada de granos tostados"><img id="tA" alt=""><img id="tB" alt=""></div><i class="orilla izq" aria-hidden="true"></i><i class="orilla der" aria-hidden="true"></i>
+  <h1 aria-label="Niebla"><span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">i</span><span aria-hidden="true" style="--i:2">e</span><span aria-hidden="true" style="--i:3">b</span><span aria-hidden="true" style="--i:4">l</span><span aria-hidden="true" style="--i:5">a</span></h1><div class="luz" aria-hidden="true"></div><div id="toma" role="img" aria-label="Taza de café blanca sobre un plato, rodeada de granos tostados"><img id="tA" alt=""><img id="tB" alt=""></div><i class="orilla izq" aria-hidden="true"></i><i class="orilla der" aria-hidden="true"></i><div class="vineta" aria-hidden="true"></div><div class="motas" id="motas" aria-hidden="true"></div>
   <div id="flota" aria-hidden="true"></div>
   <div id="humo"><img class="vapor" src="img/vapor0.webp" alt=""><img class="vapor" src="img/vapor1.webp" alt=""></div>
   <p class="bienvenida">Café de montaña, tostado en casa y servido sin afán.</p>
@@ -148,6 +157,7 @@ const G=[[5,34,120,-.5],[17,12,74,.35],[84,16,104,-.4],[90,66,150,.7],[72,84,84,
 const flota=$("flota");
 const F=[[6,52,120,.9],[90,48,96,.6],[84,66,150,1.1],[94,88,76,.55],[27,82,70,.45],[19,66,58,.35],[78,90,84,.75]].map(([x,y,t,v],i)=>{const e=document.createElement("i");e.style.cssText=`left:${x}%;top:${y}%;--t:clamp(${t*.45}px,${t/13}vw,${t*1.2}px);--d:${3.2+i*.7}s;--r:${-i*.9}s`;const m=new Image();m.src=`img/g${i%6}.webp`;m.alt="";e.append(m);$("flota").append(e);return{m,v,i}});
 const O=$("origen"),K=[[8,6,64,1],[22,3,44,.7],[34,10,80,1.3],[14,2,56,.9],[42,5,38,.6],[27,1,70,1.1]].map(([x,y,t,v],i)=>{const m=new Image();m.src=`img/g${(i+2)%6}.webp`;m.alt="";m.style.cssText=`left:${x}%;top:${y}%;--t:clamp(${t*.5}px,${t/12}vw,${t*1.2}px)`;O.querySelector(".caida").append(m);return{m,v,i}});
+$("motas").innerHTML=Array.from({length:12},(_,i)=>`<i style="--x:${8+(i*37)%84}%;--y:${40+(i*23)%55}%;--t:${6+(i*5)%12}px;--d:${7+(i%5)*1.6}s;--r:${-i*1.3}s;--dx:${(i%2?1:-1)*(10+i*3)}px"></i>`).join("");
 const S=$("taza"),C=$("capuchino"),h1=S.querySelector("h1"),bien=S.querySelector(".bienvenida"),humo=$("humo"),esp=$("espresso"),espI=esp.querySelector("img"),cup=C.querySelector(".cup"),arco=C.querySelector("svg"),mov=[...document.querySelectorAll("[data-p]")];
 let encuadre=null,zoom=1,w,h,k,lS,yC,lC,yO,hO,cajas=[],Y=NaN,previo=0,sucio=true,visto=-1;
 function medir(){w=innerWidth;h=innerHeight;k=1;encuadre=null;const y=e=>e.getBoundingClientRect().top+scrollY;lS=S.offsetHeight-h;yC=y(C);lC=C.offsetHeight-h;yO=y(O);hO=O.offsetHeight;cajas=mov.map(m=>({y:y(m.parentElement),h:m.parentElement.offsetHeight}));Y=NaN;visto=-1}
@@ -165,10 +175,10 @@ function dibuja(x){coloca(x);let i=Math.floor(x),t=x-i,j=Math.min(N-1,i+1);if(!(
   const o=j===i?0:Math.round(t*100)/100;if(o!==opB){opB=o;tB.style.opacity=o}sucio=false}
 function cuadro(ms){if(innerWidth!==w||Math.abs(innerHeight-h)>120)medir();
   const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;let mueve=sucio;
-  if(Number.isNaN(Y)||quieto){Y=meta;mueve=true}else if(Math.abs(meta-Y)>.15){Y+=(meta-Y)*(1-Math.exp(-dt*7.5));mueve=true}
+  if(!quieto&&Y<lS*.5)mueve=true;if(Number.isNaN(Y)||quieto){Y=meta;mueve=true}else if(Math.abs(meta-Y)>.15){Y+=(meta-Y)*(1-Math.exp(-dt*7.5));mueve=true}
   if(mueve){
     if(Y<lS+h*1.2){
-      const p=lim(Y/lS),q=paso(p,0,.5);dibuja(lim(p/.5)*(N-1));sucio=false;
+      const p=lim(Y/lS),q=paso(p,0,.5),vai=quieto?0:(1-Math.cos(ms/1000*.55))*1.1*(1-paso(p,.3,.48));dibuja(Math.min(N-1,lim(p/.5)*(N-1)+vai));sucio=false;
       h1.style.transform=`translate3d(0,${-q*h*.5}px,0) scale(${1+q*.16})`;bien.style.opacity=1-paso(p,.04,.16);humo.style.opacity=1-paso(p,.02,.2);
       const fl=1-paso(p,.3,.5);flota.style.opacity=fl;flota.style.visibility=fl?"visible":"hidden";if(fl)for(const g of F)g.m.style.transform=`translate3d(0,${-Y*g.v*.55}px,0) rotate(${Y*g.v*.12+g.i*40}deg) scale(${1+p*g.v*.6})`;
       const z=paso(p,.5,.72);zoom=1+z*z*4.2;coloca(lim(p/.5)*(N-1));

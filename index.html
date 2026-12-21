@@ -38,7 +38,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button{f
 .sombra{position:absolute;left:50%;top:50%;width:min(70vw,1000px);height:min(9vw,100px);margin:min(8vw,120px) 0 0 calc(min(70vw,1000px)/-2);border-radius:50%;background:radial-gradient(closest-side,#000c,#0000);will-change:transform,opacity}
 .sub{position:absolute;left:0;right:0;bottom:12svh;text-align:center;padding:0 16px;z-index:3}
 .sub p{font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.005em;margin-bottom:22px}.sub small{display:block;color:var(--gris);font-size:14px;margin-top:16px;letter-spacing:.02em}
-@media(max-width:700px){.sub{bottom:9svh}}
+@media(max-width:700px){.sub{bottom:calc(9svh + 46px)}}
 
 /* ---------- modelos: cada uno crece hasta llenar la pantalla ---------- */
 .marco{max-width:var(--ancho);margin:0 auto;padding-inline:var(--borde)}
@@ -182,6 +182,17 @@ footer{background:var(--hondo);color:var(--gris);padding:32px var(--borde);displ
   .riel .amor .foto{width:min(34cqw,46cqh);bottom:30%}
   .riel .cumple .foto{width:min(28cqw,44cqh);bottom:22%}
 }
+
+/* ---------- música de ambiente ---------- */
+.musica{position:fixed;z-index:40;left:max(18px,2.4vw);bottom:max(18px,3vh);display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 16px;border:1px solid #ffffff2a;border-radius:99px;background:#1a1b1fe6;color:#fff;font:700 14px/1 Figtree,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -16px #000c;transition:transform .5s var(--curva),opacity .3s}
+.musica:active{transform:scale(.96)}@media(hover:hover){.musica:hover{transform:translateY(-2px)}}
+.musica .barras{display:flex;align-items:flex-end;gap:3px;height:16px}
+.musica .barras i{display:block;width:3px;height:100%;border-radius:2px;background:var(--tomate);transform:scaleY(.3);transform-origin:50% 100%;transition:transform .4s var(--curva)}
+.musica.suena .barras i{animation:barra .8s ease-in-out infinite alternate}
+.musica.suena .barras i:nth-child(2){animation-duration:.6s;animation-delay:-.3s}.musica.suena .barras i:nth-child(3){animation-duration:1s;animation-delay:-.5s}.musica.suena .barras i:nth-child(4){animation-duration:.7s;animation-delay:-.2s}
+@keyframes barra{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media(max-width:899px){.musica{min-height:48px;padding:0 14px}.musica.oculto{transform:translate3d(0,140%,0);pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.musica.suena .barras i{animation:none;transform:scaleY(.7)}}
 </style>
 </head>
 <body>
@@ -206,8 +217,9 @@ footer{background:var(--hondo);color:var(--gris);padding:32px var(--borde);displ
 <section id="fin"><p class="grande" id="grande" aria-hidden="true">FEJDA</p><h2>¿Hacemos la tuya?</h2><p>Todos los modelos de arriba son de ejemplo. El tuyo lo hacemos a la medida de tu negocio.</p><div class="finbot"><a class="boton wa" data-wa href="#">Escríbenos por WhatsApp <i aria-hidden="true">↗</i></a><a class="boton claro" href="#modelos">Ver los modelos otra vez</a></div></section>
 </main>
 <footer><p>Página de muestra: la marca, las medidas y los precios son de ejemplo.</p>
-<details><summary>Créditos</summary><p>Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Taza y granos: escena propia hecha en Blender. Pizza: Izzo1993, Wikimedia Commons, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada. Horno y fuego: fotos CC0 de Wikimedia Commons. Gafas de sol: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Palmeras: Stuart Guest-Smith, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>. La imagen de nn-tienda es una captura de su pantalla de ingreso. Los créditos completos están al pie de cada modelo.</p></details></footer>
+<details><summary>Créditos</summary><p>La música de ambiente está hecha con código dentro de la página, sin archivos de audio. Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Taza y granos: escena propia hecha en Blender. Pizza: Izzo1993, Wikimedia Commons, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada. Horno y fuego: fotos CC0 de Wikimedia Commons. Gafas de sol: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Palmeras: Stuart Guest-Smith, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>. La imagen de nn-tienda es una captura de su pantalla de ingreso. Los créditos completos están al pie de cada modelo.</p></details></footer>
 
+<button class="musica" id="musica" type="button" aria-pressed="false" aria-label="Poner música de ambiente"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="mtxt">Música</span></button>
 <a class="globo" data-wa href="#" aria-label="Escríbenos por WhatsApp"><span class="onda" aria-hidden="true"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5C9.6 4.5 4.5 9.4 4.5 15.5c0 2.2.7 4.3 1.9 6L5 27l5.7-1.5c1.6.9 3.4 1.4 5.3 1.4 6.4 0 11.5-4.9 11.5-11S22.4 4.5 16 4.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.2 10.6c.4 0 .7 0 .9.6l.9 2.1c.1.3 0 .6-.2.8l-.7.8c.8 1.5 2 2.7 3.6 3.5l.8-.9c.2-.3.5-.3.8-.2l2.1 1c.3.2.4.4.4.7 0 1.1-1 2.1-2.2 2.1-3.6 0-7.4-3.6-7.4-7.3 0-1.2 1-2.2 1.9-2.2z" fill="currentColor"/></svg><b>¿Quieres una? Escríbenos</b></a>
 <div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir sola</a><button class="boton" id="vcerrar">Cerrar <i aria-hidden="true">×</i></button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
 
@@ -320,7 +332,7 @@ function cierra(){V.classList.remove("lista");const fin=()=>{V.hidden=true;$("vm
 $("lista").addEventListener("click",e=>{if(e.target.closest("a"))return;const v=e.target.closest(".ventana");if(!v)return;const m=MODELOS[+v.dataset.i];m.url?window.open(m.url,"_blank","noopener"):abre(+v.dataset.i)});
 $("lista").addEventListener("keydown",e=>{const v=e.target.closest(".ventana");if(v&&e.target===v&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const m=MODELOS[+v.dataset.i];m.url?window.open(m.url,"_blank","noopener"):abre(+v.dataset.i)}});
 $("lista").addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const v=e.target.closest(".ventana");if(!v)return;const b=v.querySelector(".brillo"),R=v.getBoundingClientRect();b.style.transform=`translate3d(${e.clientX-R.left}px,${e.clientY-R.top}px,0)`});
-{const gl=document.querySelector(".globo"),cel=matchMedia("(max-width:899px)");new IntersectionObserver(es=>es.forEach(e=>gl.classList.toggle("oculto",e.isIntersecting&&cel.matches)),{rootMargin:"-10% 0px -10% 0px"}).observe($("lista"))}
+{const gl=document.querySelector(".globo"),mu=document.getElementById("musica"),cel=matchMedia("(max-width:899px)");new IntersectionObserver(es=>es.forEach(e=>{const o=e.isIntersecting&&cel.matches;gl.classList.toggle("oculto",o);mu.classList.toggle("oculto",o)}),{rootMargin:"-10% 0px -10% 0px"}).observe($("lista"))}
 $("vcerrar").onclick=cierra;addEventListener("message",e=>{if(e.data==="cerrar-modelo"&&!V.hidden)cierra()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!V.hidden)cierra()});
 
 const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});
@@ -332,6 +344,38 @@ PC.addEventListener?.("change",arma);
 $("lista").addEventListener("focusin",e=>{if(!lado)return;const v=e.target.closest(".ventana");if(!v)return;const k=vent.indexOf(v),g=grupos.find(g=>g.idx.includes(k));if(!g)return;g.fijo.scrollLeft=0;
   const dest=g.yP+g.ent+Math.min(g.corre,g.idx.indexOf(k)*g.paso);if(Math.abs(scrollY-dest)>4)scrollTo({top:dest,behavior:quieto?"auto":"smooth"})});
 addEventListener("resize",medir);addEventListener("load",medir);document.fonts?.ready.then(medir);medir();listo=true;requestAnimationFrame(cuadro);
+}
+</script>
+<script>
+{// música de ambiente hecha con código (sin archivos): suena solo cuando la persona toca el botón
+const B=document.getElementById("musica"),T=document.getElementById("mtxt");let ctx=null,maestro,seco,eco,suena=false,reloj=null,sig=0,k=0;
+const ACORDES=[[48,55,59,64,67],[45,52,55,60,64],[41,48,52,57,64],[43,50,55,59,62]],hz=m=>440*2**((m-69)/12),BAR=8;
+function arma(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();
+  maestro=ctx.createGain();maestro.gain.value=0;const comp=ctx.createDynamicsCompressor();maestro.connect(comp);comp.connect(ctx.destination);
+  const rev=ctx.createConvolver(),L=Math.floor(ctx.sampleRate*3),ir=ctx.createBuffer(2,L,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**2.8}rev.buffer=ir;
+  const mojado=ctx.createGain();mojado.gain.value=.5;rev.connect(mojado);mojado.connect(maestro);
+  seco=ctx.createGain();seco.gain.value=.65;seco.connect(maestro);seco.connect(rev);
+  eco=ctx.createDelay(1);eco.delayTime.value=.375;const fb=ctx.createGain();fb.gain.value=.3;const ef=ctx.createBiquadFilter();ef.type="lowpass";ef.frequency.value=2200;
+  eco.connect(ef);ef.connect(fb);fb.connect(eco);ef.connect(rev);ef.connect(maestro);return true}
+function voz(f,t,dur,vol,tipo,ataque,destino){const rel=Math.min(3,dur*.4);const o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type=tipo;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=tipo==="triangle"?900:2400;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+ataque);g.gain.setValueAtTime(vol,t+Math.max(ataque,dur-rel));g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(fl);fl.connect(g);g.connect(destino);o.start(t);o.stop(t+dur+.05)}
+function toque(f,t,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+1.6);
+  o.connect(g);g.connect(seco);g.connect(eco);o.start(t);o.stop(t+1.7)}
+function compas(t){const a=ACORDES[k++%ACORDES.length];
+  for(const m of a){voz(hz(m),t,BAR+1.6,.022,"triangle",2.2,seco);voz(hz(m)*1.003,t,BAR+1.6,.014,"sine",2.6,seco)}
+  voz(hz(a[0]-12),t,BAR+.6,.07,"sine",1.2,seco);
+  const altas=a.slice(1).map(m=>m+12);for(let n=0;n<16;n++){if(Math.random()<.62)toque(hz(altas[Math.floor(Math.random()*altas.length)]),t+n*.5+(n%2?.04:0),.035+Math.random()*.02)}}
+function agenda(){while(sig<ctx.currentTime+1.5){compas(sig);sig+=BAR}}
+function enciende(){if(!ctx&&!arma())return;ctx.resume();suena=true;sig=Math.max(sig,ctx.currentTime+.05);agenda();clearInterval(reloj);reloj=setInterval(agenda,400);
+  const t=ctx.currentTime;maestro.gain.cancelScheduledValues(t);maestro.gain.setValueAtTime(maestro.gain.value,t);maestro.gain.linearRampToValueAtTime(.55,t+2.5);
+  B.classList.add("suena");B.setAttribute("aria-pressed","true");B.setAttribute("aria-label","Quitar la música de ambiente");T.textContent="Sonando"}
+function apaga(){if(!ctx)return;suena=false;const t=ctx.currentTime;maestro.gain.cancelScheduledValues(t);maestro.gain.setValueAtTime(maestro.gain.value,t);maestro.gain.linearRampToValueAtTime(0,t+1.2);
+  setTimeout(()=>{if(!suena){clearInterval(reloj);ctx.suspend()}},1300);
+  B.classList.remove("suena");B.setAttribute("aria-pressed","false");B.setAttribute("aria-label","Poner música de ambiente");T.textContent="Música"}
+B.addEventListener("click",()=>suena?apaga():enciende());
+document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(suena)ctx.resume()});
 }
 </script>
 </body>
