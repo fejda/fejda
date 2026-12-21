@@ -202,12 +202,12 @@ const ETI=PIEZAS.map(([k,t,d],i)=>{const el=document.createElement("div");el.cla
 COLORES.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="tema";
  b.style.setProperty("--bg",`url(img/${c.k}/00.webp)`);b.style.setProperty("--tono",TEMAS[c.k].bg);
  b.innerHTML=`<span class="muestra"></span><span><b>${c.n}</b><small>${TEMAS[c.k].d}</small></span><em>Elegido</em>`;
- b.onclick=e=>cambia(i,e);$("#temas").append(b)});
+ b.onclick=e=>cambiaTema(i,e);$("#temas").append(b)});
 const g2=giro($("#zapa"),{vel:60});const L2=lienzo($("#c2"));
 function pone(i){actual=i;const c=COLORES[i];document.documentElement.dataset.c=c.k;
  $("#nom").textContent="Trote "+c.n;$("#frase").textContent=c.f;$("#precio").textContent=fmt(c.p);$("#palabra").textContent=c.n;
  $$(".tema").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));cargaSeq(c.k);llena(c.k,Math.round(g2.a/5));dibSeq="";sucio=true}
-function cambia(i,e){if(i===actual)return;const cort=$("#cortina");const k=COLORES[i].k;
+function cambiaTema(i,e){if(i===actual)return;const cort=$("#cortina");const k=COLORES[i].k;
  if(quieto){pone(i);return}
  cort.style.setProperty("--x",(e?e.clientX:innerWidth/2)+"px");cort.style.setProperty("--y",(e?e.clientY:innerHeight/2)+"px");
  cort.style.background=TEMAS[k].bg;cort.className="cortina";void cort.offsetWidth;cort.classList.add("abre");
