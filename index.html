@@ -157,6 +157,31 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}button{f
 #fin .grande{font:400 min(20vw,240px)/.85 "Bowlby One",sans-serif;color:var(--tomate);text-shadow:0 1px 0 #d9502f,0 2px 0 #c14524,0 3px 0 #a83a1c,0 4px 0 #8e3015,0 5px 0 #74260f,0 6px 0 #5a1d0a,0 24px 40px #000b;margin-bottom:28px;will-change:transform}
 #fin h2{font-size:clamp(28px,3.4vw,50px);max-width:14em;margin:0 auto 20px}#fin p{color:var(--gris);max-width:32em;margin:0 auto 34px}
 footer{background:var(--hondo);color:var(--gris);padding:32px var(--borde);display:grid;gap:10px;font-size:14px;line-height:1.6;border-top:1px solid var(--linea)}footer a{text-underline-offset:3px}footer summary{cursor:pointer;min-height:32px}
+
+/* ---------- medidas en computador: tarjetas con tope de tamaño y más aire ---------- */
+@media(min-width:900px){
+  :root{--ancho:1180px}
+  .logo span{font-size:min(15vw,30svh,230px)}
+  .sub p{font-size:clamp(17px,1.4vw,21px)}
+  .intro h2,#como h2{font-size:clamp(36px,4vw,64px)}
+  .gcab h3{font-size:clamp(30px,3.1vw,50px)}
+  .gnum{font-size:clamp(60px,7vw,110px)}
+  #fin .grande{font-size:min(14vw,180px)}
+  #fin h2{font-size:clamp(26px,2.6vw,42px)}
+  .pista{--cw:min(54vw,880px);--ch:min(64svh,560px)}
+  .riel{gap:3vw;padding:0 calc((100vw - var(--cw))/2)}
+  .barra{left:calc((100vw - var(--cw))/2);right:calc((100vw - var(--cw))/2)}
+  .riel .ventana{flex:0 0 var(--cw);width:var(--cw);height:var(--ch);border-radius:28px;container-type:size}
+  .riel .nom{font-size:min(15cqw,24cqh);top:6cqh}
+  .riel .pie{padding:22px 28px}.riel .pie p{font-size:clamp(15px,1.1vw,18px)}
+  .riel .foto{width:min(52cqw,66cqh)}
+  .riel .niebla .foto{width:min(40cqw,50cqh);bottom:24%}
+  .riel .encino .foto{width:min(44cqw,54cqh);bottom:20%}
+  .riel .nn .foto{width:min(46cqw,58cqh)}
+  .riel .ramo .foto{width:min(24cqw,50cqh);left:76%;bottom:7%}
+  .riel .amor .foto{width:min(34cqw,46cqh);bottom:30%}
+  .riel .cumple .foto{width:min(28cqw,44cqh);bottom:22%}
+}
 </style>
 </head>
 <body>
