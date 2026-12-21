@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para Sofía, de Andrés · opción E: la caja de música</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FBF3EE;--polvo:#E8B9B5;--cobre:#B9785A;--salvia:#8FA38A;--tinta:#3A2A2A;--madera:#7A4A3A;--curva:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--crema);color:var(--tinta);font-family:Mulish,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--cobre);outline-offset:4px}
+.volver,.sonido{position:fixed;top:14px;z-index:40;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;background:#fbf3eee6;border:1px solid #b9785a44;text-decoration:none;color:var(--tinta);box-shadow:0 6px 16px #3a2a2a14}
+.volver{left:16px}.sonido{right:16px;display:flex;gap:8px;align-items:center}
+.sonido[hidden]{display:none}.sonido i{width:8px;height:8px;border-radius:50%;background:var(--cobre)}.sonido[aria-pressed=false] i{background:#3a2a2a33}
+/* ---------- escena de la caja ---------- */
+#escena{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:84px 18px 36px;position:relative;overflow:hidden;
+ background:radial-gradient(60% 50% at 50% 60%,#fff 0%,var(--crema) 60%,#F3E2DA 100%)}
+.para{font-family:Caveat,cursive;font-size:clamp(26px,2.6vw,34px);color:var(--cobre)}
+h1{font-family:Italiana,serif;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;margin-top:2px}
+.palco{position:relative;width:min(92vw,760px);height:min(64svh,520px);perspective:1100px;display:grid;place-items:end center}
+/* anillo de fotos que gira detrás de la caja */
+.anillo{position:absolute;left:50%;top:30%;width:0;height:0;z-index:0;transform-style:preserve-3d;transform:rotateX(-10deg);opacity:0;transition:opacity 1.2s .6s}
+.abierta .anillo{opacity:1}
+.anillo .gira{transform-style:preserve-3d;animation:gira 28s linear infinite;animation-play-state:paused}
+.abierta .anillo .gira{animation-play-state:running}
+@keyframes gira{to{transform:rotateY(-360deg)}}
+.anillo figure{position:absolute;width:clamp(84px,9vw,122px);aspect-ratio:.8;left:calc(clamp(84px,9vw,122px) / -2);top:-70px;opacity:.95;background:#fff;padding:7px 7px 26px;box-shadow:0 18px 30px #3a2a2a33;border-radius:2px;backface-visibility:hidden}
+.anillo img{width:100%;height:100%;object-fit:cover;display:block}
+.anillo figcaption{position:absolute;bottom:3px;left:0;right:0;font-family:Caveat,cursive;font-size:15px;color:var(--madera)}
+/* caja */
+.caja{position:relative;z-index:2;width:min(66vw,330px);height:min(30vw,150px);transform-style:preserve-3d;transform:rotateX(-12deg);margin-bottom:6svh;cursor:pointer}
+.caja .frente{position:absolute;inset:0;border-radius:8px 8px 12px 12px;background:linear-gradient(180deg,#9a5d48,var(--madera) 60%,#5c3428);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -6px 12px #0003,0 30px 40px -10px #3a2a2a77}
+.caja .frente::before{content:"";position:absolute;inset:14px 18px;border:2px solid #e8c49a88;border-radius:6px}
+.caja .frente::after{content:"";position:absolute;left:50%;top:12px;width:28px;height:16px;margin-left:-14px;background:linear-gradient(#f3d6a4,#c99a5a);border-radius:0 0 8px 8px;box-shadow:0 2px 3px #0004}
+.caja .dentro{position:absolute;left:4%;right:4%;top:-6px;height:30px;background:linear-gradient(#5a2e2f,#c97b7f);transform:rotateX(90deg);transform-origin:50% 100%;border-radius:4px}
+.tapa{position:absolute;left:0;right:0;bottom:100%;height:min(30vw,150px);transform-origin:50% 100%;transform:rotateX(0deg);transform-style:preserve-3d;transition:transform 1.4s var(--curva)}
+.abierta .tapa{transform:rotateX(76deg)}
+.tapa .fuera,.tapa .adentro{position:absolute;inset:0;border-radius:10px 10px 4px 4px;backface-visibility:hidden}
+.tapa .fuera{background:linear-gradient(180deg,#b06e55,var(--madera));box-shadow:inset 0 2px 0 #ffffff33;display:grid;place-items:center}
+.tapa .fuera b{width:54px;height:50px;background:#f3d6a4;clip-path:path("M27 50C9.5 36 0 26.5 0 14.5 0 6.5 6.5 0 14 0 19.5 0 24.5 3 27 7.5 29.5 3 34.5 0 40 0 47.5 0 54 6.5 54 14.5 54 26.5 44.5 36 27 50Z");opacity:.9}
+.tapa .adentro{display:none}
+/* la foto sube desde dentro de la caja al abrirla */
+.foto-sube{position:absolute;left:50%;bottom:72%;width:min(40vw,190px);aspect-ratio:1.08;margin-left:calc(min(40vw,190px) / -2);transform:translateY(60%) scale(.3);opacity:0;transition:transform 1.4s .35s var(--curva),opacity .6s .35s;filter:drop-shadow(0 18px 24px #3a2a2a55)}
+.abierta .foto-sube{transform:translateY(0) scale(1);opacity:1}
+.foto-sube div{position:absolute;inset:0;clip-path:url(#corazonE);-webkit-clip-path:url(#corazonE);background:#fff}
+.foto-sube img{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;clip-path:url(#corazonE);-webkit-clip-path:url(#corazonE)}
+/* corazón que gira sobre su pedestal */
+.bailarin{position:absolute;left:8%;bottom:60%;width:46px;height:70px;margin-left:-23px;transform-style:preserve-3d;transform:translateY(30px) scale(.4);opacity:0;transition:transform 1s .5s var(--curva),opacity .6s .5s}
+.abierta .bailarin{transform:translateY(-6px) scale(.8);opacity:1}
+.bailarin i{position:absolute;left:21px;bottom:0;width:4px;height:30px;background:linear-gradient(#f3d6a4,#c99a5a);border-radius:2px}
+.bailarin b{position:absolute;left:3px;top:0;width:40px;height:36px;background:linear-gradient(135deg,#ff8b98,#d63a52);clip-path:path("M20 36C7 26 0 19 0 10.5 0 4.6 4.6 0 10.2 0 14.2 0 17.9 2.2 20 5.5 22.1 2.2 25.8 0 29.8 0 35.4 0 40 4.6 40 10.5 40 19 33 26 20 36Z");animation:baila 3.2s linear infinite}
+@keyframes baila{to{transform:rotateY(360deg)}}
+.toca{font-size:16px;font-weight:600;color:var(--cobre);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+.toca span{width:12px;height:12px;border-radius:50%;background:var(--cobre);animation:pulso 1.6s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #b9785a88}100%{box-shadow:0 0 0 16px #b9785a00}}
+.abierta .toca{opacity:0;pointer-events:none}
+.petalo{position:absolute;top:-30px;width:16px;height:20px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f6a5b0,#d9566c);pointer-events:none;animation:cae linear both;z-index:6}
+@keyframes cae{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.95}100%{transform:translate(var(--dx),110svh) rotate(var(--r));opacity:.7}}
+/* ---------- relicarios: cada foto se abre como un medallón ---------- */
+#recuerdos{padding:90px 18px 60px;text-align:center}
+#recuerdos h2,#carta h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);margin-bottom:10px}
+.sub{color:#7a6560;font-size:17px;margin-bottom:46px}
+.medallas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:42px 30px;max-width:1040px;margin:0 auto}
+.medalla{position:relative;width:min(72vw,270px);aspect-ratio:1;margin:0 auto;perspective:900px}
+.medalla .foto{position:absolute;inset:8%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 5px #e8c49a,0 16px 30px #3a2a2a33}
+.medalla .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 2s var(--curva)}
+.medalla .hoja{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d6a4,#c99a5a 60%,#9c6a35);box-shadow:inset 0 0 0 6px #e8c49a,inset 0 -8px 16px #0003,0 16px 30px #3a2a2a44;transform-origin:0 50%;transition:transform 1.3s var(--curva);display:grid;place-items:center;backface-visibility:hidden}
+.medalla .hoja b{width:42%;aspect-ratio:1.1;background:#fff6;clip-path:path("M50 92C17 66 0 50 0 28 0 12 12 0 27 0 37 0 46 5 50 14 54 5 63 0 73 0 88 0 100 12 100 28 100 50 83 66 50 92Z");transform:scale(.62);transform-origin:0 0}
+.medalla.ver .hoja{transform:rotateY(-150deg)}
+.medalla.ver .foto img{transform:scale(1.02)}
+.medalla p{position:absolute;left:-20px;right:-20px;top:calc(100% + 6px);text-align:center;font-family:Caveat,cursive;font-size:25px;color:var(--madera)}
+.medalla{margin-bottom:50px}
+/* ---------- carta ---------- */
+#carta{padding:40px 18px 100px;display:grid;justify-items:center;text-align:center;position:relative;overflow:hidden}
+.tarjeta{width:min(92vw,600px);background:#fff;border-radius:14px;padding:clamp(28px,5vw,54px);box-shadow:0 30px 60px #3a2a2a22;text-align:left;position:relative}
+.tarjeta .msj{font-size:clamp(18px,1.6vw,21px);line-height:1.7}
+.pal{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s var(--curva)}
+.ver .pal{opacity:1;transform:none}
+.firma{font-family:Caveat,cursive;font-size:40px;color:var(--cobre);margin-top:18px}
+.siempre{font-family:Italiana,serif;font-size:clamp(46px,7vw,96px);margin-top:40px;color:var(--cobre)}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .9s,transform 1.1s var(--curva)}
+.aparece.ver{opacity:1;transform:none}
+footer{padding:30px 18px 54px;text-align:center;font-size:13px;line-height:1.6;color:#7a6560;max-width:760px;margin:0 auto}
+@media (max-width:640px){.anillo figure{width:70px;left:-35px;top:-50px;padding:5px 5px 18px}.anillo figcaption{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.anillo .gira,.bailarin b,.toca span{animation:none}.pal,.aparece{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="corazonE" clipPathUnits="objectBoundingBox"><path d="M.5 .97C.18 .72 0 .55 0 .3 0 .13 .13 0 .29 0 .38 0 .46 .05 .5 .13 .54 .05 .62 0 .71 0 .87 0 1 .13 1 .3 1 .55 .82 .72 .5 .97Z"/></clipPath></defs></svg>
+<section id="escena">
+ <div><p class="para">Para Sofía</p><h1>Una caja de música</h1></div>
+ <div class="palco" id="palco">
+  <div class="anillo" aria-hidden="true"><div class="gira" id="gira"></div></div>
+  <div class="caja" id="caja" role="button" tabindex="0" aria-label="Abrir la caja de música">
+   <div class="bailarin" aria-hidden="true"><b></b><i></i></div>
+   <div class="foto-sube" aria-hidden="true"><div></div><img src="img/beso-p.webp" alt=""></div>
+   <div class="tapa"><div class="fuera"><b></b></div><div class="adentro"><img src="img/beso-p.webp" alt=""></div></div>
+   <div class="dentro"></div>
+   <div class="frente"></div>
+  </div>
+ </div>
+ <p class="toca" id="toca"><span></span>Toca la caja para abrirla</p>
+</section>
+
+<section id="recuerdos">
+ <h2 class="aparece">Lo que guarda esta caja</h2>
+ <p class="sub aparece">Seis recuerdos que se abren al llegar</p>
+ <div class="medallas">
+  <div class="medalla"><div class="foto"><img src="img/estrellas-p.webp" alt="Pareja mirando las estrellas"></div><div class="hoja"><b></b></div><p>La noche de las estrellas</p></div>
+  <div class="medalla"><div class="foto"><img src="img/manos-p.webp" alt="Manos tomadas con un anillo"></div><div class="hoja"><b></b></div><p>Cuando dijiste que sí</p></div>
+  <div class="medalla"><div class="foto"><img src="img/flores-p.webp" alt="Pareja con flores silvestres"></div><div class="hoja"><b></b></div><p>Tu risa en la montaña</p></div>
+  <div class="medalla"><div class="foto"><img src="img/paraguas-p.webp" alt="Pareja bajo un paraguas"></div><div class="hoja"><b></b></div><p>Nuestro paraguas</p></div>
+  <div class="medalla"><div class="foto"><img src="img/bengalas-p.webp" alt="Pareja con bengalas"></div><div class="hoja"><b></b></div><p>Luces de año nuevo</p></div>
+  <div class="medalla"><div class="foto"><img src="img/rosa-p.webp" alt="Una rosa roja con gotas de rocío"></div><div class="hoja"><b></b></div><p>La primera rosa</p></div>
+ </div>
+</section>
+
+<section id="carta">
+ <h2 class="aparece">Una nota dentro de la caja</h2>
+ <div class="tarjeta aparece" id="tarjeta">
+  <p class="msj" id="msj">Sofía, si pudiera guardar un momento para siempre, guardaría cualquiera contigo. Esta cajita suena a nosotros: despacio, bonito y sin prisa. Gracias por ser mi lugar favorito.</p>
+  <p class="firma">Andrés</p>
+ </div>
+ <p class="siempre aparece">para siempre</p>
+</section>
+
+<footer>Página de muestra: los nombres, las fechas y el mensaje son de ejemplo.<br>
+Fotos libres (CC0) de Unsplash vía Wikimedia Commons: Alejandra Quiroz, Gerrit Vermeulen, Paul García Fotografía, Chiến Phạm, Pavel Badrtdinov, Priscilla Du Preez, Sam Operchuck y Harli Marten.<br>
+Música «Caja de música» compuesta para FEJDA, libre de derechos. Los sonidos están hechos con código.</footer>
+
+<script src="comun/amor2.js"></script>
+<script>
+// anillo de fotos alrededor de la caja
+const ANILLO=[["beso","Tú y yo"],["estrellas","Estrellas"],["bengalas","Año nuevo"],["atardecer","Atardecer"],["flores","Flores"],["paraguas","Lluvia"],["manos","Juntos"],["rosa","Rosa"]];
+const gira=$("#gira"),R=innerWidth<640?135:Math.min(330,innerWidth*.27);
+ANILLO.forEach(([f,t],i)=>{const fig=document.createElement("figure");fig.style.transform=`rotateY(${i*360/ANILLO.length}deg) translateZ(${R}px)`;fig.innerHTML=`<img src="img/${f}-p.webp" alt=""><figcaption>${t}</figcaption>`;gira.appendChild(fig)});
+// pétalos que caen
+function petalos(n=26){if(quieto)return;const c=$("#escena");for(let i=0;i<n;i++){const p=document.createElement("i");p.className="petalo";const d=5+Math.random()*5,del=Math.random()*4;
+ p.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()*2-1)*120}px;--r:${(Math.random()*2-1)*540}deg;animation-duration:${d}s;animation-delay:${del}s;transform:scale(${.6+Math.random()*.7})`;c.appendChild(p);setTimeout(()=>p.remove(),(d+del)*1000+200)}}
+let abierta=false;
+function abrir(){if(abierta)return;abierta=true;$("#palco").classList.add("abierta");$("#escena").classList.add("abierta");
+ Sfx.soplo();setTimeout(()=>Sfx.campana(0,1046.5),500);Musica.iniciar("musica/caja-de-musica.mp3",.7);petalos();setInterval(()=>petalos(10),9000)}
+$("#caja").addEventListener("click",abrir);$("#caja").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abrir()}});
+// medallones que se abren al llegar, con su campanita
+const vm=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");Sfx.campana(0,[1318.5,1568,1760,2093][Math.floor(Math.random()*4)]);vm.unobserve(e.target)}}),{threshold:.55});
+$$(".medalla").forEach(m=>vm.observe(m));
+palabras($("#msj"));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{Sfx.brillo();lluviaCorazones($("#carta"),14,["#E8B9B5","#D9566C","#B9785A"])},2000)}}),{threshold:.5}).observe($("#tarjeta"));
+</script>
+</body>
+</html>

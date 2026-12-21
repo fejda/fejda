@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para Sofía, de Andrés · opción F: nuestra película</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0C0A09;--oro:#E9C27A;--hueso:#F4EEE4;--rojo:#9E1B2C;--curva:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--negro);color:var(--hueso);font-family:Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+.volver,.sonido{position:fixed;top:14px;z-index:60;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;background:#000a;border:1px solid #e9c27a44;text-decoration:none;color:var(--hueso)}
+.volver{left:16px}.sonido{right:16px;display:flex;gap:8px;align-items:center}
+.sonido[hidden]{display:none}.sonido i{width:8px;height:8px;border-radius:50%;background:var(--oro)}.sonido[aria-pressed=false] i{background:#fff4}
+/* ---------- la sala ---------- */
+#sala{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 18px 60px;position:relative;overflow:hidden;
+ background:radial-gradient(55% 70% at 50% 0%,#3a2a18 0%,#15100c 55%,var(--negro) 100%)}
+.cono{position:absolute;left:50%;top:-10%;width:120vw;height:90%;transform:translateX(-50%);background:conic-gradient(from 166deg at 50% 0,transparent 0deg,#e9c27a14 12deg,#e9c27a22 14deg,#e9c27a14 16deg,transparent 28deg);animation:titila 3s steps(6) infinite;pointer-events:none}
+@keyframes titila{0%,100%{opacity:.9}30%{opacity:.75}55%{opacity:1}80%{opacity:.82}}
+.telon{position:absolute;top:0;bottom:0;width:14vw;background:repeating-linear-gradient(90deg,#5e0f1b 0 18px,#7d1626 18px 30px,#4d0c16 30px 44px);box-shadow:inset -20px 0 40px #0008}
+.telon.i{left:0}.telon.d{right:0;transform:scaleX(-1)}
+.estreno{font-size:14px;letter-spacing:.08em;color:var(--oro);opacity:.9}
+.sala-t{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:clamp(64px,12vw,170px);line-height:.9;margin:12px 0 10px;text-shadow:0 0 40px #e9c27a33}
+.de{font-size:clamp(16px,1.6vw,20px);opacity:.85;margin-bottom:34px}
+.play{display:inline-flex;align-items:center;gap:12px;background:var(--oro);color:#1a120a;padding:17px 30px;border-radius:99px;font-weight:600;font-size:17px;box-shadow:0 0 0 0 #e9c27a66;animation:llama 2.2s infinite;transition:transform .2s var(--curva)}
+.play:active{transform:scale(.96)}
+.play svg{width:16px;height:16px}
+@keyframes llama{0%{box-shadow:0 0 0 0 #e9c27a66}100%{box-shadow:0 0 0 22px #e9c27a00}}
+.boletos{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap;font-size:13px;opacity:.75}
+.boletos span{border:1px dashed #e9c27a66;padding:6px 12px;border-radius:4px}
+/* ---------- la pantalla ---------- */
+#pantalla{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden}
+#pantalla.on{display:block}
+.escena{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.escena.on{opacity:1}
+.escena img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.escena.on img{animation:var(--kb) 6.4s linear both}
+@keyframes kb1{from{transform:scale(1.02) translate(-1.5%,0)}to{transform:scale(1.13) translate(1.5%,-1%)}}
+@keyframes kb2{from{transform:scale(1.14) translate(1%,1%)}to{transform:scale(1.03) translate(-1%,0)}}
+@keyframes kb3{from{transform:scale(1.04) translate(0,1.5%)}to{transform:scale(1.15) translate(0,-1.5%)}}
+.barra{position:absolute;left:0;right:0;height:9svh;background:#000;z-index:3}
+.barra.a{top:0}.barra.b{bottom:0}
+.vineta{position:absolute;inset:0;background:radial-gradient(80% 75% at 50% 50%,transparent 55%,#000c 100%);z-index:2;pointer-events:none}
+.grano{position:absolute;inset:-50%;z-index:4;opacity:.12;pointer-events:none;background-size:180px;animation:grano .5s steps(5) infinite;mix-blend-mode:screen}
+@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+.parpadeo{position:absolute;inset:0;background:#fff;z-index:4;opacity:0;pointer-events:none;animation:parpa 4s steps(1) infinite}
+@keyframes parpa{0%,100%{opacity:0}47%{opacity:.03}48%{opacity:0}73%{opacity:.025}74%{opacity:0}}
+.subtitulo{position:absolute;left:6%;right:6%;bottom:calc(9svh + 4svh);z-index:5;text-align:center;font-size:clamp(20px,2.4vw,32px);line-height:1.35;font-weight:600;color:#fff8e7;text-shadow:0 2px 3px #000,0 0 18px #000c;min-height:2.7em}
+.subtitulo .l{opacity:0;transition:opacity .25s}.subtitulo .l.v{opacity:1}
+.progreso{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--oro);z-index:6;transform:scaleX(0);transform-origin:0 50%}
+/* cuenta regresiva */
+.cuenta{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:radial-gradient(circle,#4a4036 0%,#1d1814 70%);opacity:0;transition:opacity .4s}
+.cuenta.on{opacity:1}
+.dial{position:relative;width:min(56vw,320px);aspect-ratio:1;border-radius:50%;border:3px solid #ddd5c8aa;display:grid;place-items:center}
+.dial::before,.dial::after{content:"";position:absolute;background:#ddd5c8aa}
+.dial::before{left:50%;top:-12%;bottom:-12%;width:2px;margin-left:-1px}.dial::after{top:50%;left:-12%;right:-12%;height:2px;margin-top:-1px}
+.dial .aguja{position:absolute;left:50%;top:50%;width:2px;height:50%;margin-left:-1px;background:#fff;transform-origin:50% 0;transform:rotate(180deg)}
+.dial.gira .aguja{animation:aguja .9s linear infinite}
+@keyframes aguja{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
+.dial b{font-family:"Bodoni Moda",serif;font-size:clamp(90px,18vw,180px);font-weight:500;color:#f4eee4}
+/* créditos */
+.creditos{position:absolute;inset:0;z-index:8;background:#000;display:grid;place-items:start center;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1s}
+.creditos.on{opacity:1}
+.rollo{text-align:center;transform:translateY(100svh);padding-top:10svh;will-change:transform}
+.rollo h3{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:clamp(56px,8vw,110px);color:var(--oro);margin-bottom:9svh}
+.rollo dl{display:grid;gap:5svh}
+.rollo dt{font-size:13px;letter-spacing:.1em;color:#c9b99a}
+.rollo dd{font-family:"Bodoni Moda",serif;font-size:clamp(26px,3vw,40px);margin-top:6px}
+/* pregunta final */
+.final{position:absolute;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 1.2s;
+ background:radial-gradient(70% 60% at 50% 40%,#3b2414 0%,#0c0a09 75%)}
+.final.on{opacity:1;pointer-events:auto}
+.final h2{font-family:"Bodoni Moda",serif;font-weight:500;font-style:italic;font-size:clamp(32px,4.8vw,66px);line-height:1.08;max-width:15ch;margin:0 auto 34px;text-wrap:balance}
+.botones{position:relative;display:flex;gap:18px;justify-content:center;align-items:center;min-height:70px}
+.si,.no{padding:16px 34px;border-radius:99px;font-weight:600;font-size:18px;transition:transform .35s var(--curva)}
+.si{background:var(--oro);color:#1a120a}
+.no{border:1px solid #f4eee466;position:relative}
+.dijo-si h2{display:none}.dijo-si .botones{display:none}
+.respuesta{display:none;font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(34px,5vw,70px);color:var(--oro)}
+.dijo-si .respuesta{display:block}
+.otra{display:none;margin-top:30px;border:1px solid #e9c27a88;padding:12px 22px;border-radius:99px;font-weight:600}
+.dijo-si .otra{display:inline-block}
+.final .marco{position:relative}
+footer{padding:34px 18px 54px;text-align:center;font-size:13px;line-height:1.6;color:#c9b99a;max-width:760px;margin:0 auto}
+@media (max-width:640px){.telon{width:8vw}}
+@media (prefers-reduced-motion:reduce){.cono,.play,.grano,.parpadeo,.escena.on img{animation:none}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<section id="sala">
+ <div class="telon i" aria-hidden="true"></div><div class="telon d" aria-hidden="true"></div>
+ <div class="cono" aria-hidden="true"></div>
+ <div style="position:relative">
+  <p class="estreno">Estreno exclusivo para Sofía</p>
+  <h1 class="sala-t">Nosotros</h1>
+  <p class="de">Una película de Andrés · basada en una historia real</p>
+  <button class="play" id="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Ver la película</button>
+  <div class="boletos" aria-hidden="true"><span>Sala 1</span><span>Fila del amor</span><span>Asiento 14</span></div>
+ </div>
+</section>
+
+<div id="pantalla" role="region" aria-label="La película">
+ <div class="cuenta" id="cuenta"><div class="dial" id="dial"><span class="aguja"></span><b id="num">3</b></div></div>
+ <div id="escenas"></div>
+ <div class="vineta"></div><div class="grano" id="grano"></div><div class="parpadeo"></div>
+ <div class="barra a"></div><div class="barra b"></div>
+ <p class="subtitulo" id="sub" aria-live="polite"></p>
+ <div class="progreso" id="prog"></div>
+ <div class="creditos" id="creditos"><div class="rollo" id="rollo">
+  <h3>Nosotros</h3>
+  <dl><div><dt>Protagonistas</dt><dd>Sofía y Andrés</dd></div><div><dt>Dirigida por</dt><dd>El amor</dd></div><div><dt>Filmada en</dt><dd>Todos nuestros días</dd></div>
+  <div><dt>Música</dt><dd>Guitarra al atardecer</dd></div><div><dt>Duración</dt><dd>El resto de nuestras vidas</dd></div><div><dt>Próximamente</dt><dd>La segunda parte</dd></div></dl>
+ </div></div>
+ <div class="final" id="final"><div class="marco">
+  <h2>¿Quieres seguir escribiendo esta historia conmigo?</h2>
+  <div class="botones" id="botones"><button class="si" id="si">Sí</button><button class="no" id="no">No</button></div>
+  <p class="respuesta">Sabía que dirías que sí.</p>
+  <button class="otra" id="otra">Ver la película otra vez</button>
+ </div></div>
+</div>
+
+<footer>Página de muestra: los nombres, las fechas y el mensaje son de ejemplo.<br>
+Fotos libres (CC0) de Unsplash vía Wikimedia Commons: Gerrit Vermeulen, Paul García Fotografía, Pavel Badrtdinov, Chiến Phạm, Priscilla Du Preez, Alejandra Quiroz y Harli Marten.<br>
+Música «Guitarra al atardecer» compuesta para FEJDA, libre de derechos. Los sonidos están hechos con código.</footer>
+
+<script src="comun/amor2.js"></script>
+<script>
+const ESCENAS=[["estrellas","Esta historia empieza una noche de estrellas…","kb1"],["manos","…cuando tomé tu mano por primera vez.","kb2"],
+ ["paraguas","Hubo lluvias, claro. Pero siempre compartimos el paraguas.","kb3"],["flores","Y días tan bonitos que todavía me hacen reír.","kb1"],
+ ["bengalas","Cada año nuevo pido el mismo deseo: tú.","kb2"],["beso","Y si me preguntan por mi escena favorita…","kb3"],["atardecer","…es cualquiera donde estés tú.","kb1"]];
+const cont=$("#escenas");
+ESCENAS.forEach(([f,,k])=>{const d=document.createElement("div");d.className="escena";d.style.setProperty("--kb",k);d.innerHTML=`<img src="img/${f}.webp" alt="">`;cont.appendChild(d)});
+// grano de película hecho una sola vez
+(()=>{const c=document.createElement("canvas");c.width=c.height=120;const x=c.getContext("2d"),im=x.createImageData(120,120);
+ for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);$("#grano").style.backgroundImage=`url(${c.toDataURL()})`})();
+const DUR=quieto?3500:6000;let corriendo=false,token=0;
+async function escribe(txt,tk){const s=$("#sub");s.innerHTML="";const ls=[...txt].map(ch=>{const e=document.createElement("span");e.className="l";e.textContent=ch;s.appendChild(e);return e});
+ for(const e of ls){if(tk!==token)return;e.classList.add("v");await espera(quieto?0:32)}}
+async function pelicula(){
+ const tk=++token;corriendo=true;
+ $("#pantalla").classList.add("on");document.body.style.overflow="hidden";
+ ["#creditos","#final"].forEach(s=>$(s).classList.remove("on"));$("#final").classList.remove("dijo-si");$("#no").style.transform="";
+ $$(".escena").forEach(e=>e.classList.remove("on"));$("#sub").textContent="";$("#prog").style.transform="scaleX(0)";
+ Musica.iniciar("musica/guitarra-atardecer.mp3",.7);if(Musica.audio&&tk>1){Musica.audio.currentTime=0}
+ // cuenta regresiva con el tic del proyector
+ const c=$("#cuenta");c.classList.add("on");$("#dial").classList.add("gira");
+ for(const n of [3,2,1]){if(tk!==token)return;$("#num").textContent=n;Sfx.tic();await espera(900)}
+ c.classList.remove("on");$("#dial").classList.remove("gira");
+ const es=$$(".escena"),total=ESCENAS.length*DUR,t0=performance.now();
+ const barra=()=>{if(tk!==token)return;const p=lim((performance.now()-t0)/total);$("#prog").style.transform=`scaleX(${p})`;if(p<1)requestAnimationFrame(barra)};requestAnimationFrame(barra);
+ for(let i=0;i<es.length;i++){if(tk!==token)return;es.forEach((e,j)=>e.classList.toggle("on",j===i));const im=es[i].querySelector("img");im.style.animation="none";void im.offsetWidth;im.style.animation="";
+  escribe(ESCENAS[i][1],tk);await espera(DUR)}
+ if(tk!==token)return;
+ $("#sub").textContent="";
+ // créditos que suben
+ const cr=$("#creditos"),ro=$("#rollo");cr.classList.add("on");const alto=ro.offsetHeight,dur=quieto?2000:13000,t1=performance.now();
+ await new Promise(r=>{const f=t=>{if(tk!==token)return r();const p=lim((t-t1)/dur);ro.style.transform=`translateY(${innerHeight*(1-p)-alto*p*.92}px)`;if(p<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
+ if(tk!==token)return;
+ $("#final").classList.add("on");Sfx.campana();corriendo=false;
+}
+$("#play").addEventListener("click",pelicula);
+$("#otra").addEventListener("click",pelicula);
+// el "No" se escapa del dedo o del mouse
+const no=$("#no"),frases=["No","¿Segura?","Piénsalo","Mejor que sí","Eso no vale"];let fu=0;
+function huye(e){e.preventDefault();fu++;no.textContent=frases[Math.min(fu,frases.length-1)];
+ const w=Math.min(innerWidth*.36,300),h=Math.min(innerHeight*.22,170);const x=(Math.random()*2-1)*w,y=(Math.random()*2-1)*h;no.style.transform=`translate(${x}px,${y}px)`;Sfx.pop()}
+no.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")huye(e)});no.addEventListener("pointerdown",huye);no.addEventListener("click",huye);
+$("#si").addEventListener("click",()=>{$("#final").classList.add("dijo-si");Sfx.brillo();lluviaCorazones($("#final"),26,["#E9C27A","#F4EEE4","#9E1B2C"]);setTimeout(()=>lluviaCorazones($("#final"),18,["#E9C27A","#F4EEE4","#9E1B2C"]),1400)});
+</script>
+</body>
+</html>

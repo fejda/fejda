@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rollo, cámaras de rollo revisadas</title>
+<meta name="claude:search" content="Página de muestra de una tienda de cámaras de rollo usadas y revisadas. La cámara de medio formato gira y se acerca con el scroll hasta entrar por el lente, luego una franja muestra lo que se revisa en cada cámara, y aparece una segunda cámara de baquelita. Papel claro, tinta negra y rojo de cuarto oscuro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap">
+<link rel="preload" as="image" href="img/mamiya.webp">
+<style>
+:root{--papel:#dde1e2;--papel2:#cfd4d6;--tinta:#17150f;--suave:#5d574c;--rojo:#b8301c;--oscuro:#121010;--curva:cubic-bezier(.22,.8,.26,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:.95;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}img{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.volver{position:fixed;z-index:40;left:max(2vw,10px);top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;background:#15161cE6;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -8px #0008;transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.volver:active{transform:scale(.96)}@media(hover:hover){.volver:hover{transform:translateY(-2px)}}
+.marca{position:fixed;z-index:30;right:max(4vw,16px);top:14px;min-height:44px;display:flex;align-items:center;font:400 26px/1 "DM Serif Display",serif;mix-blend-mode:difference;color:#fff}
+.boton{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--tinta);color:var(--papel);font-weight:800;font-size:15px;text-decoration:none;transition:transform .25s var(--curva)}
+@media(hover:hover){.boton:hover{transform:translateY(-2px)}}
+/* reveal de palabras */
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .14em;margin:-.06em -.02em -.14em}
+.pal>span{display:inline-block;transform:translate3d(0,110%,0);transition:transform 1s var(--curva);transition-delay:calc(var(--i)*45ms)}
+.ver .pal>span{transform:none}
+
+/* ---------- 1. portada: la cámara gira y entramos por el lente ---------- */
+#portada{position:relative;height:330vh}
+.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint}
+.fondo-letra{position:absolute;left:0;right:0;top:50%;text-align:center;font:400 min(42vw,70svh)/.8 "DM Serif Display",serif;color:transparent;-webkit-text-stroke:1.5px #17150f2e;white-space:nowrap;transform:translateY(-55%);will-change:transform}
+.camara{position:absolute;left:50%;top:52%;width:min(62vw,92svh);will-change:transform}
+.camara img{width:100%;filter:drop-shadow(0 40px 40px #17150f40)}
+.titulo{position:absolute;left:max(4vw,16px);bottom:7svh;max-width:11em;font-size:clamp(44px,6.4vw,104px);will-change:transform,opacity}
+.dato{position:absolute;right:max(4vw,16px);bottom:8svh;width:min(300px,28vw);color:var(--suave);will-change:transform,opacity}
+.dato b{display:block;color:var(--tinta);font:400 30px/1 "DM Serif Display",serif;margin-top:10px}
+.oscuridad{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--oscuro);transform:scale(0);will-change:transform}
+.dentro{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding:0 max(5vw,20px);color:#f1ebe0;opacity:0;will-change:opacity}
+.dentro .foto{grid-column:2/span 4;border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 1px #ffffff22,0 40px 80px -30px #000}
+.dentro .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
+.dentro .txt{grid-column:7/span 5}
+.dentro h2{font-size:clamp(36px,4.4vw,68px);margin-bottom:22px}.dentro p{color:#c9c1b3;font-size:18px;max-width:30em}
+@media(max-width:800px){.camara{width:92vw;top:44%}.titulo{bottom:15svh}.dato{left:max(4vw,16px);right:auto;width:auto;bottom:4svh}.dentro{grid-template-columns:1fr;align-content:center;gap:28px}.dentro .foto{grid-column:1;width:62vw;margin:auto}.dentro .txt{grid-column:1;text-align:center}.dentro p{margin:auto}}
+
+/* ---------- 2. lo que revisamos: franja de lado en PC ---------- */
+#revision{position:relative;background:var(--oscuro);color:#f1ebe0}
+#revision .cabeza{max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,140px) max(5vw,20px) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+#revision .cabeza h2{grid-column:1/span 7;font-size:clamp(40px,5.4vw,84px)}#revision .cabeza p{grid-column:9/span 4;color:#b9b1a3}
+.pista{position:relative}
+.pista .sujeta{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.riel{display:flex;gap:28px;padding:0 max(5vw,20px);width:max-content;will-change:transform}
+.paso{position:relative;flex:0 0 min(520px,72vw);height:min(66svh,560px);border-radius:28px;overflow:hidden;background:#1d1a18;box-shadow:0 0 0 1px #ffffff14 inset;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.paso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;will-change:transform}
+.paso::after{content:"";position:absolute;inset:0;background:linear-gradient(#12101000 30%,#121010f2)}
+.paso>*:not(img){position:relative;z-index:1}
+.paso b{font:800 14px Manrope,sans-serif;letter-spacing:.06em;color:#e7705c;margin-bottom:12px}
+.paso h3{font-size:clamp(30px,3vw,44px);margin-bottom:10px}.paso p{color:#c9c1b3;max-width:28em}
+.paso.solo{background:radial-gradient(circle at 70% 20%,#3a1a12,#1d1a18 70%)}
+@media(max-width:899px),(hover:none){.pista .sujeta{position:static;height:auto;display:block}.riel{width:auto;flex-direction:column;padding:0 max(5vw,20px) 90px}.paso{flex:none;width:100%;height:440px}}
+
+/* ---------- 3. la segunda cámara ---------- */
+#baquelita{position:relative;height:240vh;background:var(--papel2)}
+#baquelita .fija{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding:0 max(5vw,20px)}
+.b-foto{grid-column:1/span 6;will-change:transform}
+.b-foto img{filter:drop-shadow(0 34px 34px #17150f3d)}
+.b-txt{grid-column:8/span 5}
+.b-txt h2{font-size:clamp(40px,5vw,80px);margin-bottom:22px}.b-txt p{color:var(--suave);margin-bottom:22px}
+.precio{display:flex;align-items:baseline;gap:14px;border-top:1px solid #17150f26;padding-top:18px}.precio b{font:400 40px/1 "DM Serif Display",serif}.precio span{color:var(--suave);font-size:15px}
+.b-txt .linea{will-change:transform,opacity}
+@media(max-width:800px){#baquelita .fija{grid-template-columns:1fr;align-content:center;gap:18px}.b-foto,.b-txt{grid-column:1}.b-foto{width:76vw;margin:auto}}
+
+/* ---------- 4. cierre ---------- */
+#pasos{max-width:1320px;margin:0 auto;padding:clamp(90px,11vw,160px) max(5vw,20px)}
+#pasos h2{font-size:clamp(40px,5.4vw,84px);margin-bottom:56px;max-width:12em}
+.lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:n}
+.lista article{border-top:2px solid var(--tinta);padding-top:22px;transition:transform .9s var(--curva),opacity .9s;transition-delay:calc(var(--n)*90ms)}
+.lista h3{font-size:30px;margin-bottom:10px}.lista p{color:var(--suave)}
+#pasos:not(.ver) .lista article{transform:translate3d(0,40px,0);opacity:0}
+@media(max-width:800px){.lista{grid-template-columns:1fr}}
+footer{border-top:1px solid #17150f26;padding:30px max(5vw,20px);display:grid;gap:8px;font-size:14px;color:var(--suave)}
+</style>
+</head>
+<body>
+<a class="volver" id="volver" href="../index.html">← Mi página</a>
+<span class="marca" aria-hidden="true">Rollo</span>
+<main>
+<section id="portada" aria-label="Portada">
+  <div class="fija" id="f1">
+    <p class="fondo-letra" aria-hidden="true">6×7</p>
+    <div class="camara" id="camara"><img src="img/mamiya.webp" width="790" height="659" alt="Cámara de medio formato negra, de caja, con un lente grande al frente"></div>
+    <h1 class="titulo revela" id="titulo">Cámaras de rollo, revisadas para seguir disparando.</h1>
+    <p class="dato" id="dato">Medio formato 6×7 con lente de 90 mm. Probada con un rollo antes de salir.<b>$2.400.000</b></p>
+    <div class="oscuridad" id="oscuro" aria-hidden="true"></div>
+    <div class="dentro" id="dentro">
+      <div class="foto"><img src="img/lente.webp" width="330" height="380" alt="Primer plano del lente, con sus anillos de enfoque y de apertura" loading="lazy"></div>
+      <div class="txt"><h2 class="revela">Dentro del lente cabe toda la foto.</h2><p>Un negativo de 6 por 7 centímetros guarda tanto detalle que puedes ampliarlo a la pared sin perder nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="revision" aria-label="Lo que revisamos">
+  <div class="cabeza"><h2 class="revela">Lo que revisamos en cada cámara</h2><p>Cada cámara pasa por el mismo banco de prueba. Si algo falla, se arregla o no se vende.</p></div>
+  <div class="pista" id="pista"><div class="sujeta"><div class="riel" id="riel">
+    <article class="paso"><img src="img/lente.webp" alt="" loading="lazy"><b>01</b><h3>El lente</h3><p>Limpio por dentro, sin hongos ni rayas. Los anillos giran suaves.</p></article>
+    <article class="paso"><img src="img/obturador.webp" alt="" loading="lazy"><b>02</b><h3>El obturador</h3><p>Medimos cada velocidad. Si una se atrasa, la ajustamos.</p></article>
+    <article class="paso solo"><b>03</b><h3>La luz</h3><p>Revisamos que no entre luz por ninguna junta. Un rollo velado es lo peor que te puede pasar.</p></article>
+    <article class="paso solo"><b>04</b><h3>El rollo de prueba</h3><p>Disparamos un rollo completo y lo revelamos. Te mandamos las fotos con la cámara.</p></article>
+  </div></div></div>
+</section>
+
+<section id="baquelita" aria-label="Segunda cámara">
+  <div class="fija">
+    <div class="b-foto" id="bfoto"><img src="img/asphot.webp" width="701" height="650" alt="Cámara pequeña de baquelita negra con rayas verticales y un lente blanco con letras" loading="lazy"></div>
+    <div class="b-txt">
+      <h2 class="revela">Baquelita, años cincuenta.</h2>
+      <p class="linea">Una cámara de bolsillo para rollo 620, con dos velocidades y un visor que todavía brilla. Pesa menos que un celular.</p>
+      <div class="precio linea"><b>$380.000</b><span>Incluye un rollo y el adaptador</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasos" aria-label="Cómo comprar">
+  <h2 class="revela">Así te llega la tuya</h2>
+  <div class="lista">
+    <article style="--n:0"><h3>Eliges</h3><p>Cada cámara tiene sus fotos reales y su rollo de prueba.</p></article>
+    <article style="--n:1"><h3>La preparamos</h3><p>Le ponemos pilas nuevas si las usa y un rollo a tu gusto.</p></article>
+    <article style="--n:2"><h3>Disparas</h3><p>Llega en su caja, con una guía corta para cargar el primer rollo.</p></article>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Página de muestra: la marca, las medidas y los precios son de ejemplo.</p>
+  <p>Fotos: cámara de medio formato de FlanellKamerasFilm y cámara de baquelita de Bertrand Labévue, ambas en Wikimedia Commons con licencia <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>, recortadas para esta página.</p>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=v=>v*v*(3-2*v),tramo=(v,a,b)=>suave(lim((v-a)/(b-a)));
+// reveal de palabras
+function partir(el){const t=el.textContent.trim();el.setAttribute("aria-label",t);el.innerHTML=t.split(/\s+/).map((p,i)=>`<span class="pal" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(" ")}
+document.querySelectorAll(".revela").forEach(partir);
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+[...document.querySelectorAll(".revela"),$("pasos")].forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
+
+const P=$("portada"),cam=$("camara"),letra=document.querySelector(".fondo-letra"),tit=$("titulo"),dato=$("dato"),osc=$("oscuro"),den=$("dentro"),denImg=den.querySelector(".foto img");
+const pista=$("pista"),riel=$("riel"),pasos=[...riel.children].map(e=>e.querySelector("img")),B=$("baquelita"),bfoto=$("bfoto"),lineas=[...B.querySelectorAll(".linea")];
+const LADO=matchMedia("(min-width:900px) and (hover:hover)");
+let cw=1,ch=1,w,h,yP,lP,yR,corre,yB,lB,Y=NaN,previo=0;
+const top=e=>e.getBoundingClientRect().top+scrollY;
+function medir(){w=innerWidth;h=innerHeight;cw=cam.offsetWidth;ch=cw*659/790;yP=top(P);lP=P.offsetHeight-h;
+  if(LADO.matches){corre=Math.max(0,riel.scrollWidth-w);pista.style.height=`${h+corre}px`}else{corre=0;pista.style.height="";riel.style.transform=""}
+  yR=top(pista);yB=top(B);lB=B.offsetHeight-h;Y=NaN}
+function cuadro(ms){
+  const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
+  if(Number.isNaN(Y)||quieto)Y=meta;else if(Math.abs(meta-Y)>.15)Y+=(meta-Y)*(1-Math.exp(-dt*9));
+  // portada: gira, se acerca y entramos por el lente
+  if(Y<yP+lP+h){const p=lim((Y-yP)/lP),a=tramo(p,0,.55),z=tramo(p,.42,.72);
+    const s=1+a*.55+z*2.4,rot=-6+a*10;
+    cam.style.transform=`translate(-50%,-50%) translate3d(${a*-w*.14+z*w*.02}px,${a*h*.04}px,0) rotate(${rot}deg) scale(${s})`;
+    cam.style.opacity=1-tramo(p,.62,.74);
+    letra.style.transform=`translateY(-55%) translate3d(${-p*w*.25}px,0,0)`;
+    tit.style.opacity=dato.style.opacity=1-tramo(p,.12,.3);tit.style.transform=`translate3d(0,${-p*h*.3}px,0)`;dato.style.transform=`translate3d(0,${-p*h*.18}px,0)`;
+    // círculo oscuro que sale del lente y cubre la pantalla
+    const lx=w*.5+a*-w*.14+z*w*.02+(-.28*cw)*s,ly=(innerWidth<=800?.44:.52)*h+a*h*.04+(.2*ch)*s; // centro del lente
+    osc.style.transform=`translate3d(${lx}px,${ly}px,0) scale(${tramo(p,.5,.78)*Math.hypot(w,h)/90})`;
+    den.style.opacity=tramo(p,.74,.88);denImg.style.transform=`scale(${1.15-tramo(p,.74,1)*.15})`}
+  // franja de lo que revisamos
+  if(corre&&Y+h>yR&&Y<yR+corre+h){const x=lim((Y-yR)/corre)*corre;riel.style.transform=`translate3d(${-x}px,0,0)`;
+    pasos.forEach((im,i)=>{if(im)im.style.transform=`translate3d(${(x-i*400)*.08}px,0,0) scale(1.15)`})}
+  // segunda cámara: entra girando
+  if(Y+h>yB&&Y<yB+lB+h){const p=lim((Y-yB+h*.5)/(lB+h*.5)),e=tramo(p,0,.55);
+    bfoto.style.transform=`translate3d(${(1-e)*-w*.25}px,${(1-e)*60}px,0) rotate(${(1-e)*-18+p*4}deg)`;
+    lineas.forEach((l,i)=>{const v=tramo(p,.3+i*.08,.55+i*.08);l.style.opacity=v;l.style.transform=`translate3d(0,${(1-v)*30}px,0)`})}
+  requestAnimationFrame(cuadro);
+}
+LADO.addEventListener?.("change",medir);addEventListener("resize",medir);addEventListener("load",medir);document.fonts?.ready.then(medir);medir();requestAnimationFrame(cuadro);
+}
+{// botón para volver a la página principal de Frank
+const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
+if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
+}
+</script>
+</body>
+</html>

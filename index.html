@@ -170,7 +170,7 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
     <h1>Páginas web que se mueven, hechas para tu negocio</h1>
     <p class="bajada">Menús, tiendas y detalles para regalar. Cada modelo se mueve distinto y aquí mismo lo pruebas en computador y en celular.</p>
     <ul class="checks"><li>Se ven bien en celular y en computador.</li><li>Las animaciones son livianas, para que carguen rápido.</li><li>Tus clientes te escriben directo por WhatsApp.</li></ul>
-    <div class="acciones"><a class="boton" href="#modelos">Ver los 8 modelos</a><a class="boton claro" data-wa href="#">Escribir por WhatsApp</a></div>
+    <div class="acciones"><a class="boton" href="#modelos">Ver los 10 modelos</a><a class="boton claro" data-wa href="#">Escribir por WhatsApp</a></div>
   </div>
   <div class="probador" id="probar" aria-label="Probador de modelos">
     <div class="prob-top"><b id="probNombre">Probador</b>
@@ -221,7 +221,7 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
   </div>
   <ol class="pasos">
     <li><b>Me escribes</b><p>Por WhatsApp me cuentas qué vendes y a quién le quieres llegar.</p></li>
-    <li><b>Eliges un modelo</b><p>Uno de los ocho o una mezcla de estilos.</p></li>
+    <li><b>Eliges un modelo</b><p>Uno de los diez o una mezcla de estilos.</p></li>
     <li><b>La adapto</b><p>Pongo tu marca, tus fotos, tus productos y tus precios.</p></li>
     <li><b>Queda lista</b><p>La revisas en tu celular y la compartes con un enlace.</p></li>
   </ol>
@@ -252,13 +252,15 @@ const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi tus páginas de ejemplo y quiero una para mi negocio.");a.target="_blank";a.rel="noopener"});
 addEventListener("scroll",()=>$("arriba").classList.toggle("linea",scrollY>10),{passive:true});
-const GRUPOS={menu:["Menú","Menús"],muestra:["Tienda de muestra","Tiendas"],detalle:["Detalle virtual","Detalles"],funcional:["Página funcional","Funcionales"]};
+const GRUPOS={menu:["Menú","Menús"],muestra:["Tienda de muestra","Tiendas"],amor:["Detalle de amor","Detalles de amor"],detalle:["Detalle virtual","Detalles"],funcional:["Página funcional","Funcionales"]};
 const MODELOS=[
  {g:"menu",k:"niebla",nombre:"Niebla",tipo:"Café de montaña",hace:"Abre con un video de una taza con vapor que se encoge al bajar. La finca pasa de lado y en la carta cada bebida muestra su foto completa.",uso:["↓ Baja despacio","☝ Toca una bebida"],ideal:"Cafeterías, panaderías, heladerías.",foto:"img/taza.webp",c:"#C9732E",w:"80%"},
  {g:"menu",k:"encino",nombre:"Encino",tipo:"Restaurante de leña",hace:"Abre con un video de la cocina que al bajar se cierra en forma de arco. En la carta ves cada plato completo y con el botón + armas tu pedido, que suma el total solo.",uso:["↓ Baja despacio","＋ Agrega platos"],ideal:"Restaurantes, pizzerías, asaderos.",foto:"img/cocina.webp",c:"#2A1A10",w:"62%"},
  {g:"muestra",k:"trote",nombre:"Trote",tipo:"Tienda de zapatillas",hace:"Al bajar, la zapatilla gira y se separa en 6 piezas, cada una con su nombre y para qué sirve. Al elegir el color cambia el diseño de toda la página.",uso:["↓ Baja","☝ Elige color","↔ Arrastra"],ideal:"Tiendas de ropa, calzado y deporte.",foto:"img/trote-partes.webp",c:"#F1DAD2",w:"82%"},
  {g:"muestra",k:"ocaso",nombre:"Ocaso",tipo:"Gafas de sol",hace:"Arrastras las gafas sobre una foto y a través de los lentes ves el lugar con el color de cada lente. Eliges lente, montura y lugar.",uso:["↔ Arrastra","☝ Elige lente","☝ Elige lugar"],ideal:"Ópticas, relojes, accesorios.",foto:"ocaso/img/s/oro_rosa_0.webp",c:"#D7E1EE",w:"86%"},
- {g:"detalle",k:"amor",nombre:"Para ti",tipo:"Carta de amor",hace:"Un sobre que se abre, una carta que aparece línea por línea y tres tarjetas colgadas que giran al tocarlas.",uso:["☝ Toca el sobre","↓ Baja","☝ Toca las tarjetas"],ideal:"Aniversarios, pedidas, sorpresas.",foto:"img/sobre.webp",c:"#1E2A5A",w:"66%"},
+ {g:"amor",k:"amor-album",nombre:"Un álbum que late",tipo:"Álbum de fotos con piano",hace:"Al abrirlo suena un piano y un corazón hecho de fotos late. Al bajar, las polaroids caen una sobre otra, sube el contador de días juntos y aparece la carta.",uso:["☝ Abre el álbum","↓ Baja despacio"],ideal:"Aniversarios, San Valentín, reconciliaciones.",foto:"img/amor-album.webp",c:"#3B0A1A",w:"52%"},
+ {g:"amor",k:"amor-caja",nombre:"Una caja de música",tipo:"Caja de música con fotos",hace:"Tocas la caja, se abre con su melodía y sube una foto en forma de corazón. Alrededor giran las fotos y más abajo se abren medallones con recuerdos.",uso:["☝ Toca la caja","↓ Baja"],ideal:"Aniversarios, pedidas, regalos a distancia.",foto:"img/amor-caja.webp",c:"#F3E2DA",w:"84%"},
+ {g:"amor",k:"amor-pelicula",nombre:"Nuestra película",tipo:"Película de la pareja",hace:"Una cuenta regresiva de cine, escenas con fotos en movimiento y subtítulos, créditos con sus nombres y al final una pregunta donde el No se escapa.",uso:["▶ Ver la película","☝ Responde al final"],ideal:"Pedidas, aniversarios, sorpresas.",foto:"img/amor-peli.webp",c:"#0C0A09",w:"94%"},
  {g:"detalle",k:"cumple",nombre:"Feliz día",tipo:"Tarjeta de cumpleaños",hace:"Tres globos que se revientan para mostrar la edad, los días vividos y el regalo. Después se apagan las velas.",uso:["☝ Toca los globos","☝ Apaga las velas"],ideal:"Cumpleaños, fiestas, invitaciones.",foto:"img/pastel.webp",c:"#FFE27A",w:"60%"},
  {g:"detalle",k:"ramo",nombre:"Un ramo",tipo:"Ramo de flores en 3D",hace:"Una mariposa arma el ramo punto por punto; luego el ramo gira y lo mueves con el dedo.",uso:["☝ Toca para empezar","↔ Arrastra el ramo"],ideal:"Detalles, disculpas, día de la madre.",foto:"img/ramo.webp",c:"#0F2219",w:"48%"},
  {g:"funcional",k:"nn",nombre:"nn-tienda",tipo:"Sistema de tienda",hace:"Una tienda que funciona: inventario, ventas y cierre de caja, con usuarios de prueba para entrar.",uso:["☝ Entra con un usuario de prueba"],ideal:"Tiendas de barrio, misceláneas.",foto:"img/nn-tienda.webp",c:"#123A30",w:"86%",url:"https://nn-tienda-beta.vercel.app"}];
