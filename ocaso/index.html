@@ -2,169 +2,155 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ocaso, gafas de sol</title>
+<title>Ocaso · opción Y: mira a través</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1B2350">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Sora:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--tono:#F08AA0;--crema:#FFF1E6;--tinta:#1B1430;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px)}
-:root[data-t="ambar"]{--tono:#FFB35C}:root[data-t="mar"]{--tono:#7CC4FF}:root[data-t="bosque"]{--tono:#8FD6A4}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;overflow:hidden}
-body{background:#1B2350;color:var(--crema);font:400 clamp(15px,1.1vw,18px)/1.55 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img,canvas{display:block;max-width:100%}
-a{color:inherit}
-h1,h2{font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em}
-:focus-visible{outline:3px solid var(--tono);outline-offset:3px}
-button{font:inherit;cursor:pointer}
-/* cielo fijo: seis capas que se cruzan según la hora */
-.cielo{position:fixed;inset:0}
-.cielo i{position:absolute;inset:0;opacity:0}
-.sol{position:fixed;left:62%;top:0;width:min(34vw,52svh);aspect-ratio:1;margin-left:calc(min(34vw,52svh)/-2);border-radius:50%;background:radial-gradient(closest-side,#FFF4D6,#FFC27A 55%,#FF8A5B00 100%);filter:blur(2px);will-change:transform;opacity:.9}
-.horizonte{position:fixed;left:0;right:0;bottom:0;height:24svh;background:linear-gradient(#0000,#140F2Acc);pointer-events:none}
-/* el carrete horizontal */
-.carrete{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-.carrete::-webkit-scrollbar{display:none}
-.hora{flex:none;width:100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:grid;align-content:center;padding:90px var(--pad) 110px}
-.texto{max-width:min(500px,42vw);position:relative;z-index:3}
-.hora h1{font-size:min(15vw,24svh)}
-.hora h2{font-size:clamp(34px,4.2vw,72px)}
-.hora p{margin-top:16px;max-width:24em;color:#FFE4D3}
-.etiqueta{display:inline-block;font:500 13px/1 Unbounded,sans-serif;letter-spacing:.04em;padding:8px 12px;border-radius:99px;background:#FFF1E61f;border:1px solid #FFF1E640;margin-bottom:18px}
-.texto>*{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.hora.activa .texto>*{opacity:1;transform:none}
-.hora.activa .texto>*:nth-child(2){transition-delay:.06s}.hora.activa .texto>*:nth-child(3){transition-delay:.12s}.hora.activa .texto>*:nth-child(4){transition-delay:.18s}
-/* gafas fijas que giran con el paso de las horas */
-.gafas{position:fixed;left:67%;top:52%;width:min(58vw,84svh);aspect-ratio:1100/726;transform:translate(-50%,-50%);z-index:2;pointer-events:none;transition:opacity .5s var(--ease)}
-.gafas canvas{width:100%;height:100%;filter:var(--filtro,saturate(1.5) contrast(1.15));transition:filter .6s}
-.gafas.fuera{opacity:0}
-/* tonos */
-.tonos{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.tonos button{display:flex;align-items:center;gap:8px;padding:10px 14px 10px 10px;border-radius:99px;border:1px solid #FFF1E650;background:#FFF1E614;color:var(--crema);transition:background .2s,transform .15s var(--ease)}
-.tonos button:active{transform:scale(.96)}
-.tonos button i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #0003}
-.tonos button[aria-pressed="true"]{background:var(--crema);color:var(--tinta)}
-/* a través del lente */
-.h-lente{padding:0;cursor:none;touch-action:pan-x}
-.h-lente .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.3) brightness(1.4) contrast(.72)}
-.h-lente .texto{position:absolute;left:var(--pad);top:90px;color:var(--tinta)}
-.h-lente .texto p{color:#3A2A44}
-.par{position:absolute;left:0;top:0;width:min(46vw,560px);aspect-ratio:2.25;will-change:transform;pointer-events:none;z-index:4}
-.vidrio{position:absolute;top:0;width:44%;height:100%;overflow:hidden;border-radius:48% 52% 56% 44%/38% 40% 62% 60%;box-shadow:0 0 0 3px #d7d4d0,0 0 0 4.5px #8c8984,0 30px 50px -20px #0008;background:#000}
-.vidrio.d{right:0;border-radius:52% 48% 44% 56%/40% 38% 60% 62%}
-.vidrio img{position:absolute;left:0;top:0;max-width:none;object-fit:cover;will-change:transform;filter:var(--filtro,saturate(1.5) contrast(1.15))}
-.puente{position:absolute;left:41%;right:41%;top:14%;height:9%;border-top:3px solid #d7d4d0;border-radius:50% 50% 0 0}
-/* compra */
-.precio{font:800 clamp(34px,3.6vw,58px)/1 Unbounded,sans-serif;margin-top:18px}
-.precio small{font:400 14px/1 Sora,sans-serif;margin-left:8px;color:#FFE4D3}
-.boton{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:16px 24px;border-radius:99px;border:0;background:var(--tono);color:var(--tinta);font-weight:600;transition:transform .2s var(--ease),background .6s}
-.boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.97)}
-.aviso{margin-top:12px;font-size:14px;min-height:1.4em}
-/* controles */
-.barra{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);pointer-events:none}
-.barra>*{pointer-events:auto}
-.barra a{text-decoration:none;font-weight:600;font-size:14px;padding:11px 16px;border-radius:99px;background:#140F2A99;border:1px solid #FFF1E633;backdrop-filter:blur(6px);transition:transform .2s var(--ease)}
-.barra a:active{transform:scale(.96)}
-.marca{font:800 16px/1 Unbounded,sans-serif;letter-spacing:.02em}
-.pie{position:fixed;left:var(--pad);right:var(--pad);bottom:20px;z-index:10;display:flex;align-items:center;gap:16px}
-.reloj{font:800 clamp(22px,2vw,30px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
-.puntos{display:flex;gap:6px;flex:1}
-.puntos button{flex:1;height:4px;border:0;border-radius:4px;background:#FFF1E640;padding:0;position:relative}
-.puntos button::after{content:"";position:absolute;inset:-12px 0}
-.puntos button[aria-current="true"]{background:var(--tono)}
-.flechas{display:flex;gap:8px}
-.flechas button{width:46px;height:46px;border-radius:50%;border:1px solid #FFF1E660;background:#140F2A66;color:var(--crema);font-size:18px;transition:transform .15s var(--ease),background .2s}
-.flechas button:hover{background:var(--crema);color:var(--tinta)}.flechas button:active{transform:scale(.94)}
-.creditos{font-size:12px;line-height:1.5;color:#FFE4D3;margin-top:22px;max-width:36em}
-.creditos a{color:inherit}
-@media(max-width:820px){
-  .hora{align-content:start;padding-top:96px}
-  .texto{max-width:100%}
-  .gafas{left:50%;top:70%;width:110vw}
-  .sol{left:50%}
-  .flechas{display:none}
+:root{--fondo:#E8EEF6;--fondo2:#D7E1EE;--tinta:#10213B;--suave:#4D5E78;--acento:#FF6B4A;--linea:#10213B24;--curva:cubic-bezier(.16,1,.3,1);--radio:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.t{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.barra{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);background:#E8EEF6e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.volver{text-decoration:none;font-weight:700;font-size:15px}
+.logo{font-size:26px}
+.bolsaBtn{background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+
+.prueba{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:clamp(20px,3vw,44px);padding:clamp(16px,3vw,36px) clamp(16px,4vw,40px) clamp(50px,7vw,90px);align-items:start}
+.lado h1{font-size:clamp(42px,4.6vw,72px)}
+.lado>p{margin-top:14px;color:var(--suave);font-size:17px;max-width:40ch}
+.grupo{margin-top:24px}
+.grupo>span{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;border:2px solid var(--linea);background:#fff;font-weight:700;font-size:15px;transition:border-color .2s,transform .15s var(--curva)}
+.chips button:active{transform:scale(.96)}
+.chips button[aria-pressed=true]{border-color:var(--tinta)}
+.chips i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #0002}
+.chips.foto button{padding:4px 12px 4px 4px}.chips.foto i{width:34px;height:34px;border-radius:999px;background:var(--c) center/cover}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:2px solid var(--tinta)}
+.total b{font-size:30px}
+.total small{color:var(--suave);font-size:15px}
+.agregar{width:100%;margin-top:14px;background:var(--acento);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:800;font-size:17px;transition:transform .15s}.agregar:active{transform:scale(.97)}
+.aviso{min-height:1.4em;margin-top:8px;color:#C2401F;font-weight:700}
+
+/* la ventana: lo que ves con y sin gafas */
+.ventana{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:16/10;background:#123;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -30px #10213B80}
+.ventana:active{cursor:grabbing}
+.capa{position:absolute;inset:0;background:var(--foto) center/cover no-repeat}
+.sin{filter:brightness(1.4) contrast(.7) saturate(.55)}
+.bruma{position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#fff9,#fff3 60%);pointer-events:none}
+.con{position:absolute;inset:0;-webkit-mask-image:url(img/y/mask.webp);mask-image:url(img/y/mask.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--mw) auto;mask-size:var(--mw) auto;-webkit-mask-position:var(--mx) var(--my);mask-position:var(--mx) var(--my)}
+.con .capa{filter:contrast(1.3) saturate(1.4) brightness(.9)}
+.con .tinte{position:absolute;inset:0;background:var(--tinte);mix-blend-mode:multiply;opacity:.78;transition:background .5s}
+.gafas{position:absolute;left:0;top:0;width:var(--mw);will-change:transform;pointer-events:none;filter:drop-shadow(0 24px 30px #0007)}
+.gafas img{display:block;width:100%;height:auto;transition:opacity .35s}
+.etq{position:absolute;padding:6px 12px;border-radius:999px;background:#000a;color:#fff;font-weight:700;font-size:13px;pointer-events:none}
+.etq.a{left:14px;top:14px}.etq.b{right:14px;top:14px;background:var(--acento)}
+.mano{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:#fff;color:var(--tinta);font-weight:700;font-size:14px;box-shadow:0 10px 24px -10px #0006;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.mano.fuera{opacity:0}
+
+.porque{padding:clamp(60px,8vw,110px) clamp(16px,4vw,40px);background:var(--tinta);color:#fff}
+.porque h2{font-size:clamp(38px,4.6vw,72px);max-width:16ch}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:40px}
+.tres div{padding:22px;border-radius:var(--radio);background:#ffffff12}
+.tres b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:26px;margin-bottom:8px;color:#FFB19E}
+.tres p{color:#D6DEEA}
+.todas{padding:clamp(60px,8vw,110px) clamp(16px,4vw,40px)}
+.todas h2{font-size:clamp(38px,4.6vw,72px)}
+.todas>p{color:var(--suave);margin-top:10px;max-width:56ch}
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.rejilla button{border:2px solid var(--linea);border-radius:var(--radio);background:#fff;padding:12px 12px 16px;text-align:left;transition:transform .2s var(--curva),border-color .2s}
+.rejilla button:hover{transform:translateY(-3px)}.rejilla button[aria-pressed=true]{border-color:var(--acento)}
+.rejilla img{width:100%;height:auto;display:block}
+.rejilla b{display:block;font-size:16px}.rejilla small{color:var(--suave)}
+footer{padding:40px clamp(16px,4vw,40px) 60px;border-top:1px solid var(--linea);font-size:14px;color:var(--suave)}
+footer strong{display:block;color:var(--tinta);font-size:15px;margin-bottom:8px}
+@media (max-width:900px){
+ .prueba{grid-template-columns:1fr}
+ .ventana{order:-1;aspect-ratio:4/5}
+ .tres{grid-template-columns:1fr}
+ .rejilla{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="cielo" id="cielo" aria-hidden="true"></div>
-<div class="sol" id="sol" aria-hidden="true"></div>
-<div class="horizonte" aria-hidden="true"></div>
-<div class="gafas" id="gafasbox"><canvas id="gafas" width="1100" height="726" role="img" aria-label="Gafas de sol de marco plateado y lente espejado"></canvas></div>
-<nav class="barra"><a class="volver" id="volver" href="../index.html">← Mi página</a><span class="marca">Ocaso</span></nav>
-<main class="carrete" id="carrete" tabindex="0" aria-label="Seis momentos del atardecer; pasa de lado">
-  <section class="hora"><div class="texto"><span class="etiqueta">Gafas de sol</span><h1>Ocaso</h1><p>Para mirar el atardecer de frente. Pasa de lado: el sol baja y las gafas dan la vuelta.</p></div></section>
-  <section class="hora"><div class="texto"><span class="etiqueta">El marco</span><h2>Acero que no pesa</h2><p>Acero plateado y liviano, con bisagras que no se aflojan.</p></div></section>
-  <section class="hora"><div class="texto"><span class="etiqueta">El lente</span><h2>Espejado por fuera</h2><p>Oscuro por dentro. Corta el brillo del mediodía. Elige el tono:</p>
-    <div class="tonos" id="tonos">
-      <button data-t="rosa" style="--c:#F08AA0" aria-pressed="true"><i></i>Rosa</button>
-      <button data-t="ambar" style="--c:#FFB35C" aria-pressed="false"><i></i>Ámbar</button>
-      <button data-t="mar" style="--c:#7CC4FF" aria-pressed="false"><i></i>Mar</button>
-      <button data-t="bosque" style="--c:#8FD6A4" aria-pressed="false"><i></i>Bosque</button>
-    </div></div></section>
-  <section class="hora"><div class="texto"><span class="etiqueta">Las patas</span><h2>Nada que apriete</h2><p>Punta de goma suave que no aprieta detrás de la oreja.</p></div></section>
-  <section class="hora h-lente" id="lente">
-    <img class="base" src="img/palmeras.webp" width="1343" height="894" alt="Palmeras en silueta contra un cielo de atardecer, vistas sin gafas" loading="lazy">
-    <div class="texto"><span class="etiqueta" style="color:var(--tinta);border-color:#1B143040">Pruébalas</span><h2>Mira a través de ellas</h2><p>Sin gafas, el sol lo lava todo. Mueve el mouse o el dedo y mira el mismo cielo con el tono que elegiste.</p></div>
-    <div class="par" id="par" aria-hidden="true"><div class="vidrio i"><img src="img/palmeras.webp" alt=""></div><div class="puente"></div><div class="vidrio d"><img src="img/palmeras.webp" alt=""></div></div>
-  </section>
-  <section class="hora"><div class="texto"><span class="etiqueta">Las tuyas</span><h2>En el tono que elegiste</h2><p>Vienen con estuche rígido y paño. Si el tono no te convence, lo cambias en los primeros quince días.</p>
-    <p class="precio">$189.000<small>de ejemplo</small></p><button class="boton" id="agregar">Agregar a la bolsa</button><p class="aviso" id="aviso" aria-live="polite"></p>
-    <p class="creditos">Página de muestra: la marca, las medidas y los precios son de ejemplo. Gafas: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender sin los logos de las patas. Palmeras: foto de Stuart Guest-Smith en Wikimedia Commons, licencia <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>.</p></div></section>
-</main>
-<div class="pie"><span class="reloj" id="reloj">17:42</span><div class="puntos" id="puntos"></div><div class="flechas"><button id="ant" aria-label="Anterior">←</button><button id="sig" aria-label="Siguiente">→</button></div></div>
+<header class="barra"><a class="volver" data-volver href="#">← Mi página</a><span class="logo t">Ocaso</span><button class="bolsaBtn" data-abre-bolsa type="button">Bolsa <b data-cuenta>0</b></button></header>
+
+<section class="prueba">
+ <div class="lado">
+  <h1 class="t">Mira a través de tus Ocaso</h1>
+  <p>Mueve las gafas sobre la foto. Fuera de los lentes ves el brillo de siempre; a través de ellos, el color que te deja cada lente.</p>
+  <div class="grupo"><span>Lente</span><div class="chips" id="lentes"></div></div>
+  <div class="grupo"><span>Montura</span><div class="chips" id="monturas"></div></div>
+  <div class="grupo"><span>Dónde las vas a usar</span><div class="chips foto" id="lugares"></div></div>
+  <div class="total"><span><b id="precio"></b></span><small id="nomSel"></small></div>
+  <button class="agregar" id="agregar" type="button">Agregar a la bolsa</button>
+  <p class="aviso" id="aviso" aria-live="polite"></p>
+ </div>
+ <div class="ventana" id="ventana" role="img" aria-label="Foto vista con y sin las gafas; arrastra las gafas para mover los lentes">
+  <div class="capa sin"></div><div class="bruma"></div>
+  <div class="con" id="con"><div class="capa"></div><div class="tinte"></div></div>
+  <div class="gafas" id="gafas"><img id="gimg" alt=""></div>
+  <span class="etq a">Sin gafas</span><span class="etq b" id="etqB">Con lente rosa</span>
+  <span class="mano" id="mano">☝ Arrastra las gafas</span>
+ </div>
+</section>
+
+<section class="porque">
+ <h2 class="t aparece">Por qué cada lente se ve distinto</h2>
+ <div class="tres">
+  <div class="aparece"><b>Rosa</b><p>Sube el contraste y calienta los colores. Va bien en la playa y al final de la tarde.</p></div>
+  <div class="aparece"><b>Azul</b><p>Corta el reflejo del agua y deja los colores frescos. Para el mar y la piscina.</p></div>
+  <div class="aparece"><b>Humo</b><p>Oscurece parejo sin cambiar los colores. Para manejar y para la ciudad.</p></div>
+ </div>
+</section>
+
+<section class="todas">
+ <h2 class="t aparece">Las nueve combinaciones</h2>
+ <p class="aparece">Tres monturas y tres lentes. Toca una para probarla arriba.</p>
+ <div class="rejilla" id="rejilla"></div>
+</section>
+
+<footer><strong>Página de muestra: la marca, las medidas y los precios son de ejemplo</strong><p data-creditos></p></footer>
+
+<script src="comun.js"></script>
 <script>
-const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
-if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
-const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let sucio=true;const C=$("carrete"),horas=[...C.children],n=horas.length;
-// cielo: un degradado por hora, de azul a rosa a naranja y de vuelta al violeta
-const CIELOS=["linear-gradient(#141B46,#2C3A86 55%,#6B5BA8)","linear-gradient(#1D2560,#5A4C9E 50%,#C77AA6)","linear-gradient(#2E2C70,#A15C9C 45%,#F2967E)","linear-gradient(#3B2A6B,#D06B85 40%,#FFB074)","linear-gradient(#E9D8C8,#E9D8C8)","linear-gradient(#1A1236,#4A2A63 50%,#B5577A)"];
-const capas=CIELOS.map(g=>{const i=document.createElement("i");i.style.background=g;$("cielo").append(i);return i});
-const MIN=[17*60+42,17*60+55,18*60+3,18*60+10,18*60+16,18*60+24];
-// puntos de navegación
-const pts=horas.map((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label",`Ir al momento ${i+1}`);b.onclick=()=>ir(i);$("puntos").append(b);return b});
-const ir=i=>{i=Math.max(0,Math.min(n-1,i));C.scrollTo({left:i*C.clientWidth,behavior:quieto?"auto":"smooth"})};
-$("ant").onclick=()=>ir(Math.round(C.scrollLeft/C.clientWidth)-1);$("sig").onclick=()=>ir(Math.round(C.scrollLeft/C.clientWidth)+1);
-// con la rueda del mouse: un momento por gesto
-let bloqueo=0;C.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t<bloqueo||Math.abs(e.deltaY)<4)return;bloqueo=t+650;ir(Math.round(C.scrollLeft/C.clientWidth)+(e.deltaY>0?1:-1))},{passive:false});
-addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();$("sig").click()}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();$("ant").click()}});
-// tonos
-const FILTROS={rosa:"saturate(1.5) contrast(1.15)",ambar:"sepia(.45) saturate(1.7) contrast(1.12) hue-rotate(70deg)",mar:"saturate(1.1) hue-rotate(-115deg) contrast(1.1) brightness(.95)",bosque:"sepia(.25) saturate(1.2) hue-rotate(175deg) contrast(1.1) brightness(.92)"};
-const VISTA={rosa:"saturate(1.5) contrast(1.15)",ambar:"sepia(.45) saturate(1.7) contrast(1.12)",mar:"saturate(1.1) hue-rotate(-28deg) contrast(1.1) brightness(.92)",bosque:"sepia(.25) saturate(1.2) hue-rotate(40deg) contrast(1.1) brightness(.9)"};
-document.querySelectorAll("#tonos button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;document.documentElement.dataset.t=t;document.querySelectorAll("#tonos button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("gafas").style.filter=FILTROS[t];$("par").style.setProperty("--filtro",VISTA[t])});
-// bolsa
-let bolsa=0;$("agregar").onclick=()=>{bolsa++;$("aviso").textContent=bolsa===1?"Agregadas a la bolsa.":`Llevas ${bolsa} en la bolsa.`};
-// fotos de las gafas: 60 ángulos
-const N=60,fotos=[],cx=$("gafas").getContext("2d");let dib=-1;
-for(let i=0;i<N;i++){const m=new Image();m.decoding="async";m.onload=()=>m.decode().then(()=>{m.listo=true;sucio=true},()=>{});m.src=`img/g${String(i).padStart(2,"0")}.webp`;fotos[i]=m}
-function pinta(f){const i=((Math.round(f)%N)+N)%N;let j=-1;for(let d=0;d<N/2;d++){if(fotos[(i+d)%N].listo){j=(i+d)%N;break}if(fotos[(i-d+N)%N].listo){j=(i-d+N)%N;break}}if(j<0||j===dib)return;cx.clearRect(0,0,1100,726);cx.drawImage(fotos[j],0,0);dib=j}
-// a través del lente
-const L=$("lente"),par=$("par"),vid=[...par.querySelectorAll(".vidrio")];let lx=.55,ly=.55,tx=.55,ty=.55;
-L.addEventListener("pointermove",e=>{const r=L.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;sucio=true});
-function medir(){const w=innerWidth,h=innerHeight;vid.forEach(v=>{const m=v.querySelector("img");m.style.width=w+"px";m.style.height=h+"px"});sucio=true}
-addEventListener("resize",medir);medir();
-const gbox=$("gafasbox"),sol=$("sol"),reloj=$("reloj");let x=NaN,previo=0,act=-1;
-function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-previo)/1000);previo=ms;
-  const W=C.clientWidth,meta=C.scrollLeft/W;if(Number.isNaN(x)||quieto)x=meta;else if(Math.abs(meta-x)>.0005)x+=(meta-x)*(1-Math.exp(-dt*12));else if(!sucio)return;else x=meta;
-  sucio=false;
-  const k=Math.round(x);if(k!==act){act=k;horas.forEach((s,i)=>s.classList.toggle("activa",i===k));pts.forEach((b,i)=>b.setAttribute("aria-current",i===k))}
-  capas.forEach((c,i)=>{c.style.opacity=Math.max(0,1-Math.abs(x-i)).toFixed(3)});
-  const h=innerHeight;sol.style.transform=`translate3d(0,${(h*.12+x/(n-1)*h*.78).toFixed(1)}px,0)`;sol.style.opacity=(x>3.5&&x<4.5?.15:.9);
-  const i0=Math.min(n-2,Math.floor(x)),fr=x-i0,mm=MIN[i0]+(MIN[i0+1]-MIN[i0])*fr;reloj.textContent=`${Math.floor(mm/60)}:${String(Math.round(mm%60)%60).padStart(2,"0")}`;
-  // una vuelta completa entre el primer y el cuarto momento; de frente en la compra
-  const f=x<=3?x/3*N:x>=4.5?0:N;pinta(f);gbox.classList.toggle("fuera",(x>3.45&&x<4.55)||(innerWidth<=820&&x>4.4));
-  if(Math.abs(x-4)<.6){lx+=(tx-lx)*(1-Math.exp(-dt*9));ly+=(ty-ly)*(1-Math.exp(-dt*9));if(Math.abs(tx-lx)+Math.abs(ty-ly)>.001)sucio=true;
-    const pw=par.offsetWidth,ph=par.offsetHeight,X=lx*W-pw/2,Yp=ly*h-ph/2;par.style.transform=`translate3d(${X.toFixed(1)}px,${Yp.toFixed(1)}px,0)`;
-    vid.forEach(v=>{v.firstElementChild.style.transform=`translate3d(${(-X-v.offsetLeft).toFixed(1)}px,${(-Yp).toFixed(1)}px,0)`})}
-}
-C.addEventListener("scroll",()=>{sucio=true},{passive:true});
+const TINTE={rosa:"#F08AA0",azul:"#5DA2FF",humo:"#8E8A86"};
+const LUGARES=[["playa","Playa"],["orilla","Orilla"],["piscina","Piscina"],["bogota","Ciudad de noche"]];
+let sel={m:"oro",l:"rosa",lugar:"playa"};
+aparece();montaBolsa();
+const V=$("#ventana"),G=$("#gafas"),gimg=$("#gimg");
+// precarga y decodifica las 9 fotos de frente antes de mostrarlas
+const imgs={};Object.keys(MONT).forEach(m=>{const im=new Image();im.src=`img/y/${m}.webp`;im.decode&&im.decode().catch(()=>{});imgs[m]=im});
+function chips(cont,lista,clave,deco){lista.forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.style.setProperty("--c",deco(k));b.innerHTML=`<i></i>${n}`;b.onclick=()=>{sel[clave]=k;pinta()};$(cont).append(b)})}
+chips("#lentes",Object.entries(LENTE).map(([k,v])=>[k,v.n]),"l",k=>LENTE[k].c);
+chips("#monturas",Object.entries(MONT).map(([k,v])=>[k,v.n]),"m",k=>MONT[k].c);
+chips("#lugares",LUGARES,"lugar",k=>`url(img/f/${k}-s.webp)`);
+Object.keys(MONT).forEach(m=>Object.keys(LENTE).forEach(l=>{const b=document.createElement("button");b.type="button";b.dataset.id=m+l;
+ b.innerHTML=`<img src="img/s/${m}_${l}_0.webp" alt="" loading="lazy"><b>${MONT[m].n}, lente ${LENTE[l].n.toLowerCase()}</b><small>${fmt(PRECIO[m])}</small>`;
+ b.onclick=()=>{sel.m=m;sel.l=l;pinta();V.scrollIntoView({behavior:quieto?"auto":"smooth",block:"center"})};$("#rejilla").append(b)}));
+function pinta(){const f=`url(img/f/${sel.lugar}.webp)`;V.style.setProperty("--foto",f);V.style.setProperty("--tinte",TINTE[sel.l]);
+ gimg.src=imgs[sel.m].src;gimg.alt=`Gafas ${nombre(sel.m,sel.l)}`;
+ $("#etqB").textContent="Con lente "+LENTE[sel.l].n.toLowerCase();$("#precio").textContent=fmt(PRECIO[sel.m]);$("#nomSel").textContent=nombre(sel.m,sel.l);$("#aviso").textContent="";
+ $$("#lentes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===sel.l));$$("#monturas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===sel.m));
+ $$("#lugares button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===sel.lugar));$$("#rejilla button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===sel.m+sel.l))}
+pinta();
+$("#agregar").onclick=()=>{agrega(sel.m,sel.l);$("#aviso").textContent=`Agregaste unas ${nombre(sel.m,sel.l)}.`};
+// arrastre: las gafas y la máscara de los lentes se mueven juntas
+let pos={x:.5,y:.5},meta={x:.5,y:.5},arr=null,tocado=false,prev=performance.now();
+V.addEventListener("pointerdown",e=>{arr=true;tocado=true;$("#mano").classList.add("fuera");V.setPointerCapture(e.pointerId);mueve(e)});
+V.addEventListener("pointermove",e=>{if(arr)mueve(e)});
+const suelta=()=>arr=null;V.addEventListener("pointerup",suelta);V.addEventListener("pointercancel",suelta);
+function mueve(e){const r=V.getBoundingClientRect();meta.x=lim((e.clientX-r.left)/r.width,.08,.92);meta.y=lim((e.clientY-r.top)/r.height,.1,.9)}
+function cuadro(now){requestAnimationFrame(cuadro);const dt=Math.min(.05,(now-prev)/1000);prev=now;
+ if(!tocado&&!quieto){const t=now/1000;meta.x=.5+Math.sin(t*.55)*(V.clientWidth<600?.06:.2);meta.y=.48+Math.sin(t*.9)*.08}
+ const k=quieto?1:1-Math.exp(-dt*(arr?18:4));pos.x+=(meta.x-pos.x)*k;pos.y+=(meta.y-pos.y)*k;
+ const W=V.clientWidth,H=V.clientHeight,gw=Math.min(W*(W<600?.8:.62),760),gh=gw*((gimg.naturalHeight/gimg.naturalWidth)||.45);const x=lim(pos.x*W-gw/2,-gw*.08,W-gw*.92),y=lim(pos.y*H-gh/2,-gh*.1,H-gh*.9);
+ V.style.setProperty("--mw",gw+"px");V.style.setProperty("--mx",x+"px");V.style.setProperty("--my",y+"px");
+ G.style.transform=`translate3d(${x}px,${y}px,0) rotate(${(meta.x-pos.x)*20}deg)`}
 requestAnimationFrame(cuadro);
 </script>
-<div class="guia-fejda" id="guiaFejda" role="status"><span aria-hidden="true">☝</span>Pasa de lado con el dedo, la rueda o las flechas</div>
-<style>.guia-fejda{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,14px);opacity:0;display:flex;align-items:center;gap:10px;max-width:min(90vw,440px);padding:12px 18px;border-radius:99px;background:#111;color:#fff;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 14px 34px -12px #0009;pointer-events:none;transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}.guia-fejda.ver{opacity:1;transform:translate(-50%,0)}.guia-fejda span{font-size:18px}</style>
-<script>{const g=document.getElementById("guiaFejda");let fuera=false;const quita=()=>{if(fuera)return;fuera=true;g.classList.remove("ver")};setTimeout(()=>{if(!fuera)g.classList.add("ver")},900);setTimeout(quita,7500);["wheel","touchmove","pointerdown","keydown"].forEach(e=>addEventListener(e,()=>setTimeout(quita,1200),{once:true,passive:true}))}</script>
 </body>
 </html>
