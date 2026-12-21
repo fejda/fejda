@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>FEJDA, proyectos web con movimiento</title>
-<meta name="description" content="Proyectos web de FEJDA listos para comprar: menús, tiendas y detalles para regalar. Pruébalos en computador y en celular.">
+<title>fejda.web · Páginas web y detalles digitales</title>
+<meta name="description" content="fejda.web crea páginas web con movimiento y detalles digitales para regalar. Mira los ejemplos en computador y en celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F2F3F7">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("fejda-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
@@ -31,7 +31,7 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 #arriba{position:sticky;isolation:isolate;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:var(--barra);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 #arriba.linea{border-color:var(--linea)}
 .marca{font:700 22px/1 "Familjen Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-.marca{letter-spacing:.03em;font-family:"Space Grotesk",sans-serif!important}.marca svg{width:38px;height:38px;flex:none}
+.marca{letter-spacing:-.01em;font-family:"Space Grotesk",sans-serif!important}.marca em{font-style:normal;color:var(--mandarina)}.marca svg{width:38px;height:38px;flex:none}
 .logo .estrella{display:none}
 body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 [data-tema="oscuro"]{--fondo:#0E0F16;--blanco:#181A25;--tinta:#EEF0F8;--gris:#A3A8BD;--linea:#2B2E40;--violeta:#A091FF;--mandarina:#FF8F5E;--sobre:#0E0F16;--barra:#0E0F16E6;--suave:#2A2550;--gesto:#3A2519;--gesto-t:#FFB894;--texto2:#C7CBDA;--pasos:#1F2232;--pasos-t:#A3A8BD;--tag:#0E0F16D9;--contacto:linear-gradient(120deg,#3B2CB8,#5B45F0 55%,#B8441A);--logo-a:#A091FF;--logo-b:#0E0F16;--logo-c:#FF8F5E;color-scheme:dark}
@@ -90,7 +90,7 @@ body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 .prob-pie a,.prob-pie button{font-weight:700;font-size:14px}
 /* modelos */
 #modelos{background:var(--blanco);border-radius:clamp(26px,4vw,48px)}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:var(--alto-barra,66px);z-index:20;background:var(--blanco);padding:10px 0;border-bottom:1px solid transparent;transition:border-color .2s}.filtros.pegado{border-color:var(--linea)}
 .filtros button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
 .filtros button span{color:var(--gris);font-weight:400;margin-left:4px}
 .filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--sobre);border-color:var(--tinta)}
@@ -106,8 +106,8 @@ body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 .ficha .cuerpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .ficha h3{font-size:26px}
 .ficha .tipo{color:var(--gris);font-weight:700;font-size:14px;margin-top:-6px}
-.ficha dl{display:grid;gap:8px;font-size:15px}
-.ficha dt{font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--violeta)}
+.ficha .hace{font-size:15px;color:var(--texto2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ficha .hace.abierta{-webkit-line-clamp:unset}.ficha .ideal{font-size:14px;color:var(--gris)}.ficha .ideal b{color:var(--tinta)}.ficha .vis[data-probar]{cursor:pointer}.ficha .titulo-f{display:grid;gap:2px}
+
 .ficha dd{color:var(--texto2)}
 .pasitos{display:flex;flex-wrap:wrap;gap:6px}
 .pasitos span{font-size:13.5px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--blanco);border:1px solid var(--linea)}
@@ -161,7 +161,16 @@ body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 #contacto h2{font-size:clamp(40px,5.6vw,92px)}
 #contacto p{font-size:clamp(17px,1.3vw,20px);margin-bottom:20px;max-width:26em}
 #contacto .boton{background:#fff;color:#161827}
-footer{padding:0 var(--pad) 44px;color:var(--gris);font-size:14px}
+footer{padding:0 var(--pad) 110px;color:var(--gris);font-size:14px;display:grid;gap:4px}
+section[id],#probar{scroll-margin-top:calc(var(--alto-barra,66px) + 12px)}
+#arriba nav a[aria-current="true"]{color:var(--tinta)!important;box-shadow:inset 0 -2px 0 var(--mandarina)}
+#arriba nav a:not(.boton){padding:6px 0}
+.menu-btn{display:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea);place-items:center;color:var(--tinta)}
+.menu-btn svg{width:20px;height:20px}
+#menuMovil{position:fixed;left:12px;right:12px;top:calc(var(--alto-barra,66px) + 6px);z-index:45;display:grid;gap:4px;padding:10px;border-radius:18px;background:var(--blanco);box-shadow:0 24px 60px -20px #0007,0 0 0 1px var(--linea);transform-origin:top right;transition:opacity .2s,transform .25s var(--ease)}
+#menuMovil[hidden]{display:grid;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;visibility:hidden}
+#menuMovil a{padding:14px 12px;border-radius:12px;font-weight:700;text-decoration:none}
+#menuMovil a:active{background:var(--fondo)}
 footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);font-weight:700}footer details p{margin-top:8px;max-width:70em}
 .globo{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;height:56px;border-radius:99px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px #0008;transition:transform .25s var(--ease)}
 .globo:hover{transform:translateY(-2px)}
@@ -180,13 +189,14 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
   .pasos{grid-template-columns:1fr 1fr}
   #contacto{grid-template-columns:1fr}
   #arriba nav a:not(.boton){display:none}
+  .menu-btn{display:grid}
 }
-@media(max-width:560px){.villancicos b,.villancicos small{display:none}.villancicos{padding:5px}.temas button{width:32px}.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
+@media(max-width:560px){#arriba nav>.boton.wa{display:none}.filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}.filtros::-webkit-scrollbar{display:none}.filtros button{flex:none}#inicio h1{font-size:clamp(34px,9vw,42px)}.ficha .acc .boton{flex:1 1 40%}.ficha .acc .boton.wa{flex:1 1 100%}.villancicos b,.villancicos small{display:none}.villancicos{padding:5px}.temas button{width:32px}.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header id="arriba"><a class="marca" href="#inicio" aria-label="FEJDA, inicio"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ngl" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#3B2DA8"/><stop offset=".55" stop-color="#151A3A"/><stop offset="1" stop-color="#0A0C1C"/></radialGradient>
+<header id="arriba"><a class="marca" href="#inicio" aria-label="fejda.web, inicio"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ngl" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#3B2DA8"/><stop offset=".55" stop-color="#151A3A"/><stop offset="1" stop-color="#0A0C1C"/></radialGradient>
 <linearGradient id="nhx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B66FF"/><stop offset="1" stop-color="#2A1E8A"/></linearGradient>
 <clipPath id="ncl"><rect width="64" height="64" rx="15"/></clipPath>
 <filter id="nsb" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.2" stdDeviation="2.2" flood-color="#000" flood-opacity=".55"/></filter></defs>
@@ -195,42 +205,43 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
 <polygon points="32.00,4.50 55.82,18.25 55.82,45.75 32.00,59.50 8.18,45.75 8.18,18.25" fill="none" stroke="#8C7BFF" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="5 2.2"/>
 <circle cx="32.00" cy="4.50" r="1.7" fill="#FF7A45"/><circle cx="55.82" cy="45.75" r="1.7" fill="#8C7BFF"/><circle cx="8.18" cy="45.75" r="1.7" fill="#8C7BFF"/>
 <polygon points="32.00,11.00 50.19,21.50 50.19,42.50 32.00,53.00 13.81,42.50 13.81,21.50" fill="url(#nhx)" stroke="#A99DFF" stroke-width=".8" stroke-linejoin="round" filter="url(#nsb)"/><polyline points="15.01,22.40 32.00,12.40 48.99,22.40" fill="none" stroke="#ffffff70" stroke-width="1" stroke-linejoin="round"/>
-<g transform="translate(32 33.2) scale(.56) translate(-32 -30)"><path d="M32 50V26 M32 26C32 15 27 10 20 10C13.5 10 10 14.5 10 20C10 25 13.8 28 18.5 27 M32 26C32 15 37 10 44 10C50.5 10 54 14.5 54 20C54 25 50.2 28 45.5 27" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 40h7" stroke="#FF7A45" stroke-width="5.2" stroke-linecap="round"/></g></svg>FEJDA</a><nav><a href="#modelos">Proyectos</a><a href="#probar">Probar</a><a href="#estilos">Estilos</a><a href="#como">Comprar</a><div class="temas" id="temas" role="group" aria-label="Tema de la página"><button data-tema="claro" aria-pressed="true" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button data-tema="navidad" aria-pressed="false" aria-label="Tema de Navidad, con música" title="Navidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l1 2.2 2.3.3-1.7 1.6.4 2.3L12 7.8l-2 1.1.4-2.3L8.7 5l2.3-.3z"/><path d="M12 9.5 7 15h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></button></div><a class="boton wa" data-wa href="#contacto">WhatsApp</a></nav></header>
+<g transform="translate(32 33.2) scale(.56) translate(-32 -30)"><path d="M32 50V26 M32 26C32 15 27 10 20 10C13.5 10 10 14.5 10 20C10 25 13.8 28 18.5 27 M32 26C32 15 37 10 44 10C50.5 10 54 14.5 54 20C54 25 50.2 28 45.5 27" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 40h7" stroke="#FF7A45" stroke-width="5.2" stroke-linecap="round"/></g></svg><span>fejda<em>.web</em></span></a><nav><a href="#modelos">Ejemplos</a><a href="#probar">Probar</a><a href="#estilos">Estilos</a><a href="#como">Cómo pedir</a><div class="temas" id="temas" role="group" aria-label="Tema de la página"><button data-tema="claro" aria-pressed="true" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button data-tema="navidad" aria-pressed="false" aria-label="Tema de Navidad, con música" title="Navidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l1 2.2 2.3.3-1.7 1.6.4 2.3L12 7.8l-2 1.1.4-2.3L8.7 5l2.3-.3z"/><path d="M12 9.5 7 15h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></button></div><a class="boton wa" data-wa href="#contacto">WhatsApp</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
+<nav id="menuMovil" hidden aria-label="Menú"><a href="#modelos">Ejemplos</a><a href="#probar">Probar en el visor</a><a href="#estilos">Mezclar estilos</a><a href="#como">Cómo pedir</a><a href="#preguntas">Preguntas</a><a data-wa href="#contacto">Escribir por WhatsApp</a></nav>
 <canvas id="nieve" aria-hidden="true"></canvas>
 <main>
 <section id="inicio">
   <div>
-    <h1>Proyectos web que se mueven, listos para comprar</h1>
-    <p class="bajada">Menús, tiendas y detalles para regalar. Cada proyecto se mueve distinto y aquí mismo lo pruebas en computador y en celular antes de pedirlo.</p>
-    <ul class="checks"><li>Funcionan en celular y en computador.</li><li>Las animaciones son livianas y cargan rápido.</li><li>Los pruebas completos antes de comprarlos.</li></ul>
-    <div class="acciones"><a class="boton" href="#modelos" id="verTodos">Ver los proyectos</a><a class="boton claro" data-wa href="#">Preguntar por WhatsApp</a></div>
+    <h1>Ejemplos de páginas web que podemos crear para ti</h1>
+    <p class="bajada">Estas son páginas de muestra: menús, tiendas y detalles digitales. Anímate a tener una para ti o a regalarle un detalle a alguien especial.</p>
+    <ul class="checks"><li>Diseño adaptado a celular y computador.</li><li>Animaciones livianas que cargan rápido.</li><li>Cada ejemplo se puede probar antes de pedirlo.</li></ul>
+    <div class="acciones"><a class="boton" href="#modelos" id="verTodos">Ver los ejemplos</a><a class="boton claro" data-wa href="#">Solicitar por WhatsApp</a></div>
   </div>
-  <div class="probador" id="probar" aria-label="Probador de proyectos">
+  <div class="probador" id="probar" aria-label="Visor de ejemplos">
     <div class="prob-top"><b id="probNombre">Probador</b>
       <div class="selector" id="disp" role="group" aria-label="Ver como"><span class="pild" id="pild" aria-hidden="true"></span><button data-d="pc" aria-pressed="true">Computador</button><button data-d="cel" aria-pressed="false">Celular</button></div></div>
     <div class="pantalla pc" id="pantalla"><div class="poster" id="poster"><img id="posterImg" src="img/taza.webp" alt=""></div><iframe id="marco" name="probador-fejda" title="Vista del proyecto" loading="lazy" tabindex="-1"></iframe><span class="carga" id="carga">Cargando…</span></div>
     <div class="como-uso" id="comoUso"></div>
-    <div class="modelitos" id="modelitos" role="group" aria-label="Elegir proyecto"></div>
-    <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el proyecto aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
+    <div class="modelitos" id="modelitos" role="group" aria-label="Elegir ejemplo"></div>
+    <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el ejemplo aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
   </div>
 </section>
 
 <section class="seccion" id="modelos">
-  <div class="cab"><h2 id="titProyectos">Proyectos listos para probar</h2><p>Mira qué hace cada uno, cómo se usa y para quién es. Si te gusta uno, toca «Lo quiero» y me escribes con su nombre.</p></div>
+  <div class="cab"><h2 id="titProyectos">Páginas de muestra</h2><p>Cada ejemplo muestra lo que se puede crear: qué hace, cómo se usa y para quién es. Si te gusta uno, toca «Quiero uno así» y lo adaptamos a tu negocio o a tu regalo.</p></div>
   <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
   <div class="fichas" id="fichas"></div>
 </section>
 
 <section class="seccion" id="estilos">
-  <div class="cab"><h2>Mezcla un estilo y mira cómo cambia</h2><p>Escoge el tipo de proyecto, los colores y el movimiento. La vista de la derecha cambia al instante.</p></div>
+  <div class="cab"><h2>Mezcla un estilo y mira cómo cambia</h2><p>Escoge el tipo de página, los colores, la letra y el movimiento. La vista cambia al instante.</p></div>
   <div class="mezcla">
     <div class="controles">
-      <div class="grupo-c"><b>Tipo de proyecto</b><div class="opciones" data-k="neg"></div></div>
+      <div class="grupo-c"><b>Tipo de página</b><div class="opciones" data-k="neg"></div></div>
       <div class="grupo-c"><b>Colores</b><div class="opciones" data-k="col"></div></div>
       <div class="grupo-c"><b>Letra</b><div class="opciones" data-k="let"></div></div>
       <div class="grupo-c"><b>Formas</b><div class="opciones" data-k="for"></div></div>
       <div class="grupo-c"><b>Movimiento</b><div class="opciones" data-k="mov"></div></div>
-      <a class="boton wa pedir" id="pedir" href="#" target="_blank" rel="noopener">Preguntar por este estilo</a>
+      <a class="boton wa pedir" id="pedir" href="#" target="_blank" rel="noopener">Pedir este estilo</a>
     </div>
     <div>
       <div class="lienzo" id="lienzo" aria-live="polite">
@@ -238,49 +249,50 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
         <div class="l-hero"><div><h3 id="lTit">Café de montaña</h3><p id="lTxt">Tostado en casa y servido sin afán.</p><span class="l-btn" id="lBtn">Ver la carta</span></div><div class="l-img"><img id="lImg" src="img/taza.webp" alt=""></div></div>
         <div class="l-items" id="lItems"></div>
       </div>
-      <p class="nota-l">Es una vista rápida de cómo cambia un proyecto con otros colores, letras y formas.</p>
+      <p class="nota-l">Es una vista rápida de cómo cambia una página con otros colores, letras y formas.</p>
     </div>
   </div>
 </section>
 
 <section class="seccion" id="como">
-  <div class="cab"><h2>Cómo comprar un proyecto</h2><p>Tres pasos, todo por WhatsApp.</p></div>
+  <div class="cab"><h2>Cómo pedir tu página</h2><p>Todo se coordina por WhatsApp.</p></div>
   <ol class="pasos">
-    <li><b>Pruébalo aquí</b><p>Ábrelo en el probador, en computador y en celular, y mira cómo se mueve.</p></li>
-    <li><b>Escríbeme</b><p>Toca «Lo quiero» en el proyecto o escríbeme por WhatsApp con su nombre.</p></li>
-    <li><b>Acordamos los detalles</b><p>Te cuento qué incluye y cómo te lo entrego.</p></li>
+    <li><b>Elige un ejemplo</b><p>Pruébalo en el visor, en computador y en celular, o combina estilos en el mezclador.</p></li>
+    <li><b>Escríbenos</b><p>Toca «Quiero uno así» o escribe por WhatsApp con el nombre del ejemplo y para qué lo quieres.</p></li>
+    <li><b>Acordamos los detalles</b><p>Te contamos qué incluye, qué necesitamos de ti y cómo te la entregamos.</p></li>
   </ol>
   <div class="incluye" style="margin-top:clamp(28px,4vw,48px)">
     <div><i aria-hidden="true">▢</i><b>Celular y computador</b><p>Cada parte se acomoda al tamaño de la pantalla, sin cortes.</p></div>
-    <div><i aria-hidden="true">↯</i><b>Movimiento liviano</b><p>Animaciones que no traban equipos sencillos ni celulares.</p></div>
-    <div><i aria-hidden="true">↗</i><b>Un enlace para compartir</b><p>Se comparte por WhatsApp, redes o un código QR.</p></div>
+    <div><i aria-hidden="true">↯</i><b>Movimiento liviano</b><p>Animaciones pensadas para equipos sencillos y celulares.</p></div>
+    <div><i aria-hidden="true">↗</i><b>Fácil de compartir</b><p>Un enlace que se envía por WhatsApp, redes o un código QR.</p></div>
   </div>
 </section>
 
 <section class="seccion" id="preguntas" style="padding-top:0">
   <div class="cab"><h2>Preguntas</h2></div>
   <div class="preguntas">
-    <details><summary>¿Los negocios de los proyectos son reales?</summary><p>No. Niebla, Encino, Trote, Ocaso y los detalles son ejemplos para mostrar cómo funciona cada proyecto. Las marcas, los nombres y los precios son de muestra.</p></details>
-    <details><summary>¿Se ve bien en celular?</summary><p>Sí. Prueba cualquier proyecto arriba con el botón Celular: así se ve en un teléfono.</p></details>
-    <details><summary>¿Cómo compro un proyecto?</summary><p>Toca «Lo quiero» en el proyecto que te gustó, o escríbeme por WhatsApp con su nombre.</p></details>
+    <details><summary>¿Los negocios de los ejemplos son reales?</summary><p>No. Niebla, Encino, Trote, Ocaso y los detalles son páginas de muestra. Las marcas, los nombres, las fotos de personas y los precios que aparecen en ellas son ficticios.</p></details>
+    <details><summary>¿Puedo pedir una página para mi negocio?</summary><p>Sí. Elige el ejemplo que más se acerque a lo que buscas y escríbenos por WhatsApp. La adaptamos con tu marca, tus textos y tus productos.</p></details>
+    <details><summary>¿Puedo regalar un detalle digital?</summary><p>Sí. Los detalles de amor, de cumpleaños y los ramos se hacen con los nombres, las fotos y el mensaje que tú quieras.</p></details>
+    <details><summary>¿Se ve bien en celular?</summary><p>Sí. En el visor de arriba puedes cambiar entre Computador y Celular para ver cada ejemplo en los dos.</p></details>
   </div>
 </section>
 
 <section id="contacto">
-  <h2>¿Te gustó un proyecto?</h2>
-  <div><p>Escríbeme con su nombre y te respondo por WhatsApp.</p><a class="boton" data-wa href="#">Escribir por WhatsApp</a></div>
+  <h2>¿Te animas a tener la tuya?</h2>
+  <div><p>Cuéntanos qué ejemplo te gustó y para qué lo quieres. Te respondemos por WhatsApp.</p><a class="boton" data-wa href="#">Escribir por WhatsApp</a></div>
 </section>
 </main>
-<footer><p>Los nombres, las marcas y los precios dentro de los proyectos son de ejemplo. · <a class="licencias-link" href="licencias.html">Licencias</a></p></footer>
+<footer><p>© 2026 fejda.web. Todos los derechos reservados.</p><p>Los sitios de esta página son ejemplos: los negocios, nombres, marcas y precios que aparecen en ellos son ficticios.</p><p><a class="licencias-link" href="privacidad.html">Privacidad</a> · <a class="licencias-link" href="licencias.html">Licencias</a></p></footer>
 <div class="villancicos" id="villancicos" hidden><button id="vPlay" aria-label="Poner la música navideña"></button><div><small>Música navideña</small><b id="vNombre">Navidad, Navidad</b></div><button class="sig" id="vSig" aria-label="Siguiente canción"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9-7zM15 5h3v14h-3z"/></svg></button></div>
-<a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>Escríbeme</b></a>
+<a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>WhatsApp</b></a>
 <div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir en otra pestaña</a><button class="boton" id="vcerrar" type="button" style="background:#fff;color:var(--tinta)">Cerrar</button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
 <script>
 {
 const WHATSAPP="573217811219";
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi tus proyectos en FEJDA y me interesa uno.");a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi los ejemplos de fejda.web y quiero información para tener una página.");a.target="_blank";a.rel="noopener"});
 addEventListener("scroll",()=>$("arriba").classList.toggle("linea",scrollY>10),{passive:true});
 const GRUPOS={menu:["Menú","Menús"],muestra:["Tienda de muestra","Tiendas"],amor:["Detalle de amor","Detalles de amor"],cumple:["Detalle de cumpleaños","Cumpleaños"],detalle:["Detalle virtual","Detalles"],funcional:["Página funcional","Funcionales"]};
 const MODELOS=[
@@ -320,9 +332,9 @@ ponDisp(innerWidth<700?"cel":"pc");prueba(0,false);
 addEventListener("load",()=>setTimeout(()=>{if(!F.getAttribute("src")&&!MODELOS[actual].url)prueba(actual)},700));
 $("grande").onclick=()=>{const m=MODELOS[actual];if(m.url){window.open(m.url,"_blank","noopener");return}abre(actual)};
 // ---------- fichas ----------
-$("fichas").innerHTML=MODELOS.map((m,i)=>`<article class="ficha" data-g="${m.g}"><div class="vis" style="--c:${m.c};--w:${m.w}"><span class="tag">${GRUPOS[m.g][0]}</span><img src="${m.foto}" alt="" loading="lazy" decoding="async"></div>
-<div class="cuerpo"><h3>${m.nombre}</h3><p class="tipo">${m.tipo}</p><dl><div><dt>QUÉ HACE</dt><dd>${m.hace}</dd></div><div><dt>CÓMO SE USA</dt><dd class="pasitos">${m.uso.map(u=>`<span>${u}</span>`).join("")}</dd></div><div><dt>IDEAL PARA</dt><dd>${m.ideal}</dd></div></dl>
-<div class="acc">${m.url?`<a class="boton claro" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a><a class="boton wa" href="${wa(`Hola, me interesa el proyecto ${m.nombre} de FEJDA.`)}" target="_blank" rel="noopener">Lo quiero</a>`:`<button class="boton claro" data-probar="${i}">Probar</button><a class="boton claro" href="${m.k}/index.html">Abrir</a><a class="boton wa" href="${wa(`Hola, me interesa el proyecto ${m.nombre} de FEJDA.`)}" target="_blank" rel="noopener">Lo quiero</a>`}</div></div></article>`).join("");
+$("fichas").innerHTML=MODELOS.map((m,i)=>`<article class="ficha" data-g="${m.g}"><div class="vis" style="--c:${m.c};--w:${m.w}" ${m.url?"":`data-probar="${i}" role="button" tabindex="0" aria-label="Probar ${m.nombre} en el visor"`}><span class="tag">${GRUPOS[m.g][0]}</span><img src="${m.foto}" alt="" loading="lazy" decoding="async"></div>
+<div class="cuerpo"><div class="titulo-f"><h3>${m.nombre}</h3><p class="tipo">${m.tipo}</p></div><p class="hace">${m.hace}</p><div class="pasitos" aria-label="Cómo se usa">${m.uso.map(u=>`<span>${u}</span>`).join("")}</div><p class="ideal"><b>Ideal para:</b> ${m.ideal}</p>
+<div class="acc">${m.url?`<a class="boton claro" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a><a class="boton wa" href="${wa(`Hola, vi el ejemplo ${m.nombre} en fejda.web y quiero uno así.`)}" target="_blank" rel="noopener">Quiero uno así</a>`:`<button class="boton claro" data-probar="${i}">Probar</button><a class="boton claro" href="${m.k}/index.html">Abrir</a><a class="boton wa" href="${wa(`Hola, vi el ejemplo ${m.nombre} en fejda.web y quiero uno así.`)}" target="_blank" rel="noopener">Quiero uno así</a>`}</div></div></article>`).join("");
 $("fichas").addEventListener("click",e=>{const b=e.target.closest("[data-probar]");if(!b)return;prueba(+b.dataset.probar);$("probar").scrollIntoView({behavior:quieto?"auto":"smooth",block:"center"})});
 const fichas=[...document.querySelectorAll(".ficha")];
 $("filtros").innerHTML=[["todos","Todos",MODELOS.length],...Object.entries(GRUPOS).map(([g,[_,pl]])=>[g,pl,MODELOS.filter(m=>m.g===g).length])].map(([g,t,n],i)=>`<button data-g="${g}" aria-pressed="${i===0}">${t}<span>${n}</span></button>`).join("");
@@ -346,13 +358,13 @@ function pinta(){const n=NEG[sel.neg],c=COL[sel.col],f=FOR[sel.for];
   $("lLogo").textContent=n[1];$("lTit").textContent=n[2];$("lTxt").textContent=n[3];$("lBtn").textContent=n[4];$("lNav").textContent=n[4];$("lImg").src=n[5];
   $("lItems").innerHTML=n[6].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
   if(!quieto)L.animate([{transform:"scale(.985)",opacity:.85},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
-  $("pedir").href=wa(`Hola, vi en FEJDA un proyecto de ${n[0].toLowerCase()} con este estilo y me interesa: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
+  $("pedir").href=wa(`Hola, vi el mezclador de fejda.web y quiero una página de ${n[0].toLowerCase()} con este estilo: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
 pinta();
 // ---------- una sola música a la vez ----------
 function callaProbador(){try{const w=F.contentWindow;if(!w)return;w.document.querySelectorAll("audio").forEach(a=>a.pause());w.eval('if(typeof Musica!=="undefined"&&Musica.audio){Musica.audio.pause();Musica.on=false;if(Musica.marca)Musica.marca()}')}catch(e){}}
 addEventListener("blur",()=>{setTimeout(()=>{if(document.activeElement===F)musica.pausa()},0)});
 // ---------- temas: claro, oscuro y Navidad ----------
-$("verTodos").textContent=`Ver los ${MODELOS.length} proyectos`;
+$("verTodos").textContent=`Ver los ${MODELOS.length} ejemplos`;
 const raiz=document.documentElement,metaColor=document.querySelector('meta[name="theme-color"]');
 const COLOR_BARRA={claro:"#F2F3F7",oscuro:"#0E0F16",navidad:"#0D2A20"};
 function ponTema(t,guardar){raiz.dataset.tema=t;metaColor.content=COLOR_BARRA[t];
@@ -383,6 +395,21 @@ const musica=(()=>{const L=[["Navidad, Navidad","navidad-1-navidad-navidad"],["L
   marca();
   return{toca,pausa(){if(a)a.pause()}}})();
 ponTema(raiz.dataset.tema||"claro",false);
+// ---------- manejo: menú de celular, sección activa, filtros fijos ----------
+const barra=$("arriba");const mideBarra=()=>raiz.style.setProperty("--alto-barra",barra.offsetHeight+"px");mideBarra();addEventListener("resize",mideBarra);
+const mb=$("menuBtn"),mm=$("menuMovil");
+function menu(abrir){mm.hidden=!abrir;mb.setAttribute("aria-expanded",abrir);mb.setAttribute("aria-label",abrir?"Cerrar el menú":"Abrir el menú");if(abrir)mm.querySelector("a").focus({preventScroll:true})}
+mb.onclick=e=>{e.stopPropagation();menu(mm.hidden)};
+mm.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+document.addEventListener("click",e=>{if(!mm.hidden&&!mm.contains(e.target))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!mm.hidden){menu(false);mb.focus()}});
+const enlaces=[...document.querySelectorAll('#arriba nav a[href^="#"]:not(.boton)')];
+const vigila=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)enlaces.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["modelos","probar","estilos","como"].forEach(id=>{const el=$(id);if(el)vigila.observe(el)});
+const fil=$("filtros");addEventListener("scroll",()=>{const r=fil.getBoundingClientRect();fil.classList.toggle("pegado",r.top<=barra.offsetHeight+1&&r.bottom>0&&$("modelos").getBoundingClientRect().bottom>200)},{passive:true});
+document.querySelectorAll("#fichas .vis[data-probar]").forEach(v=>v.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();v.click()}}));
+// al filtrar, la lista vuelve a empezar justo debajo de los filtros
+$("filtros").addEventListener("click",e=>{if(!e.target.closest("button"))return;const top=$("modelos").getBoundingClientRect().top;if(top<0)$("titProyectos").scrollIntoView({behavior:quieto?"auto":"smooth"})});
 // ---------- vista en grande ----------
 const V=$("vista"),VF=$("vmarco");
 function abre(i){callaProbador();musica.pausa();const m=MODELOS[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;V.hidden=false;document.body.style.overflow="hidden";VF.src=`${m.k}/index.html`;$("vcerrar").focus({preventScroll:true})}
