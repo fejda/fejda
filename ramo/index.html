@@ -68,7 +68,7 @@ footer p+p{margin-top:8px}
     <canvas id="lienzo" role="img" aria-label="Un ramo de lirios rosados y rosas, envuelto en papel rosa con un moño, hecho de puntitos de luz. Una mariposa azul se posa encima."></canvas>
     <div class="encabezado" id="encabezado"><small>Para Valentina</small><h1>Un ramo que <em>no se marchita</em></h1></div>
     <button id="empezar" type="button"><i aria-hidden="true">🦋</i> Toca para que llegue la mariposa</button>
-    <p class="pista" id="pista" aria-hidden="true">Pasa el dedo por las flores y baja despacio</p>
+    <p class="pista" id="pista" aria-hidden="true">Arrastra para girar el ramo y baja despacio</p>
     <div class="velo" id="velo"></div>
     <p class="frase" data-a=".2" data-b=".4">Una rosa por cada vez que me hiciste reír.</p>
     <p class="frase" data-a=".42" data-b=".62">Un lirio por cada plan que salió mal y aun así fue bonito.</p>
@@ -95,89 +95,94 @@ document.querySelectorAll(".revela").forEach(partir);
 const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});
 [$("t2"),$("hoja")].forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
 
-// ---------- 1. dibujar el ramo una vez, en un lienzo oculto ----------
-const DW=600,DH=760;
+// ---------- 1. el ramo en 3D: una nube de puntitos con color y dirección ----------
 function azar(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function ramo(){
-  const c=document.createElement("canvas");c.width=DW;c.height=DH;const g=c.getContext("2d"),r=azar(7);
-  const elipse=(x,y,rx,ry,a,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,Math.PI*2);g.fillStyle=col;g.fill()};
-  // papel de atrás, en abanico
-  g.beginPath();g.moveTo(92,335);g.quadraticCurveTo(300,150,508,335);g.lineTo(348,640);g.lineTo(252,640);g.closePath();g.fillStyle="#cf8597";g.fill();
-  // base verde de la copa
-  elipse(300,318,196,140,0,"#1e3526");
-  // hojas alrededor
-  for(let i=0;i<11;i++){const a=Math.PI*(1.02+i*0.098),x=300+Math.cos(a)*188,y=322+Math.sin(a)*128;
-    elipse(x,y,46,13,a,i%2?"#2f6b3f":"#3d8550");g.strokeStyle="#1b4527";g.lineWidth=2;g.beginPath();g.moveTo(x-Math.cos(a)*40,y-Math.sin(a)*40);g.lineTo(x+Math.cos(a)*40,y+Math.sin(a)*40);g.stroke()}
-  for(const[x,y,a]of[[118,372,2.7],[482,372,.45],[150,410,2.4],[450,410,.7]])elipse(x,y,40,12,a,"#2f6b3f");
-  // puntos repartidos dentro de la copa, sin chocar
-  const sitios=(n,rx,ry,sep)=>{const p=[];for(let k=0;k<4000&&p.length<n;k++){const x=300+(r()*2-1)*rx,y=316+(r()*2-1)*ry;
-    if(((x-300)/rx)**2+((y-316)/ry)**2>1)continue;if(p.every(q=>(q[0]-x)**2+(q[1]-y)**2>sep*sep))p.push([x,y])}return p};
-  // rosas
-  const RC=[["#c56a76","#8e3a4a"],["#e3a7a4","#b46a6c"],["#dcc6a6","#a88a68"],["#b9525f","#7c2a39"]];
-  for(const[x,y]of sitios(14,170,114,54)){const R=30+r()*11,[cl,os]=RC[Math.floor(r()*RC.length)],a0=r()*6;
-    elipse(x,y,R,R*.94,0,os);elipse(x,y,R*.9,R*.84,0,cl);
-    g.strokeStyle=os;g.lineCap="round";for(let j=0;j<4;j++){g.lineWidth=4-j*.6;g.beginPath();g.arc(x,y,R*(.78-j*.18),a0+j*1.7,a0+j*1.7+3.6);g.stroke()}
-    elipse(x,y,R*.16,R*.16,0,os)}
-  // lirios
-  const petalo=(L,w)=>{g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w,L*.45,0,L);g.quadraticCurveTo(-w,L*.45,0,0);g.fill()};
-  for(const[x,y]of sitios(8,170,118,88)){const rot=r()*6,s=1.05+r()*.3;g.save();g.translate(x,y);g.scale(s,s);
-    for(let k=0;k<6;k++){g.save();g.rotate(rot+k*Math.PI/3+(k%2)*.12);
-      g.fillStyle="#ffd0e0";petalo(64,18);g.fillStyle="#e2407c";petalo(57,12);g.fillStyle="#ff9cc0";petalo(40,3);
-      g.fillStyle="#8d1444";for(let d=0;d<5;d++){g.beginPath();g.arc((r()-.5)*10,16+r()*22,1.9,0,7);g.fill()}g.restore()}
-    g.fillStyle="#eef2c9";g.beginPath();g.arc(0,0,8,0,7);g.fill();
-    for(let k=0;k<6;k++){const a=rot+k*1.05+.5;g.strokeStyle="#d8e4ad";g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*28,Math.sin(a)*28);g.stroke();elipse(Math.cos(a)*30,Math.sin(a)*30,6,2.6,a+1.57,"#c4541a")}
-    g.restore()}
-  // papel de adelante, con pliegues
-  g.beginPath();g.moveTo(148,414);g.lineTo(452,414);g.lineTo(338,660);g.lineTo(262,660);g.closePath();g.fillStyle="#efaebd";g.fill();
-  g.fillStyle="#e39cad";g.beginPath();g.moveTo(222,414);g.lineTo(300,414);g.lineTo(286,660);g.lineTo(262,660);g.fill();
-  g.fillStyle="#d48496";g.beginPath();g.moveTo(376,414);g.lineTo(452,414);g.lineTo(338,660);g.lineTo(318,660);g.fill();
-  g.fillStyle="#f8c6d1";for(let x=154;x<450;x+=22){g.beginPath();g.arc(x+11,416,11,Math.PI,0);g.fill()}
+const TOPE=-.37,PIE=.8,ALTO=PIE-TOPE;
+let X,Y,Z,NX,NY,NZ,CR,CG,CB,CUL,FLOR,N=0;
+function ramo(h){
+  const r=azar(11),L={x:[],y:[],z:[],nx:[],ny:[],nz:[],r:[],g:[],b:[],c:[],f:[]};
+  const pon=(x,y,z,nx,ny,nz,cr,cg,cb,cul=0,flor=0)=>{const m=Math.hypot(nx,ny,nz)||1;L.x.push(x);L.y.push(y);L.z.push(z);L.nx.push(nx/m);L.ny.push(ny/m);L.nz.push(nz/m);L.r.push(cr);L.g.push(cg);L.b.push(cb);L.c.push(cul);L.f.push(flor)};
+  const mez=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],uni=v=>{const m=Math.hypot(...v);return v.map(c=>c/m)};
+  const marco=n=>{const up=Math.abs(n[1])>.9?[1,0,0]:[0,1,0],t=uni(cruz(up,n)),b=cruz(n,t);return[t,b]};
+  // papel en cono, con pliegues y borde ondulado
+  const rC=y=>y<.06?.42+(.06-y)*.9:.42+(.09-.42)*(y-.06)/(.62-.06);
+  const bordeY=u=>.06-.1*Math.max(0,Math.sin(3*u+.5))**1.4;
+  for(let y=-.05;y<=.62;y+=h*1.05){const rr=rC(y),nu=Math.ceil(2*Math.PI*rr*1.05/h);
+    for(let k=0;k<nu;k++){const u=k/nu*Math.PI*2;if(y<bordeY(u))continue;const pl=1+.05*Math.abs(Math.sin(6*u)),R=rr*pl,x=Math.cos(u)*R,z=Math.sin(u)*R;
+      const f=.86+.14*Math.cos(12*u),borde=y-bordeY(u)<.025?1.06:1;pon(x,y,z,Math.cos(u),.15,Math.sin(u),250*f*borde,188*f*borde,204*f*borde,1)}}
+  // cinta y moño (al frente)
+  for(let y=.44;y<=.48;y+=h){const rr=rC(y)*1.05+.012,nu=Math.ceil(2*Math.PI*rr/h);for(let k=0;k<nu;k++){const u=k/nu*Math.PI*2;pon(Math.cos(u)*rr,y,Math.sin(u)*rr,Math.cos(u),0,Math.sin(u),255,240,231,1)}}
+  const zm=rC(.46)*1.05+.03;
+  for(const sg of[-1,1])for(let a=0;a<1;a+=h/.07)for(let w=0;w<1;w+=h/.045){const ang=a*Math.PI*2,lx=sg*(.05+Math.cos(ang)*.045*w),ly=.455+Math.sin(ang)*.026*w;pon(lx,ly,zm+.01*w,0,0,1,250,232,222)}
+  for(const sg of[-1,1])for(let s=0;s<1;s+=h/.12)for(let w=-.012;w<=.012;w+=h){pon(sg*(.012+s*.03)+w,.47+s*.12,zm-.005,0,0,1,250,235,226)}
+  for(let a=0;a<1;a+=h/.06)for(let w=0;w<1;w+=h/.016){const ang=a*Math.PI*2;pon(Math.cos(ang)*.016*w,.46+Math.sin(ang)*.016*w,zm+.016,0,0,1,240,214,204)}
   // tallos
-  g.strokeStyle="#5d8a4b";g.lineWidth=6;for(const d of[-14,-4,6,16]){g.beginPath();g.moveTo(300+d,650);g.lineTo(300+d*1.6,716);g.stroke()}
-  // cinta y moño
-  g.fillStyle="#fff1e8";g.fillRect(232,586,136,20);
-  g.strokeStyle="#e8cfc5";g.lineWidth=3;for(const[x,a]of[[272,-.35],[328,.35]]){g.beginPath();g.ellipse(x,594,28,15,a,0,7);g.fillStyle="#fff1e8";g.fill();g.stroke()}
-  g.fillStyle="#fff1e8";g.beginPath();g.moveTo(292,600);g.lineTo(276,654);g.lineTo(288,650);g.lineTo(298,604);g.fill();g.beginPath();g.moveTo(308,600);g.lineTo(326,656);g.lineTo(314,652);g.lineTo(302,604);g.fill();
-  elipse(300,596,11,10,0,"#f4dfd4");
-  return g.getImageData(0,0,DW,DH).data;
-}
-
-// ---------- 2. convertir el dibujo en puntitos ----------
-const cv=$("lienzo"),cx=cv.getContext("2d");
-let PASO=5,N=0,tx,ty,sx,sy,del,cur,ox,oy,vx,vy,cajas=[],brillos=[];
-const RUTA=[[-80,560],[90,120],[560,560],[352,186]];
-const bez=u=>{const m=1-u,a=m*m*m,b=3*m*m*u,c=3*m*u*u,d=u*u*u;return[a*RUTA[0][0]+b*RUTA[1][0]+c*RUTA[2][0]+d*RUTA[3][0],a*RUTA[0][1]+b*RUTA[1][1]+c*RUTA[2][1]+d*RUTA[3][1]]};
-const VUELO=2.6,DUR=1.1;
-function puntos(){
-  const px=ramo(),r=azar(3),L=[],mapa=new Map();
-  for(let y=PASO/2|0;y<DH;y+=PASO)for(let x=PASO/2|0;x<DW;x+=PASO){const k=(y*DW+x)*4;if(px[k+3]<128)continue;
-    const q=v=>Math.min(255,(v>>4<<4)+8),col=`rgb(${q(px[k])},${q(px[k+1])},${q(px[k+2])})`;L.push([x,y,col])}
-  N=L.length;tx=new Float32Array(N);ty=new Float32Array(N);sx=new Float32Array(N);sy=new Float32Array(N);del=new Float32Array(N);cur=new Float32Array(N);
-  ox=new Float32Array(N);oy=new Float32Array(N);vx=new Float32Array(N);vy=new Float32Array(N);
-  L.forEach(([x,y,col],i)=>{tx[i]=x;ty[i]=y;
-    // primero el papel de abajo, al final las flores de arriba
-    const d=.25+2.3*(1-y/DH)**1.15+r()*.35;del[i]=d;const[bx,by]=bez(lim(d/VUELO));sx[i]=bx+(r()-.5)*60;sy[i]=by+(r()-.5)*60;cur[i]=(r()-.5)*80;
-    if(!mapa.has(col))mapa.set(col,[]);mapa.get(col).push(i)});
-  cajas=[...mapa].map(([c,ix])=>({c,ix:Int32Array.from(ix)}));
-  brillos=Array.from({length:70},()=>({i:Math.floor(r()*N),f:r()*6.3,v:1.2+r()*1.6}));
-}
-puntos();
-const FIN=Math.max(...del)+DUR;
-
-// ---------- 3. tamaño y cámara ----------
-let W=0,H=0,DPR=1,K=1,OX=0,OY=0,A=1,BX=0,BY=0;
-function tam(){const w=innerWidth,h=document.documentElement.clientHeight;if(w===W&&Math.abs(h-H)<120)return;W=w;H=h;
-  DPR=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  const pc=W>=900;K=pc?Math.min(W*.42/DW,H*.86/DH):Math.min(W*1.02/DW,H*.68/DH);
-  OX=pc?W*.52-DW*K/2:(W-DW*K)/2;OY=pc?(H-DH*K)/2+H*.02:H*.19+(H*.68-DH*K)/2;
+  for(let k=0;k<7;k++){const ox=(k-3)*.018,dx=(k-3)*.012;for(let y=.6;y<PIE;y+=h)for(let a=0;a<6;a++){const ang=a/6*Math.PI*2,t=(y-.6)/.2;pon(ox+dx*t+Math.cos(ang)*.01,y,Math.sin(ang)*.01,Math.cos(ang),0,Math.sin(ang),78,128,66)}}
+  // base verde de la copa
+  const CEN=[0,.04,0],RAD=.38;
+  for(let y=-RAD;y<.1;y+=h*1.25){const rr=Math.sqrt(Math.max(0,RAD*RAD-(y-CEN[1])**2)),nu=Math.ceil(2*Math.PI*rr/(h*1.25));
+    for(let k=0;k<nu;k++){const u=k/nu*Math.PI*2,x=Math.cos(u)*rr,z=Math.sin(u)*rr,v=.8+r()*.3;pon(x,y,z,x,y-CEN[1],z,30*v,60*v,40*v,1)}}
+  // hojas que salen por el borde
+  for(let k=0;k<13;k++){const a=k/13*Math.PI*2+r()*.3,base=[Math.cos(a)*.3,-.02,Math.sin(a)*.3],dir=uni([Math.cos(a)*.9,-.08+r()*.12,Math.sin(a)*.9]),lado=uni(cruz(dir,[0,1,0])),Lh=.15+r()*.05,col=k%2?[47,107,63]:[61,133,80];
+    for(let s=0;s<1;s+=h/Lh){const w=.034*Math.sin(Math.PI*s)**.7;for(let q=-w;q<=w;q+=h){const d=s*Lh,caida=s*s*.05,p=[base[0]+dir[0]*d+lado[0]*q,base[1]+dir[1]*d+lado[1]*q+caida,base[2]+dir[2]*d+lado[2]*q],m=Math.abs(q)<h*.6?.7:1;
+      pon(...p,0,-1,0,col[0]*m,col[1]*m,col[2]*m)}}}
+  // flores sobre la copa: lirios y rosas repartidos en espiral
+  const RO=[[197,106,118],[227,167,164],[220,198,166],[185,82,95]],MAG=[226,58,120],CLA=[255,214,228];
+  const n=34,lim=Math.cos(82*Math.PI/180);
+  for(let i=0;i<n;i++){const cy=1-(i+.5)/n*(1-lim),sy=Math.sqrt(1-cy*cy),az=i*2.39996+.3,nr=[Math.cos(az)*sy,-cy,Math.sin(az)*sy],
+      c=[CEN[0]+nr[0]*(RAD+.012),CEN[1]+nr[1]*(RAD+.012),CEN[2]+nr[2]*(RAD+.012)],[t,b]=marco(nr),gira=r()*6.3;
+    if(i%2===0||i===1){ // lirio
+      const sc=1.05+r()*.2;
+      for(let k=0;k<6;k++){const ang=gira+k*Math.PI/3+(k%2)*.12,ax=[t[0]*Math.cos(ang)+b[0]*Math.sin(ang),t[1]*Math.cos(ang)+b[1]*Math.sin(ang),t[2]*Math.cos(ang)+b[2]*Math.sin(ang)],pe=cruz(nr,ax),Lp=.125*sc;
+        for(let s=0;s<Lp;s+=h*.9){const w=.032*sc*Math.sin(Math.PI*s/Lp)**.7,alto=.012+.55*s-3.4*s*s;
+          for(let q=-w;q<=w;q+=h*.9){const e=Math.abs(q)/(w||1);let col=mez(MAG,CLA,e**1.3);
+            if(s>Lp*.2&&s<Lp*.6&&e<.6&&r()<.12)col=[130,16,62];
+            pon(c[0]+ax[0]*s+pe[0]*q+nr[0]*alto,c[1]+ax[1]*s+pe[1]*q+nr[1]*alto,c[2]+ax[2]*s+pe[2]*q+nr[2]*alto,nr[0],nr[1],nr[2],...col,0,1)}}}
+      for(let k=0;k<6;k++){const ang=gira+k*1.05+.5,ax=[t[0]*Math.cos(ang)+b[0]*Math.sin(ang),t[1]*Math.cos(ang)+b[1]*Math.sin(ang),t[2]*Math.cos(ang)+b[2]*Math.sin(ang)];
+        for(let s=0;s<.07;s+=h*.8){const tip=s>.058;const p=[c[0]+ax[0]*s*.6+nr[0]*s,c[1]+ax[1]*s*.6+nr[1]*s,c[2]+ax[2]*s*.6+nr[2]*s];pon(...p,...nr,...(tip?[196,84,26]:[218,228,173]),0,1)}}
+      pon(...c,...nr,238,242,201,0,1)
+    }else{ // rosa: espiral de pétalos en cúpula
+      const rr=.072+r()*.02,base=RO[Math.floor(r()*RO.length)];
+      for(let a=0;a<rr;a+=h*.85){const nu=Math.max(1,Math.ceil(2*Math.PI*a/(h*.85)));
+        for(let k=0;k<nu;k++){const ph=k/nu*Math.PI*2,lx=Math.cos(ph)*a,ly=Math.sin(ph)*a,hz=.04*(1-(a/rr)**2),
+          sh=.62+.38*(.5+.5*Math.sin(ph*1+a/rr*14+gira)),p=[c[0]+t[0]*lx+b[0]*ly+nr[0]*hz,c[1]+t[1]*lx+b[1]*ly+nr[1]*hz,c[2]+t[2]*lx+b[2]*ly+nr[2]*hz];
+          pon(...p,nr[0]+t[0]*lx*6+b[0]*ly*6,nr[1]+t[1]*lx*6+b[1]*ly*6,nr[2]+t[2]*lx*6+b[2]*ly*6,base[0]*sh,base[1]*sh,base[2]*sh,0,1)}}}
   }
+  N=L.x.length;const F=a=>Float32Array.from(a);
+  X=F(L.x);Y=F(L.y);Z=F(L.z);NX=F(L.nx);NY=F(L.ny);NZ=F(L.nz);CR=F(L.r);CG=F(L.g);CB=F(L.b);CUL=Uint8Array.from(L.c);FLOR=Uint8Array.from(L.f);
+}
+
+// ---------- 2. tamaño, lienzo de puntitos y cámara ----------
+const cv=$("lienzo"),cx=cv.getContext("2d"),buf=document.createElement("canvas"),bx=buf.getContext("2d");
+let W=0,H=0,DPR=1,K=1,OX=0,OY=0,A=1,BX=0,BY=0,BW=0,BH=0,SB=1,img,px32,zb;
+let del,sx,sy,cur,ox,oy,vx,vy,brillos=[];
+const VUELO=2.6,DUR=1.1,TILT=-.3,DC=3.4,BASE=quieto?0:.38;
+const proy=(x,y,z,ang)=>{const c=Math.cos(ang),s=Math.sin(ang),ct=Math.cos(TILT),st=Math.sin(TILT),x1=x*c+z*s,z1=-x*s+z*c,y2=y*ct-z1*st,z2=y*st+z1*ct,p=DC/(DC-z2);return[BW/2+x1*SB*p,BH*.5+(y2-.2)*SB*p]};
+let RUTA,FIN=5;
+function arma(){
+  const pc=W>=900,alto=pc?H*.88:H*.7;BH=Math.max(170,Math.min(250,Math.round(alto/2.5)));BW=Math.round(BH*.86);SB=BH/(ALTO*1.08);
+  buf.width=BW;buf.height=BH;img=bx.createImageData(BW,BH);px32=new Uint32Array(img.data.buffer);zb=new Float32Array(BW*BH);
+  ramo(1.6/SB);
+  const r=azar(5);del=new Float32Array(N);sx=new Float32Array(N);sy=new Float32Array(N);cur=new Float32Array(N);ox=new Float32Array(N);oy=new Float32Array(N);vx=new Float32Array(N);vy=new Float32Array(N);
+  const top=proy(0,TOPE,0,0);RUTA=[[-BW*.4,BH*.78],[BW*.1,BH*.02],[BW*1.15,BH*.7],[top[0],top[1]-3]];
+  for(let i=0;i<N;i++){const d=.25+2.3*(1-(Y[i]-TOPE)/ALTO)**1.1+r()*.35;del[i]=d;const[x,y]=bez(Math.min(1,d/VUELO));sx[i]=x+(r()-.5)*16;sy[i]=y+(r()-.5)*16;cur[i]=(r()-.5)*24}
+  FIN=Math.max(...del)+DUR;
+  brillos=[];for(let k=0;k<160;k++){const i=Math.floor(r()*N);if(FLOR[i])brillos.push([i,r()*6.3,1.2+r()*1.6])}
+}
+const bez=u=>{const m=1-u,a=m*m*m,b=3*m*m*u,c=3*m*u*u,d=u*u*u,P=RUTA;return[a*P[0][0]+b*P[1][0]+c*P[2][0]+d*P[3][0],a*P[0][1]+b*P[1][1]+c*P[2][1]+d*P[3][1]]};
+function tam(){const w=innerWidth,h=document.documentElement.clientHeight;if(w===W&&Math.abs(h-H)<120)return;const antes=W>=900;W=w;H=h;
+  DPR=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const pc=W>=900;if(!BH||pc!==antes)arma();
+  K=pc?Math.min(W*.46/BW,H*.88/BH):Math.min(W*.98/BW,H*.7/BH);
+  OX=pc?W*.52-BW*K/2:(W-BW*K)/2;OY=pc?(H-BH*K)/2+H*.02:H*.18+(H*.7-BH*K)/2}
 tam();addEventListener("resize",tam);
 
-// ---------- 4. la mariposa ----------
+// ---------- 3. la mariposa ----------
 const polvo=[];
-function mariposa(x,y,ang,t,vuela){
+function mariposa(x,y,ang,t,vuela,esc){
   const ab=vuela?Math.abs(Math.cos(t*16)):.55+.45*Math.abs(Math.cos(t*3.2));
-  cx.save();cx.translate(x,y);cx.rotate(ang);
+  cx.save();cx.setTransform(DPR*esc,0,0,DPR*esc,DPR*x,DPR*y);cx.rotate(ang);
   for(const s of[-1,1]){cx.save();cx.scale(s*ab,1);
     cx.fillStyle="#2f7dea";cx.beginPath();cx.ellipse(13,-9,15,12,-.5,0,7);cx.fill();
     cx.fillStyle="#5fb4ff";cx.beginPath();cx.ellipse(13,-9,9,7,-.5,0,7);cx.fill();
@@ -187,53 +192,68 @@ function mariposa(x,y,ang,t,vuela){
   cx.strokeStyle="#1a1020";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(0,-12);cx.lineTo(-5,-20);cx.moveTo(0,-12);cx.lineTo(5,-20);cx.stroke();
   cx.restore()}
 
-// ---------- 5. tocar y mover el dedo ----------
-let t0=null,pAct=0,PX=-999,PY=-999,mov=false;
+// ---------- 4. tocar, arrastrar para girar ----------
+let t0=null,pAct=0,PX=-999,PY=-999,mov=false,ang=.4,vel=BASE,arrastra=false,ux=0,ut=0;
 function empieza(){if(t0!==null)return;t0=performance.now()-(quieto?FIN*1000:0);$("empezar").classList.add("ido");
   setTimeout(()=>$("pista").classList.add("ver"),quieto?0:FIN*1000)}
 $("empezar").addEventListener("click",empieza);
 setTimeout(empieza,quieto?0:2600);
-const toca=e=>{if(t0===null)return;PX=(e.clientX-BX)/A;PY=(e.clientY-BY)/A;pAct=performance.now()};
-cv.addEventListener("pointermove",toca,{passive:true});cv.addEventListener("pointerdown",toca,{passive:true});
+const aBuf=e=>{PX=(e.clientX-BX)/A;PY=(e.clientY-BY)/A};
+cv.addEventListener("pointerdown",e=>{aBuf(e);pAct=performance.now();arrastra=true;ux=e.clientX;ut=performance.now();vel=0});
+addEventListener("pointermove",e=>{if(arrastra){const ahora=performance.now(),d=(e.clientX-ux)/A*.03;ang+=d;const dt=Math.max(8,ahora-ut)/1000;vel=vel*.5+(d/dt)*.5;ux=e.clientX;ut=ahora;return}
+  if(e.target===cv&&e.pointerType==="mouse"){aBuf(e);pAct=performance.now()}},{passive:true});
+const suelta=()=>{if(!arrastra)return;arrastra=false;vel=Math.max(-6,Math.min(6,vel))};
+addEventListener("pointerup",suelta);addEventListener("pointercancel",suelta);
 $("otra").addEventListener("click",()=>{scrollTo({top:0,behavior:quieto?"auto":"smooth"});setTimeout(()=>{t0=null;ox.fill(0);oy.fill(0);vx.fill(0);vy.fill(0);$("pista").classList.remove("ver");empieza()},quieto?0:700)});
 
-// ---------- 6. cada cuadro ----------
+// ---------- 5. cada cuadro ----------
 const E=$("escena"),enc=$("encabezado"),pista=$("pista"),velo=$("velo"),frases=[...document.querySelectorAll(".frase")].map(f=>({f,a:+f.dataset.a,b:+f.dataset.b}));
-let visible=true,Y=NaN,previo=0;
+let visible=true,SY=NaN,previo=0;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:"100px"}).observe(E);
-function cuadro(ms){requestAnimationFrame(cuadro);if(!visible)return;
+const LX=-.35,LY=-.62,LZ=.7,Lm=Math.hypot(LX,LY,LZ);
+function cuadro(ms){requestAnimationFrame(cuadro);if(!visible){previo=ms;return}
   const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
-  if(Number.isNaN(Y)||quieto)Y=meta;else Y+=(meta-Y)*(1-Math.exp(-dt*10));
-  const p=lim((Y-E.offsetTop)/(E.offsetHeight-H)),t=t0===null?-1:(ms-t0)/1000;
-  // la cámara se acerca a las flores y vuelve a alejarse
-  const z=1+1.5*tramo(p,.12,.4)*(1-tramo(p,.62,.88)),fx=300+40*tramo(p,.12,.4)*(1-tramo(p,.62,.88)),fy=300;
-  A=K*z;BX=OX+300*K-fx*A;BY=OY+fy*K-fy*A;
-  enc.style.opacity=1-tramo(p,.04,.16);velo.style.opacity=tramo(p,.14,.22)*(1-tramo(p,.92,1));pista.style.setProperty("--o",1-tramo(p,.08,.15));
+  if(Number.isNaN(SY)||quieto)SY=meta;else SY+=(meta-SY)*(1-Math.exp(-dt*10));
+  const p=Math.min(1,Math.max(0,(SY-E.offsetTop)/(E.offsetHeight-H))),t=t0===null?-1:(ms-t0)/1000;
+  const zz=tramo(p,.12,.4)*(1-tramo(p,.62,.88)),z=1+1.3*zz;
+  A=K*z;const fx=BW/2+BW*.05*zz,fy=BH*.33;BX=OX+fx*K-fx*A;BY=OY+fy*K-fy*A;
+  enc.style.opacity=1-tramo(p,.04,.16);pista.style.setProperty("--o",1-tramo(p,.08,.15));velo.style.opacity=tramo(p,.14,.22)*(1-tramo(p,.92,1));
   for(const o of frases){const v=tramo(p,o.a,o.a+.06)*(1-tramo(p,o.b-.06,o.b));o.f.style.opacity=v;o.f.style.transform=`translate3d(0,${(1-v)*18}px,0)`}
   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
   if(t<0)return;
-  cx.setTransform(DPR*A,0,0,DPR*A,DPR*BX,DPR*BY);
-  // el dedo empuja los puntitos y vuelven con un resorte
-  const listo=t>FIN,act=listo&&ms-pAct<120;
-  if(act||mov){mov=false;const R=56,R2=R*R;
+  // giro: sigue solo y, al soltarlo, vuelve poco a poco a su velocidad
+  if(!arrastra){vel+=(BASE-vel)*(1-Math.exp(-dt*1.1));ang+=vel*dt}
+  const listo=t>FIN,act=listo&&!arrastra&&ms-pAct<120;
+  if(act||mov){mov=false;const R=16,R2=R*R;
     for(let i=0;i<N;i++){let fx2=-ox[i]*.07,fy2=-oy[i]*.07;
-      if(act){const dx=tx[i]+ox[i]-PX,dy=ty[i]+oy[i]-PY,d2=dx*dx+dy*dy;if(d2<R2){const d=Math.sqrt(d2)||1,f=(1-d/R)*2.4;fx2+=dx/d*f;fy2+=dy/d*f}}
       vx[i]=(vx[i]+fx2)*.8;vy[i]=(vy[i]+fy2)*.8;ox[i]+=vx[i];oy[i]+=vy[i];
       if(!mov&&(Math.abs(ox[i])>.05||Math.abs(oy[i])>.05||Math.abs(vx[i])>.05))mov=true}}
-  const sz=PASO*.86,h2=sz/2;
-  for(const b of cajas){cx.fillStyle=b.c;const ix=b.ix;
-    for(let j=0;j<ix.length;j++){const i=ix[j],lt=(t-del[i])/DUR;if(lt<=0)continue;let x,y;
-      if(lt>=1){x=tx[i];y=ty[i]}else{const e=1-Math.pow(2,-10*lt),c=Math.sin(lt*Math.PI)*cur[i];x=sx[i]+(tx[i]-sx[i])*e+c;y=sy[i]+(ty[i]-sy[i])*e}
-      cx.fillRect(x+ox[i]-h2,y+oy[i]-h2,sz,sz)}}
-  // brillitos sobre el ramo ya armado
-  if(listo){cx.fillStyle="#fff";for(const s of brillos){const a=Math.max(0,Math.sin(t*s.v+s.f))**6;if(a<.02)continue;cx.globalAlpha=a;const w=sz*.8;cx.fillRect(tx[s.i]+ox[s.i]-w/2,ty[s.i]+oy[s.i]-w/2,w,w)}cx.globalAlpha=1}
-  // la mariposa: vuela por la ruta soltando polvo y se posa arriba del ramo
-  const u=lim(t/VUELO),ue=u<.5?2*u*u:1-(-2*u+2)**2/2,[mx,my]=bez(ue);let ang=0;
-  if(u<1){const[nx,ny]=bez(Math.min(1,ue+.02));ang=Math.atan2(ny-my,nx-mx)+Math.PI/2;
-    if(!quieto&&polvo.length<140)for(let k=0;k<2;k++)polvo.push({x:mx+(Math.random()-.5)*14,y:my+(Math.random()-.5)*14,v:(Math.random()-.5)*20,n:0,c:k?"#9fd3ff":"#ffc2d6"})}
-  for(let k=polvo.length-1;k>=0;k--){const d=polvo[k];d.n+=dt;if(d.n>.9){polvo.splice(k,1);continue}d.x+=d.v*dt;d.y+=24*dt;cx.globalAlpha=1-d.n/.9;cx.fillStyle=d.c;cx.fillRect(d.x-2,d.y-2,4,4)}
+  // dibujar los puntitos en un lienzo chico, con profundidad
+  px32.fill(0);zb.fill(-1e9);
+  const c=Math.cos(ang),s=Math.sin(ang),ct=Math.cos(TILT),st=Math.sin(TILT),CXb=BW/2,CYb=BH*.5,R=16,R2=R*R;
+  const bri=listo?new Map(brillos.map(([i,f,v])=>[i,1+1.3*Math.max(0,Math.sin(t*v+f))**6])):null;
+  for(let i=0;i<N;i++){const lt=(t-del[i])/DUR;if(lt<=0)continue;
+    const x=X[i],y=Y[i],zv=Z[i],x1=x*c+zv*s,z1=-x*s+zv*c,y2=y*ct-z1*st,z2=y*st+z1*ct;
+    const nx=NX[i]*c+NZ[i]*s,nz1=-NX[i]*s+NZ[i]*c,ny=NY[i]*ct-nz1*st,nz=NY[i]*st+nz1*ct;
+    if(CUL[i]&&nz<-.2)continue;
+    const pp=DC/(DC-z2);let qx=CXb+x1*SB*pp,qy=CYb+(y2-.2)*SB*pp;
+    if(lt<1){const e=1-Math.pow(2,-10*lt),cc=Math.sin(lt*Math.PI)*cur[i];qx=sx[i]+(qx-sx[i])*e+cc;qy=sy[i]+(qy-sy[i])*e}
+    if(act){const dx=qx+ox[i]-PX,dy=qy+oy[i]-PY,d2=dx*dx+dy*dy;if(d2<R2){const d=Math.sqrt(d2)||1,f=(1-d/R)*1.6;vx[i]+=dx/d*f;vy[i]+=dy/d*f;mov=true}}
+    qx+=ox[i];qy+=oy[i];const ix=qx|0,iy=qy|0;if(ix<0||iy<0||ix>=BW-1||iy>=BH-1)continue;
+    let sh=(.5+.5*Math.abs(nx*LX+ny*LY+nz*LZ)/Lm)*(.8+.2*Math.min(1,Math.max(0,(z2+.45)/.9)));
+    if(bri){const b=bri.get(i);if(b)sh*=b}
+    const col=0xff000000|Math.min(255,CB[i]*sh)<<16|Math.min(255,CG[i]*sh)<<8|Math.min(255,CR[i]*sh);
+    let k=iy*BW+ix;if(z2>zb[k]){zb[k]=z2;px32[k]=col}k++;if(z2>zb[k]){zb[k]=z2;px32[k]=col}k+=BW;if(z2>zb[k]){zb[k]=z2;px32[k]=col}k--;if(z2>zb[k]){zb[k]=z2;px32[k]=col}}
+  bx.putImageData(img,0,0);
+  cx.imageSmoothingEnabled=false;cx.drawImage(buf,DPR*BX,DPR*BY,DPR*BW*A,DPR*BH*A);
+  // la mariposa vuela por la ruta soltando polvo y se posa arriba del ramo
+  const u=Math.min(1,Math.max(0,t/VUELO)),ue=u<.5?2*u*u:1-(-2*u+2)**2/2,[mx,my]=bez(ue);let an=0;
+  if(u<1){const[nx2,ny2]=bez(Math.min(1,ue+.02));an=Math.atan2(ny2-my,nx2-mx)+Math.PI/2;
+    if(!quieto&&polvo.length<140)for(let k=0;k<2;k++)polvo.push({x:mx+(Math.random()-.5)*4,y:my+(Math.random()-.5)*4,v:(Math.random()-.5)*6,n:0,c:k?"#9fd3ff":"#ffc2d6"})}
+  cx.setTransform(DPR*A,0,0,DPR*A,DPR*BX,DPR*BY);
+  for(let k=polvo.length-1;k>=0;k--){const d=polvo[k];d.n+=dt;if(d.n>.9){polvo.splice(k,1);continue}d.x+=d.v*dt;d.y+=7*dt;cx.globalAlpha=1-d.n/.9;cx.fillStyle=d.c;cx.fillRect(d.x-.6,d.y-.6,1.2,1.2)}
   cx.globalAlpha=1;
-  const bob=u<1?0:Math.sin(t*1.6)*3;mariposa(mx,my+bob,u<1?ang:.25,t,u<1);
+  const bob=u<1?0:Math.sin(t*1.6)*1;mariposa(BX+mx*A,BY+(my+bob)*A,u<1?an:.25,t,u<1,A*.3);
 }
 requestAnimationFrame(cuadro);
 }
