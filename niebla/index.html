@@ -31,6 +31,10 @@ header a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;b
 #taza{position:relative;height:430vh}.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint}
 #taza h1{position:absolute;left:0;right:0;top:5svh;text-align:center;font-size:min(29vw,54svh);line-height:.95;will-change:transform}
 #toma{position:absolute;left:0;top:0;width:1200px;height:960px;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+#toma img{position:absolute;inset:0;width:100%;height:100%;max-width:none}#tB{opacity:0;will-change:opacity}
+.orilla{position:absolute;top:0;height:100%;width:40vw;pointer-events:none;opacity:0;will-change:transform,opacity;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.orilla.izq{left:0;background:linear-gradient(90deg,var(--cereza) 62%,transparent)}.orilla.der{right:0;background:linear-gradient(270deg,var(--cereza) 62%,transparent)}
+@media(min-aspect-ratio:1/1) and (min-width:900px){#taza h1{font-size:min(19vw,30svh);top:8svh}}
 #taza h1 span{display:inline-block;animation:letra 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + .15s)}
 @keyframes letra{from{transform:translate3d(0,40%,0) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
 #flota{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -53,7 +57,7 @@ header a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;b
 <header><a href="#carta">Ver la carta</a></header>
 <main>
 <section id="taza"><div class="fija">
-  <h1 aria-label="Niebla"><span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">i</span><span aria-hidden="true" style="--i:2">e</span><span aria-hidden="true" style="--i:3">b</span><span aria-hidden="true" style="--i:4">l</span><span aria-hidden="true" style="--i:5">a</span></h1><canvas id="toma" role="img" aria-label="Taza de café blanca sobre un plato, rodeada de granos tostados"></canvas>
+  <h1 aria-label="Niebla"><span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">i</span><span aria-hidden="true" style="--i:2">e</span><span aria-hidden="true" style="--i:3">b</span><span aria-hidden="true" style="--i:4">l</span><span aria-hidden="true" style="--i:5">a</span></h1><div id="toma" role="img" aria-label="Taza de café blanca sobre un plato, rodeada de granos tostados"><img id="tA" alt=""><img id="tB" alt=""></div><i class="orilla izq" aria-hidden="true"></i><i class="orilla der" aria-hidden="true"></i>
   <div id="flota" aria-hidden="true"></div>
   <div id="humo"><img class="vapor" src="img/vapor0.webp" alt=""><img class="vapor" src="img/vapor1.webp" alt=""></div>
   <p class="bienvenida">Café de montaña, tostado en casa y servido sin afán.</p>
@@ -131,7 +135,7 @@ $("platos").innerHTML=Object.entries(CARTA).map(([t,l])=>`<article><h3>${t}</h3>
 // ---------- TOMA DE CÁMARA: imágenes ya renderizadas, el scroll elige cuál se ve ----------
 const N=60, AW=1200, AH=960, quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), paso=(v,a,b)=>{v=lim((v-a)/(b-a));return v*v*(3-2*v)};
-const lienzo=$("toma"), cx=lienzo.getContext("2d"), fotos=[];
+const lienzo=$("toma"),tA=$("tA"),tB=$("tB"),oriI=document.querySelector(".orilla.izq"),oriD=document.querySelector(".orilla.der"),fotos=[];let srcA="",srcB="",opB=-1,oriV=-1;
 const carga=i=>new Promise(ok=>{const m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{fotos[i]=m;ok()});m.onerror=ok;m.src=`img/t${String(i).padStart(2,"0")}.webp`});
 // primero la portada; luego las demás en orden, de seis en seis
 carga(0).then(async()=>{sucio=true;const cola=[];for(let i=1;i<N;i++)cola.push(i);await Promise.all([0,1,2,3,4,5].map(async()=>{while(cola.length){await carga(cola.shift());sucio=true}}))});
@@ -142,19 +146,23 @@ const G=[[5,34,120,-.5],[17,12,74,.35],[84,16,104,-.4],[90,66,150,.7],[72,84,84,
 
 // granos que flotan delante de la taza (portada) y que caen de las manos (origen)
 const flota=$("flota");
-const F=[[6,52,120,.9],[90,48,96,.6],[82,64,150,1.1],[94,88,76,.55],[64,90,70,.45],[48,60,58,.35],[70,56,84,.75]].map(([x,y,t,v],i)=>{const e=document.createElement("i");e.style.cssText=`left:${x}%;top:${y}%;--t:clamp(${t*.45}px,${t/13}vw,${t*1.2}px);--d:${3.2+i*.7}s;--r:${-i*.9}s`;const m=new Image();m.src=`img/g${i%6}.webp`;m.alt="";e.append(m);$("flota").append(e);return{m,v,i}});
+const F=[[6,52,120,.9],[90,48,96,.6],[84,66,150,1.1],[94,88,76,.55],[27,82,70,.45],[19,66,58,.35],[78,90,84,.75]].map(([x,y,t,v],i)=>{const e=document.createElement("i");e.style.cssText=`left:${x}%;top:${y}%;--t:clamp(${t*.45}px,${t/13}vw,${t*1.2}px);--d:${3.2+i*.7}s;--r:${-i*.9}s`;const m=new Image();m.src=`img/g${i%6}.webp`;m.alt="";e.append(m);$("flota").append(e);return{m,v,i}});
 const O=$("origen"),K=[[8,6,64,1],[22,3,44,.7],[34,10,80,1.3],[14,2,56,.9],[42,5,38,.6],[27,1,70,1.1]].map(([x,y,t,v],i)=>{const m=new Image();m.src=`img/g${(i+2)%6}.webp`;m.alt="";m.style.cssText=`left:${x}%;top:${y}%;--t:clamp(${t*.5}px,${t/12}vw,${t*1.2}px)`;O.querySelector(".caida").append(m);return{m,v,i}});
 const S=$("taza"),C=$("capuchino"),h1=S.querySelector("h1"),bien=S.querySelector(".bienvenida"),humo=$("humo"),esp=$("espresso"),espI=esp.querySelector("img"),cup=C.querySelector(".cup"),arco=C.querySelector("svg"),mov=[...document.querySelectorAll("[data-p]")];
 let encuadre=null,zoom=1,w,h,k,lS,yC,lC,yO,hO,cajas=[],Y=NaN,previo=0,sucio=true,visto=-1;
-function medir(){w=innerWidth;h=innerHeight;k=1;if(lienzo.width!==AW){lienzo.width=AW;lienzo.height=AH}encuadre=null;const y=e=>e.getBoundingClientRect().top+scrollY;lS=S.offsetHeight-h;yC=y(C);lC=C.offsetHeight-h;yO=y(O);hO=O.offsetHeight;cajas=mov.map(m=>({y:y(m.parentElement),h:m.parentElement.offsetHeight}));Y=NaN;visto=-1}
+function medir(){w=innerWidth;h=innerHeight;k=1;encuadre=null;const y=e=>e.getBoundingClientRect().top+scrollY;lS=S.offsetHeight-h;yC=y(C);lC=C.offsetHeight-h;yO=y(O);hO=O.offsetHeight;cajas=mov.map(m=>({y:y(m.parentElement),h:m.parentElement.offsetHeight}));Y=NaN;visto=-1}
 // dibuja la toma más cercana a la posición x: una sola imagen, del mismo tamaño que el lienzo, sin mezclar dos.
 // El tamaño y el lugar en pantalla los pone el navegador con transform (no se vuelve a pintar el lienzo para eso).
-function coloca(x){const s=Math.max(w/AW,h/AH*(w<h?.86+.18*paso(x,0,N*.36):1)),W=AW*s,A=AH*s,X=(w-W)/2,Yc=(h-A)*(w<h?1-.4*paso(x,N*.2,N*.77):.62),
-  e=`translate3d(${w/2}px,${h/2}px,0) scale(${zoom}) translate3d(${X-w/2}px,${Yc-h/2}px,0) scale(${s})`;if(e!==encuadre){encuadre=e;lienzo.style.transform=e}}
-function dibuja(x){coloca(x);let i=Math.floor(x),t=x-i,j=Math.min(N-1,i+1);if(!(fotos[i]&&fotos[j])){i=cerca(Math.round(x));t=0;if(i<0)return}
-  const llave=i*100+Math.round(t*64);if(llave===visto&&!sucio)return;visto=llave;
-  // las dos fotos vecinas se funden con suavidad: el paso de una a otra no se nota como un corte
-  cx.clearRect(0,0,AW,AH);cx.globalAlpha=1;cx.drawImage(fotos[i],0,0);if(t>.008&&fotos[j]){cx.globalAlpha=t;cx.drawImage(fotos[j],0,0);cx.globalAlpha=1}}
+function coloca(x){let s=Math.max(w/AW,h/AH*(w<h?.86+.18*paso(x,0,N*.36):1)),A=AH*s,Yc=(h-A)*(w<h?1-.4*paso(x,N*.2,N*.77):.62),g=1;
+  if(w>h&&w>=900){g=paso(x,N*.12,N*.8);const s0=Math.min(h*.7/AH,w*.66/AW),Y0=h-AH*s0*.97;s=s0+(s-s0)*g;Yc=Y0+(Yc-Y0)*g;A=AH*s}
+  const W=AW*s,X=(w-W)/2,o=+(1-g).toFixed(3);if(o!==oriV){oriV=o;oriI.style.opacity=oriD.style.opacity=o}
+  // las orillas rojas tapan los bordes rectos de la foto mientras la taza es pequeña
+  if(o>0){const ow=w*.4,bd=Math.max(W*.3,ow*.4);oriI.style.transform=`translate3d(${X+bd-ow}px,${Yc}px,0)`;oriD.style.transform=`translate3d(${X+W-bd-(w-ow)}px,${Yc}px,0)`}
+  const cxp=w/2,cyp=h/2,e=`translate3d(${cxp}px,${cyp}px,0) scale(${zoom}) translate3d(${X-cxp}px,${Yc-cyp}px,0) scale(${s})`;if(e!==encuadre){encuadre=e;lienzo.style.transform=e}}
+// cambia de foto sin pintar nada: dos imágenes ya listas, una encima de otra, y la de arriba se funde con opacidad
+function dibuja(x){coloca(x);let i=Math.floor(x),t=x-i,j=Math.min(N-1,i+1);if(!(fotos[i]&&fotos[j])){i=cerca(Math.round(x));t=0;j=i;if(i<0)return}
+  const a=fotos[i].src,b=fotos[j].src;if(a!==srcA){srcA=a;tA.src=a}if(b!==srcB){srcB=b;tB.src=b}
+  const o=j===i?0:Math.round(t*100)/100;if(o!==opB){opB=o;tB.style.opacity=o}sucio=false}
 function cuadro(ms){if(innerWidth!==w||Math.abs(innerHeight-h)>120)medir();
   const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;let mueve=sucio;
   if(Number.isNaN(Y)||quieto){Y=meta;mueve=true}else if(Math.abs(meta-Y)>.15){Y+=(meta-Y)*(1-Math.exp(-dt*7.5));mueve=true}
