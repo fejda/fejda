@@ -17,7 +17,7 @@ const CARTA={
  {n:"Manzana al horno",p:18000,d:"Rellena de canela, sale tibia del horno",f:"manzana"}]};
 const PLATOS=Object.entries(CARTA).flatMap(([g,items])=>items.map(it=>({...it,g})));
 const fmt=n=>"$"+n.toLocaleString("es-CO");
-const CREDITOS=`Fotos CC0 de Unsplash publicadas en Wikimedia Commons: Michael Browning (cocina), Annie Spratt (mesa servida), Paweł Wojciechowski (bistró al sol), Thomas Schweighofer (margarita), Brenan Greene (pizza de rúgula), Drew Coffman (panes), Dragne Marius (mazorca), Eaters Collective (pappardelle y pasta al pesto) y Rocío Pérez Rodríguez (manzana al horno). El video de la portada está hecho para esta página a partir de su foto.`;
+const CREDITOS=`Página de muestra: el restaurante, los platos y los precios son de ejemplo.`;
 $$("[data-creditos]").forEach(e=>e.innerHTML=CREDITOS);
 const aparece=()=>{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ob.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});$$(".aparece").forEach(el=>quieto?el.classList.add("ver"):ob.observe(el))};
 function video(el){const chico=innerWidth<760;const base=el.dataset.v;el.poster=`img/${base}-poster.webp`;

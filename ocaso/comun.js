@@ -13,7 +13,7 @@ const ESTILOS=[
  {k:"mar",n:"Mar",m:"plata",l:"azul",foto:"orilla",frase:"Montura plateada y lente azul que corta el reflejo del agua."},
  {k:"noche",n:"Noche",m:"negro",l:"humo",foto:"bogota",frase:"Montura negra y lente humo para la ciudad y la carretera."}];
 const FOTOS={playa:"Playa al atardecer, de April Morales",orilla:"Orilla vista desde arriba, de Matthew Kane",piscina:"Piscina junto al mar, de Alex Wong",bogota:"Bogotá de noche, de AltaGamba"};
-const CREDITOS=`Modelo 3D «Sunglasses» del Khronos Group, creado por Eric Chadwick (Darmstadt Graphics Group), licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>; lo separé en piezas y lo renderizé en Blender para esta página. Fotos con licencia CC0 publicadas en Unsplash: ${Object.values(FOTOS).join("; ")}.`;
+const CREDITOS=`<a href="../licencias.html" target="_top">Licencias</a>`;
 $$("[data-creditos]").forEach(e=>e.innerHTML=CREDITOS);
 const aparece=()=>{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ob.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});$$(".aparece").forEach(el=>quieto?el.classList.add("ver"):ob.observe(el))};
 // ---- bolsa con total ----

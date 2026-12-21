@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>RAMO.HOLO · opción R</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#03060B;--cian:#5CE1E6;--rosa:#FF7AB6;--claro:#E8FBFF;--tenue:#4f7f8c;--curva:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--claro);font-family:"Share Tech Mono",monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:1px solid var(--cian);outline-offset:4px}
+.volver,.sonido{position:fixed;top:14px;z-index:60;font-size:13px;padding:8px 14px;border:1px solid #5ce1e655;background:#03060bd9;text-decoration:none;color:var(--cian);letter-spacing:.06em}
+.volver{left:16px}.sonido{right:16px;display:flex;gap:8px;align-items:center}
+.sonido[hidden]{display:none}.sonido i{width:7px;height:7px;background:var(--rosa)}.sonido[aria-pressed=false] i{background:#ffffff33}
+
+#holo{position:relative;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#lienzo:active{cursor:grabbing}
+.marco{position:absolute;inset:64px 18px 18px;pointer-events:none}
+.marco i{position:absolute;width:26px;height:26px;border-color:var(--cian);border-style:solid;opacity:.7}
+.marco i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.marco i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.marco i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.marco i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+.cabeza{position:absolute;left:5vw;top:13vh;max-width:36vw;z-index:3}
+.etiqueta{font-size:13px;color:var(--cian);letter-spacing:.12em}
+h1{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:clamp(36px,4.4vw,68px);line-height:1;margin:12px 0 16px;text-transform:uppercase;letter-spacing:.02em}
+h1 span{color:var(--rosa)}
+.cabeza p{font-size:15px;line-height:1.6;color:#a9cbd3;max-width:34ch}
+.iniciar{margin-top:24px;padding:14px 22px;border:1px solid var(--cian);color:var(--fondo);background:var(--cian);font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .25s}
+.iniciar:hover{background:var(--claro)}
+.iniciar[hidden]{display:none}
+.datos{position:absolute;left:5vw;bottom:8vh;font-size:13px;line-height:1.9;color:#8fb9c3;z-index:3}
+.datos b{color:var(--claro);font-weight:400}
+.barra{width:180px;height:4px;background:#5ce1e622;margin-top:6px}
+.barra i{display:block;height:100%;width:100%;background:var(--cian);transform-origin:left;transform:scaleX(0)}
+.panel{position:absolute;right:5vw;top:50%;width:min(300px,30vw);transform:translate(16px,-50%);opacity:0;transition:opacity .4s,transform .5s var(--curva);border:1px solid #ff7ab688;background:#0a0f17e6;padding:18px 18px 16px;z-index:3;pointer-events:none}
+.panel.ver{opacity:1;transform:translate(0,-50%)}
+.panel .num{font-size:12px;color:var(--rosa);letter-spacing:.12em}
+.panel h2{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;margin:6px 0 10px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.panel dt{color:var(--tenue)}.panel dd{color:var(--claro)}
+.pista{position:absolute;right:5vw;bottom:8vh;text-align:right;font-size:13px;color:var(--cian);letter-spacing:.08em;opacity:0;transition:opacity .6s;z-index:3;pointer-events:none}
+.pista.ver{opacity:1}
+.verMsj{pointer-events:auto;margin-top:10px;padding:10px 16px;border:1px solid var(--rosa);color:var(--rosa);font-size:13px;letter-spacing:.08em}
+.verMsj:hover{background:var(--rosa);color:var(--fondo)}
+
+#transmision{min-height:90svh;display:grid;place-items:center;padding:12vh 6vw;border-top:1px solid #5ce1e622}
+.caja{max-width:640px;width:100%}
+.caja .etiqueta{margin-bottom:16px}
+#msj{font-size:clamp(17px,1.7vw,21px);line-height:1.75;white-space:pre-wrap;min-height:8em}
+#msj::after{content:"_";color:var(--rosa);animation:parpadea 1s steps(1) infinite}
+@keyframes parpadea{50%{opacity:0}}
+.firma{margin-top:18px;color:var(--rosa);opacity:0;transition:opacity 1s}.firma.ver{opacity:1}
+footer{padding:32px 6vw 44px;font-size:12px;line-height:1.7;color:var(--tenue);text-align:center;border-top:1px solid #5ce1e622}
+footer details{margin-top:8px}footer summary{cursor:pointer}
+@media (max-width:820px){
+ .cabeza{left:6vw;right:6vw;top:74px;max-width:none}
+ h1{font-size:34px;margin:8px 0 8px}
+ .cabeza p{display:none}
+ .iniciar{margin-top:10px}
+ .datos{left:6vw;bottom:4vh;font-size:12px;line-height:1.7}
+ .panel{left:6vw;right:6vw;width:auto;top:auto;bottom:4vh;transform:translateY(16px)}
+ .panel.ver{transform:none}
+ .escaneando .datos{opacity:0}
+ .pista{right:auto;left:6vw;bottom:auto;top:200px;font-size:12px;width:88vw;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<section id="holo" aria-label="Ramo en holograma: arrástralo para girarlo y toca una flor para escanearla">
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="marco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="cabeza">
+    <div class="etiqueta">RAMO.HOLO // PARA VALENTINA</div>
+    <h1>Un ramo que <span>no existe</span> y aun así es tuyo</h1>
+    <p>Un holograma de nueve flores. Gíralo con el dedo o el mouse y toca cada flor para escanear lo que significa.</p>
+    <button class="iniciar" id="iniciar">Proyectar el ramo</button>
+  </div>
+  <div class="datos" aria-live="polite">
+    <div>DESTINO: <b>Valentina</b></div>
+    <div>FLORES: <b id="nFlores">9</b> · ESCANEADAS: <b id="nEsc">0</b></div>
+    <div>ESTADO: <b id="estado">en espera</b></div>
+    <div class="barra"><i id="progreso"></i></div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite">
+    <div class="num" id="pNum">FLOR 01</div>
+    <h2 id="pNom">Rosa</h2>
+    <dl><dt>SIGNIFICA</dt><dd id="pSig">amor</dd><dt>MENSAJE</dt><dd id="pMsj">—</dd></dl>
+  </div>
+  <div class="pista" id="pista">Toca una flor para escanearla · arrastra para girar<br><button class="verMsj" id="verMsj" hidden>Ver la transmisión completa ↓</button></div>
+</section>
+
+<section id="transmision">
+  <div class="caja" id="caja">
+    <div class="etiqueta">TRANSMISIÓN RECIBIDA · DE: TOMÁS</div>
+    <div id="msj"></div>
+    <div class="firma" id="firma">— fin de la transmisión ♥</div>
+  </div>
+</section>
+
+<footer>Página de muestra: los nombres y los mensajes son de ejemplo.
+</footer>
+
+<script src="comun/flores.js"></script>
+<script>
+const cv = $("#lienzo"), cx = cv.getContext("2d"), holo = $("#holo");
+const DPR = Math.min(1.5, devicePixelRatio || 1), movil = () => innerWidth <= 820;
+let W, H;
+// ---- el ramo en 3D: líneas (polilíneas) con su tipo y orden de aparición ----
+const FLORES = [
+  { t: "rosa", n: "Rosa", s: "amor", m: "Te quiero más de lo que sé decir." },
+  { t: "lirio", n: "Lirio", s: "admiración", m: "Admiro cómo eres con todos." },
+  { t: "tulipan", n: "Tulipán", s: "nuevos comienzos", m: "Contigo todo empieza bonito." },
+  { t: "lirio", n: "Lirio", s: "pureza", m: "Lo nuestro es sincero." },
+  { t: "rosa", n: "Rosa", s: "pasión", m: "Me sigues encantando." },
+  { t: "tulipan", n: "Tulipán", s: "cariño", m: "Gracias por cuidarme." },
+  { t: "rosa", n: "Rosa", s: "gratitud", m: "Gracias por quedarte." },
+  { t: "lirio", n: "Lirio", s: "alegría", m: "Tu risa arregla mis días." },
+  { t: "tulipan", n: "Tulipán", s: "futuro", m: "Quiero muchos años más contigo." }
+];
+const L = []; // { p:[[x,y,z]], k:"tallo|hoja|papel|flor", f, t0 }
+function base(n) { // dos vectores perpendiculares a n
+  const a = Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+  const u = norm(cruz(n, a)), v = cruz(n, u); return [u, v];
+}
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l) };
+const mas = (a, b, k = 1) => a.map((x, i) => x + b[i] * k);
+const centros = [];
+(function construye() {
+  const pos = [[0, 2.15, 0]];
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; pos.push([Math.cos(a) * .62, 1.88, Math.sin(a) * .62]) }
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 1.2; pos.push([Math.cos(a) * 1.02, 1.42, Math.sin(a) * 1.02]) }
+  pos.forEach((c, i) => {
+    centros.push(c);
+    // tallo
+    const ctl = [c[0] * .25, c[1] * .55, c[2] * .25], pts = [];
+    for (let k = 0; k <= 18; k++) { const t = k / 18; pts.push([2 * (1 - t) * t * ctl[0] + t * t * c[0], 2 * (1 - t) * t * ctl[1] + t * t * c[1], 2 * (1 - t) * t * ctl[2] + t * t * c[2]]) }
+    L.push({ p: pts, k: "tallo", f: -1, t0: .12 + i * .02 });
+    if (i % 2) { const m = pts[9], d = norm([c[0], .2, c[2]]); const [u] = base(d); const hoja = []; for (let k = 0; k <= 12; k++) { const t = k / 12 * Math.PI; hoja.push(mas(mas(m, d, Math.sin(t / 2) * .0 + t / Math.PI * .45), u, Math.sin(t) * .08)) } for (let k = 12; k >= 0; k--) { const t = k / 12 * Math.PI; hoja.push(mas(mas(m, d, t / Math.PI * .45), u, -Math.sin(t) * .08)) } L.push({ p: hoja, k: "hoja", f: -1, t0: .3 + i * .01 }) }
+    // flor
+    const n = norm([c[0] * 1.2, .8, c[2] * 1.2]), [u, v] = base(n), tipo = FLORES[i].t, t0 = .42 + i * .055;
+    if (tipo === "rosa") {
+      const esp = []; for (let a = 0; a < 6 * Math.PI; a += .15) { const r = .03 + a * .016; esp.push(mas(mas(mas(c, u, Math.cos(a) * r), v, Math.sin(a) * r), n, .06 - a * .003)) } L.push({ p: esp, k: "flor", f: i, t0 });
+      for (let q = 0; q < 5; q++) { const a0 = q * 1.2566, arco = []; for (let k = 0; k <= 10; k++) { const a = a0 + (k / 10 - .5) * 1.5; arco.push(mas(mas(mas(c, u, Math.cos(a) * .42), v, Math.sin(a) * .42), n, -.05 + Math.sin(k / 10 * Math.PI) * .05)) } L.push({ p: arco, k: "flor", f: i, t0: t0 + .02 }) }
+    } else if (tipo === "lirio") {
+      for (let q = 0; q < 6; q++) { const a = q * Math.PI / 3, dir = mas(mas([0, 0, 0], u, Math.cos(a)), v, Math.sin(a)), pet = []; const lado = cruz(n, dir);
+        for (let k = 0; k <= 10; k++) { const t = k / 10; pet.push(mas(mas(mas(c, dir, t * .56), lado, Math.sin(t * Math.PI) * .12), n, Math.sin(t * 2.4) * .12)) }
+        for (let k = 10; k >= 0; k--) { const t = k / 10; pet.push(mas(mas(mas(c, dir, t * .56), lado, -Math.sin(t * Math.PI) * .12), n, Math.sin(t * 2.4) * .12)) }
+        L.push({ p: pet, k: "flor", f: i, t0: t0 + q * .005 }) }
+    } else {
+      for (let q = 0; q < 3; q++) { const a = q * 2.094, dir = mas(mas([0, 0, 0], u, Math.cos(a)), v, Math.sin(a)), lado = cruz(n, dir), pet = [];
+        for (let k = 0; k <= 12; k++) { const t = k / 12, h = t * .62, w = Math.sin(t * Math.PI) * .2 * (1 - t * .4); pet.push(mas(mas(mas(c, n, h - .2), dir, .1 + w * .3), lado, w)) }
+        for (let k = 12; k >= 0; k--) { const t = k / 12, h = t * .62, w = Math.sin(t * Math.PI) * .2 * (1 - t * .4); pet.push(mas(mas(mas(c, n, h - .2), dir, .1 + w * .3), lado, -w)) }
+        L.push({ p: pet, k: "flor", f: i, t0: t0 + q * .006 }) }
+    }
+  });
+  // papel en cono: anillos y líneas verticales
+  for (let r = 0; r <= 5; r++) { const t = r / 5, y = -1.6 + t * 2.1, rad = .05 + t * .8, an = []; for (let k = 0; k <= 40; k++) { const a = k / 40 * 6.283; an.push([Math.cos(a) * rad, y + Math.sin(a * 2) * .04 * t, Math.sin(a) * rad]) } L.push({ p: an, k: "papel", f: -1, t0: t * .14 }) }
+  for (let q = 0; q < 16; q++) { const a = q / 16 * 6.283, ln = []; for (let k = 0; k <= 8; k++) { const t = k / 8; ln.push([Math.cos(a) * (.05 + t * .8), -1.6 + t * 2.1, Math.sin(a) * (.05 + t * .8)]) } L.push({ p: ln, k: "papel", f: -1, t0: .02 }) }
+  // lazo
+  const lazo = []; for (let k = 0; k <= 60; k++) { const a = k / 60 * 6.283; lazo.push([Math.sin(a) * .42, -.55 + Math.sin(2 * a) * .1, Math.cos(a) * .1 + .48]) } L.push({ p: lazo, k: "flor", f: -2, t0: .9 });
+})();
+// ---- proyección ----
+let ry = .4, rx = -.18, vry = .004, escala, cxp, cyp;
+function ajusta() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); escala = Math.min(W * (movil() ? .25 : .2), H * .2); cxp = movil() ? W * .5 : W * .6; cyp = movil() ? H * .6 : H * .6 }
+ajusta();
+function proy(p) {
+  const cy = Math.cos(ry), sy = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx);
+  let x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1] - .4;
+  const y2 = y * cxr - z * sxr, z2 = y * sxr + z * cxr;
+  const f = 6 / (6 + z2); return [cxp + x * escala * f, cyp - y2 * escala * f, z2];
+}
+// ---- dibujo ----
+let prog = 0, construyendo = false, inicio = 0, elegida = -1, vistas = new Set(), vivo = false, visible = true;
+const COL = { tallo: [92, 225, 230], hoja: [92, 225, 160], papel: [92, 225, 230], flor: [255, 122, 182] };
+function cuadro(ahora) {
+  if (!visible || document.hidden) { vivo = false; return }
+  if (construyendo) { prog = quieto ? 1 : lim((ahora - inicio) / 5200); $("#progreso").style.transform = `scaleX(${prog})`; if (prog >= 1) { construyendo = false; $("#estado").textContent = "proyectado ✓"; $("#pista").classList.add("ver"); Sfx.brillo() } }
+  if (!arrastra) ry += vry; vry += (.004 - vry) * .03;
+  cx.clearRect(0, 0, W, H);
+  // base del proyector: anillos en el piso
+  cx.strokeStyle = "rgba(92,225,230,.25)"; cx.lineWidth = 1;
+  for (let r = 1; r <= 4; r++) { cx.beginPath(); for (let k = 0; k <= 48; k++) { const a = k / 48 * 6.283, p = proy([Math.cos(a) * r * .45, -1.85, Math.sin(a) * r * .45]); k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]) } cx.stroke() }
+  // haz de luz
+  const bp = proy([0, -1.85, 0]); const g = cx.createLinearGradient(0, bp[1], 0, bp[1] - escala * 4); g.addColorStop(0, "rgba(92,225,230,.10)"); g.addColorStop(1, "rgba(92,225,230,0)"); cx.fillStyle = g;
+  cx.beginPath(); cx.moveTo(bp[0] - escala * .3, bp[1]); cx.lineTo(bp[0] - escala * 1.4, bp[1] - escala * 4); cx.lineTo(bp[0] + escala * 1.4, bp[1] - escala * 4); cx.lineTo(bp[0] + escala * .3, bp[1]); cx.fill();
+  // líneas del ramo
+  cx.lineWidth = 1.3; cx.lineJoin = "round";
+  for (const l of L) {
+    const local = lim((prog * 1.15 - l.t0) / .22); if (local <= 0) continue;
+    const n = Math.max(2, Math.ceil(l.p.length * local)); let zs = 0;
+    cx.beginPath();
+    for (let k = 0; k < n; k++) { const p = proy(l.p[k]); zs += p[2]; k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]) }
+    const prof = lim(.35 + (1 - (zs / n + 2) / 4) * .75, .25, 1);
+    let c = COL[l.k], a = prof;
+    if (l.f >= 0 && l.f === elegida) { c = [255, 235, 245]; a = 1; cx.lineWidth = 2 } else cx.lineWidth = 1.3;
+    if (l.f >= 0 && vistas.has(l.f) && l.f !== elegida) c = [255, 160, 205];
+    cx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`; cx.stroke();
+  }
+  // línea de escaneo mientras se construye
+  if (construyendo) { const y = cyp + escala * 2.3 - prog * escala * 4.6; cx.fillStyle = "rgba(92,225,230,.5)"; cx.fillRect(cxp - escala * 1.8, y, escala * 3.6, 1.5); cx.font = '12px "Share Tech Mono"'; cx.fillText(`${Math.round(prog * 100)}%`, cxp + escala * 1.85, y - 6) }
+  // marca sobre la flor elegida
+  if (elegida >= 0) { const p = proy(centros[elegida]), r = escala * .42 + Math.sin(ahora / 200) * 3; cx.strokeStyle = "rgba(255,122,182,.9)"; cx.lineWidth = 1; cx.beginPath(); cx.arc(p[0], p[1], r, 0, 6.29); cx.stroke(); cx.beginPath(); cx.moveTo(p[0] + r, p[1]); cx.lineTo(p[0] + r + 30, p[1] - 20); cx.stroke() }
+  requestAnimationFrame(cuadro);
+}
+function despierta() { if (!vivo && visible && !document.hidden) { vivo = true; requestAnimationFrame(cuadro) } }
+new IntersectionObserver(es => { visible = es[0].isIntersecting; despierta() }).observe(holo);
+document.addEventListener("visibilitychange", despierta);
+despierta();
+// ---- girar y escanear ----
+let arrastra = null, movido = 0;
+cv.addEventListener("pointerdown", e => { arrastra = e.clientX; movido = 0; cv.setPointerCapture(e.pointerId) });
+cv.addEventListener("pointermove", e => { if (arrastra === null) return; const d = e.clientX - arrastra; ry += d * .008; vry = d * .004; movido += Math.abs(d); arrastra = e.clientX });
+cv.addEventListener("pointerup", e => { const fue = movido; arrastra = null; if (fue < 6) escanea(e) });
+function escanea(e) {
+  if (prog < 1) return;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let mejor = -1, dm = escala * .55;
+  centros.forEach((c, i) => { const p = proy(c), d = Math.hypot(p[0] - x, p[1] - y); if (d < dm) { dm = d; mejor = i } });
+  if (mejor < 0) return;
+  elegida = mejor; vistas.add(mejor); const f = FLORES[mejor];
+  $("#pNum").textContent = `FLOR ${String(mejor + 1).padStart(2, "0")} · ESCANEADA`; $("#pNom").textContent = f.n; $("#pSig").textContent = f.s; $("#pMsj").textContent = f.m;
+  $("#panel").classList.add("ver"); holo.classList.add("escaneando"); $("#nEsc").textContent = vistas.size; Sfx.flor(mejor); Sfx.tic();
+  if (vistas.size >= 3) $("#verMsj").hidden = false;
+}
+$("#iniciar").addEventListener("click", () => {
+  Musica.iniciar("img/holograma.mp3", .55); $("#iniciar").hidden = true;
+  construyendo = true; inicio = performance.now(); prog = 0; $("#estado").textContent = "proyectando…"; Sfx.pop(); despierta();
+});
+$("#verMsj").addEventListener("click", () => $("#transmision").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }));
+let ancho = innerWidth;
+addEventListener("resize", () => { if (Math.abs(innerWidth - ancho) < 2) return; ancho = innerWidth; ajusta() });
+// ---- la transmisión ----
+const MSJ = "Valentina:\nno te pude regalar flores de verdad, así que te mandé unas que no se marchitan y que caben en tu celular.\nCada flor tiene un mensaje. Esta es la última: te quiero.";
+let escrito = false;
+new IntersectionObserver(async es => { if (!es[0].isIntersecting || escrito) return; escrito = true; const el = $("#msj");
+  for (let i = 0; i <= MSJ.length; i++) { el.textContent = MSJ.slice(0, i); if (i % 3 === 0) Sfx.tic(); await espera(quieto ? 0 : MSJ[i - 1] === "\n" ? 250 : 28) }
+  $("#firma").classList.add("ver"); Sfx.brillo();
+}, { threshold: .4 }).observe($("#caja"));
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const COLORES=[
  {k:"noche",n:"Noche",c:"#1E7FB8",p:289000,lugar:"lluvia",donde:"Para la noche",f:"Azul profundo para correr cuando ya prendieron las luces de la calle."},
  {k:"calle",n:"Calle",c:"#3A3A3A",p:309000,lugar:"techo",donde:"Para la ciudad",f:"Gris carbón que aguanta el polvo de todos los días sin verse sucia."}];
 const TALLAS=[36,37,38,39,40,41,42,43,44];
-const CREDITOS=`Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Lo separé en piezas y lo renderizé en Blender para esta página.`;
+const CREDITOS=`<a href="../licencias.html" target="_top">Licencias</a>`;
 $$("[data-creditos]").forEach(e=>e.innerHTML=CREDITOS);
 const aparece=()=>{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ob.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});$$(".aparece").forEach(el=>quieto?el.classList.add("ver"):ob.observe(el))};
 function video(el){const chico=innerWidth<760;const base=el.dataset.v;el.poster=`img/${base}-poster.webp`;if(quieto)return;

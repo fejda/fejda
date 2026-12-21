@@ -2,14 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>FEJDA, páginas web con movimiento</title>
-<meta name="description" content="Frank hace páginas web con movimiento para negocios y regalos: menús, tiendas de muestra y detalles virtuales. Pruébalas en computador y en celular.">
+<title>FEJDA, proyectos web con movimiento</title>
+<meta name="description" content="Proyectos web de FEJDA listos para comprar: menús, tiendas y detalles para regalar. Pruébalos en computador y en celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F2F3F7">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("fejda-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
+<link rel="icon" href="img/logo-fejda.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&family=Space+Grotesk:wght@500;700&family=Caveat:wght@600&display=swap">
 <style>
-:root{--fondo:#F2F3F7;--blanco:#FFFFFF;--tinta:#161827;--gris:#5B6074;--linea:#DCDFE8;--violeta:#5B45F0;--mandarina:#FF7A45;--verde:#13865A;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px);--radio:22px}
+:root{--fondo:#F2F3F7;--blanco:#FFFFFF;--tinta:#161827;--gris:#5B6074;--linea:#DCDFE8;--violeta:#5B45F0;--mandarina:#FF7A45;--verde:#13865A;--sobre:#FFFFFF;--barra:#F2F3F7E8;--suave:#E6E2FF;--gesto:#FFF0E8;--gesto-t:#9A3A10;--texto2:#30344A;--pasos:#161827;--pasos-t:#C9CCDA;--tag:#FFFFFFE6;--contacto:linear-gradient(120deg,#5B45F0,#6E52F5 50%,#D9531F);--logo-a:#161827;--logo-b:#FFFFFF;--logo-c:#FF7A45;color-scheme:light;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px);--radio:22px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
 body{background:var(--fondo);color:var(--tinta);font:400 clamp(16px,1.05vw,17.5px)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -17,19 +19,40 @@ img{display:block;max-width:100%}
 a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
-.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--tinta);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--tinta);color:var(--sobre);font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
 .boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.97)}
 .boton.claro{background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
-.boton.wa{background:var(--verde)}
+.boton.wa{background:var(--verde);color:#fff}
 .seccion{padding:clamp(70px,9vw,130px) var(--pad)}
 .cab{max-width:760px;margin-bottom:clamp(30px,4vw,56px)}
 .cab h2{font-size:clamp(34px,4.2vw,64px)}
 .cab p{color:var(--gris);margin-top:12px;font-size:clamp(17px,1.25vw,20px)}
 /* barra */
-#arriba{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:#F2F3F7E8;backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+#arriba{position:sticky;isolation:isolate;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:var(--barra);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 #arriba.linea{border-color:var(--linea)}
 .marca{font:700 22px/1 "Familjen Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-.marca i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--violeta),var(--mandarina),var(--violeta))}
+.marca{letter-spacing:.05em}.marca svg{width:34px;height:34px;flex:none;overflow:visible}
+.logo .estrella{display:none}
+body{transition:background-color .5s var(--ease),color .5s var(--ease)}
+[data-tema="oscuro"]{--fondo:#0E0F16;--blanco:#181A25;--tinta:#EEF0F8;--gris:#A3A8BD;--linea:#2B2E40;--violeta:#A091FF;--mandarina:#FF8F5E;--sobre:#0E0F16;--barra:#0E0F16E6;--suave:#2A2550;--gesto:#3A2519;--gesto-t:#FFB894;--texto2:#C7CBDA;--pasos:#1F2232;--pasos-t:#A3A8BD;--tag:#0E0F16D9;--contacto:linear-gradient(120deg,#3B2CB8,#5B45F0 55%,#B8441A);--logo-a:#A091FF;--logo-b:#0E0F16;--logo-c:#FF8F5E;color-scheme:dark}
+[data-tema="navidad"]{--fondo:#0D2A20;--blanco:#143A2D;--tinta:#FFF6E8;--gris:#BFD3C6;--linea:#24503F;--violeta:#FF6B5E;--mandarina:#F2C14E;--verde:#1F9D63;--sobre:#0D2A20;--barra:#0D2A20E6;--suave:#4A1E1F;--gesto:#4A1E1F;--gesto-t:#FFD6CF;--texto2:#E3EDE6;--pasos:#5C1A1F;--pasos-t:#F3D9D6;--tag:#0D2A20D9;--contacto:linear-gradient(120deg,#9E1B2B,#C8302F 50%,#1F7A4F);--logo-a:#C8302F;--logo-b:#FFF6E8;--logo-c:#F2C14E;color-scheme:dark}
+[data-tema="navidad"] .logo .estrella{display:block}
+[data-tema="navidad"] #arriba::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle,#F2C14E 0 2.5px,transparent 3px) 0 0/40px 8px repeat-x,radial-gradient(circle,#FF6B5E 0 2.5px,transparent 3px) 20px 0/40px 8px repeat-x;animation:luces 1.6s steps(2) infinite;pointer-events:none}
+@keyframes luces{50%{filter:hue-rotate(110deg) brightness(1.2)}}
+.temas{display:inline-flex;padding:3px;border-radius:12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea)}
+.temas button{width:36px;height:34px;border:0;border-radius:9px;background:none;display:grid;place-items:center;color:var(--gris);transition:background .25s,color .25s}
+.temas button svg{width:18px;height:18px}
+.temas button[aria-pressed="true"]{background:var(--tinta);color:var(--sobre)}
+#nieve{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
+[data-tema="navidad"] #nieve{display:block}
+.villancicos{position:fixed;left:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:18px;background:#5C1A1F;color:#FFF6E8;box-shadow:0 12px 30px -12px #000b}
+.villancicos[hidden]{display:none}
+.villancicos button{width:44px;height:44px;border-radius:13px;border:0;background:#C8302F;color:#fff;display:grid;place-items:center;flex:none}
+.villancicos button.sig{background:transparent;width:38px}
+.villancicos svg{width:18px;height:18px}
+.villancicos small{display:block;font-size:12px;opacity:.8;line-height:1.2}
+.villancicos b{display:block;font:700 15px/1.2 "Familjen Grotesk",sans-serif;max-width:12.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.licencias-link{color:var(--gris)}
 #arriba nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,26px);font-weight:700;font-size:15px}
 #arriba nav a:not(.boton){text-decoration:none;color:var(--gris)}#arriba nav a:not(.boton):hover{color:var(--tinta)}
 #arriba .boton{min-height:40px;padding:0 14px}
@@ -39,7 +62,7 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 #inicio .bajada{color:var(--gris);font-size:clamp(18px,1.35vw,21px);margin:18px 0 22px;max-width:30em}
 .checks{list-style:none;display:grid;gap:10px;margin-bottom:28px}
 .checks li{display:flex;gap:12px;align-items:start}
-.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#E6E2FF;color:var(--violeta);font-weight:700;font-size:14px;margin-top:1px}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--suave);color:var(--violeta);font-weight:700;font-size:14px;margin-top:1px}
 .acciones{display:flex;gap:10px;flex-wrap:wrap}
 .probador{background:var(--blanco);border-radius:28px;padding:16px;box-shadow:0 30px 80px -40px #161827AA,0 0 0 1px var(--linea)}
 .prob-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -63,7 +86,7 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .modelitos button i{width:28px;height:28px;border-radius:8px;background:var(--c)}
 .modelitos button[aria-pressed="true"]{border-color:var(--tinta);background:var(--fondo)}
 .como-uso{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:var(--gris)}
-.gesto{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#FFF0E8;color:#9A3A10;font-weight:700}
+.gesto{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--gesto);color:var(--gesto-t);font-weight:700}
 .prob-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .prob-pie a,.prob-pie button{font-weight:700;font-size:14px}
 /* modelos */
@@ -71,8 +94,8 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .filtros button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
 .filtros button span{color:var(--gris);font-weight:400;margin-left:4px}
-.filtros button[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.filtros button[aria-pressed="true"] span{color:#fff9}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--sobre);border-color:var(--tinta)}
+.filtros button[aria-pressed="true"] span{color:var(--sobre);opacity:.65}
 .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(14px,2vw,24px)}
 .ficha{display:flex;flex-direction:column;border-radius:var(--radio);background:var(--fondo);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
 .ficha:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px #16182799}
@@ -80,24 +103,24 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .ficha .vis{position:relative;aspect-ratio:16/10;background:var(--c);display:grid;place-items:center;overflow:hidden}
 .ficha .vis img{width:var(--w);max-height:82%;object-fit:contain;transition:transform .6s var(--ease)}
 .ficha:hover .vis img{transform:scale(1.05) rotate(-2deg)}
-.ficha .tag{position:absolute;left:12px;top:12px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px;background:#ffffffE6;color:var(--tinta)}
+.ficha .tag{position:absolute;left:12px;top:12px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--tag);color:var(--tinta)}
 .ficha .cuerpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .ficha h3{font-size:26px}
 .ficha .tipo{color:var(--gris);font-weight:700;font-size:14px;margin-top:-6px}
 .ficha dl{display:grid;gap:8px;font-size:15px}
 .ficha dt{font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--violeta)}
-.ficha dd{color:#30344A}
+.ficha dd{color:var(--texto2)}
 .pasitos{display:flex;flex-wrap:wrap;gap:6px}
 .pasitos span{font-size:13.5px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--blanco);border:1px solid var(--linea)}
-.ficha .acc{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.ficha .acc .boton{min-height:42px;font-size:14.5px;flex:1}
+.ficha .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.ficha .acc .boton{min-height:42px;font-size:14.5px;flex:1 1 auto;padding:0 14px}
 /* mezclador de estilos */
 #estilos .mezcla{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,3vw,48px);align-items:start}
 .controles{display:grid;gap:22px;position:sticky;top:90px}
 .grupo-c b{display:block;font:700 15px/1 "Familjen Grotesk",sans-serif;margin-bottom:10px}
 .opciones{display:flex;flex-wrap:wrap;gap:8px}
 .opciones button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;transition:all .2s}
-.opciones button[aria-pressed="true"]{border-color:var(--violeta);background:#ECE9FF;color:var(--violeta)}
+.opciones button[aria-pressed="true"]{border-color:var(--violeta);background:var(--suave);color:var(--violeta)}
 .pedir{margin-top:6px}
 .lienzo{--a:#B5642B;--b:#F6EBDD;--t:#2B1A12;--f:"Young Serif",serif;border-radius:24px;overflow:hidden;background:var(--b);color:var(--t);box-shadow:0 30px 70px -40px #161827AA,0 0 0 1px var(--linea);transition:background .6s var(--ease),color .6s var(--ease)}
 .l-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-weight:700;font-size:14px}
@@ -109,6 +132,7 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .l-hero .l-btn{display:inline-block;padding:12px 18px;border-radius:var(--r,99px);background:var(--a);color:var(--b);font-weight:700;font-size:14.5px;transition:background .6s,border-radius .4s}
 .l-img{aspect-ratio:1;border-radius:var(--fr,50%);background:color-mix(in srgb,var(--a) 22%,var(--b));display:grid;place-items:center;overflow:hidden;transition:border-radius .5s var(--ease),background .6s}
 .l-img img{width:78%;transition:transform .6s var(--ease)}
+.l-img img[src*="encino/"]{width:100%;height:100%;object-fit:cover}
 .lienzo.animado .l-img img{animation:flota 3s ease-in-out infinite alternate}
 @keyframes flota{to{transform:translateY(-10px) rotate(3deg)}}
 .l-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 22px}
@@ -120,12 +144,12 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .incluye div{background:var(--blanco);border-radius:18px;padding:20px;box-shadow:0 0 0 1px var(--linea)}
 .incluye b{display:block;font:700 19px/1.15 "Familjen Grotesk",sans-serif;margin-bottom:6px}
 .incluye p{color:var(--gris);font-size:15px}
-.incluye i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#E6E2FF;color:var(--violeta);font-style:normal;font-size:20px;margin-bottom:14px}
-.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:p;margin-top:clamp(40px,5vw,70px)}
-.pasos li{counter-increment:p;position:relative;padding:20px;border-radius:18px;background:var(--tinta);color:#fff}
+.incluye i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--suave);color:var(--violeta);font-style:normal;font-size:20px;margin-bottom:14px}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:20px;border-radius:18px;background:var(--pasos);color:#fff}
 .pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mandarina);color:var(--tinta);font-weight:700;margin-bottom:14px}
 .pasos b{display:block;font:700 19px/1.15 "Familjen Grotesk",sans-serif;margin-bottom:4px}
-.pasos p{color:#C9CCDA;font-size:15px}
+.pasos p{color:var(--pasos-t);font-size:15px}
 /* preguntas */
 .preguntas{max-width:860px}
 .preguntas details{border-bottom:1px solid var(--linea);padding:18px 0}
@@ -134,10 +158,10 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .preguntas details[open] summary::after{transform:rotate(45deg)}
 .preguntas p{color:var(--gris);margin-top:10px;max-width:46em}
 /* contacto */
-#contacto{margin:0 var(--pad) clamp(40px,5vw,70px);border-radius:clamp(26px,4vw,48px);background:linear-gradient(120deg,var(--violeta),#6E52F5 50%,#D9531F);color:#fff;padding:clamp(56px,8vw,110px) clamp(24px,5vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:end}
+#contacto{margin:0 var(--pad) clamp(40px,5vw,70px);border-radius:clamp(26px,4vw,48px);background:var(--contacto);color:#fff;padding:clamp(56px,8vw,110px) clamp(24px,5vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:end}
 #contacto h2{font-size:clamp(40px,5.6vw,92px)}
 #contacto p{font-size:clamp(17px,1.3vw,20px);margin-bottom:20px;max-width:26em}
-#contacto .boton{background:#fff;color:var(--tinta)}
+#contacto .boton{background:#fff;color:#161827}
 footer{padding:0 var(--pad) 44px;color:var(--gris);font-size:14px}
 footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);font-weight:700}footer details p{margin-top:8px;max-width:70em}
 .globo{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;height:56px;border-radius:99px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px #0008;transition:transform .25s var(--ease)}
@@ -158,46 +182,47 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
   #contacto{grid-template-columns:1fr}
   #arriba nav a:not(.boton){display:none}
 }
-@media(max-width:560px){.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
+@media(max-width:560px){.villancicos b,.villancicos small{display:none}.villancicos{padding:5px}.temas button{width:32px}.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header id="arriba"><a class="marca" href="#inicio"><i aria-hidden="true"></i>FEJDA</a><nav><a href="#probar">Probar</a><a href="#modelos">Modelos</a><a href="#estilos">Estilos</a><a href="#como">Cómo trabajo</a><a class="boton wa" data-wa href="#contacto">WhatsApp</a></nav></header>
+<header id="arriba"><a class="marca" href="#inicio" aria-label="FEJDA, inicio"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="13" fill="var(--logo-a)"/><path d="M7 15.5h4M5 22h6M7 28.5h4" stroke="var(--logo-c)" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="M17 32V12.5h15M17 22h10" stroke="var(--logo-b)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32.6" cy="22" r="3.3" fill="var(--logo-c)"/><path class="estrella" d="M39 -2l1.6 3.4 3.7.5-2.7 2.6.7 3.7L39 6.4 35.7 8.2l.7-3.7-2.7-2.6 3.7-.5z" fill="#F2C14E"/></svg>FEJDA</a><nav><a href="#modelos">Proyectos</a><a href="#probar">Probar</a><a href="#estilos">Estilos</a><a href="#como">Comprar</a><div class="temas" id="temas" role="group" aria-label="Tema de la página"><button data-tema="claro" aria-pressed="true" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button data-tema="navidad" aria-pressed="false" aria-label="Tema de Navidad, con música" title="Navidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l1 2.2 2.3.3-1.7 1.6.4 2.3L12 7.8l-2 1.1.4-2.3L8.7 5l2.3-.3z"/><path d="M12 9.5 7 15h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></button></div><a class="boton wa" data-wa href="#contacto">WhatsApp</a></nav></header>
+<canvas id="nieve" aria-hidden="true"></canvas>
 <main>
 <section id="inicio">
   <div>
-    <h1>Páginas web que se mueven, hechas para tu negocio</h1>
-    <p class="bajada">Menús, tiendas y detalles para regalar. Cada modelo se mueve distinto y aquí mismo lo pruebas en computador y en celular.</p>
-    <ul class="checks"><li>Se ven bien en celular y en computador.</li><li>Las animaciones son livianas, para que carguen rápido.</li><li>Tus clientes te escriben directo por WhatsApp.</li></ul>
-    <div class="acciones"><a class="boton" href="#modelos">Ver los 13 modelos</a><a class="boton claro" data-wa href="#">Escribir por WhatsApp</a></div>
+    <h1>Proyectos web que se mueven, listos para comprar</h1>
+    <p class="bajada">Menús, tiendas y detalles para regalar. Cada proyecto se mueve distinto y aquí mismo lo pruebas en computador y en celular antes de pedirlo.</p>
+    <ul class="checks"><li>Funcionan en celular y en computador.</li><li>Las animaciones son livianas y cargan rápido.</li><li>Los pruebas completos antes de comprarlos.</li></ul>
+    <div class="acciones"><a class="boton" href="#modelos" id="verTodos">Ver los proyectos</a><a class="boton claro" data-wa href="#">Preguntar por WhatsApp</a></div>
   </div>
-  <div class="probador" id="probar" aria-label="Probador de modelos">
+  <div class="probador" id="probar" aria-label="Probador de proyectos">
     <div class="prob-top"><b id="probNombre">Probador</b>
       <div class="selector" id="disp" role="group" aria-label="Ver como"><span class="pild" id="pild" aria-hidden="true"></span><button data-d="pc" aria-pressed="true">Computador</button><button data-d="cel" aria-pressed="false">Celular</button></div></div>
     <div class="pantalla pc" id="pantalla"><div class="poster" id="poster"><img id="posterImg" src="img/taza.webp" alt=""></div><iframe id="marco" title="Vista del modelo" loading="lazy" tabindex="-1"></iframe><span class="carga" id="carga">Cargando…</span></div>
     <div class="como-uso" id="comoUso"></div>
-    <div class="modelitos" id="modelitos" role="group" aria-label="Elegir modelo"></div>
-    <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el modelo aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
+    <div class="modelitos" id="modelitos" role="group" aria-label="Elegir proyecto"></div>
+    <div class="prob-pie"><span style="color:var(--gris);font-size:14px">Prueba el proyecto aquí mismo: baja, toca y arrastra.</span><button class="boton claro" id="grande" style="min-height:40px">Pantalla completa</button></div>
   </div>
 </section>
 
 <section class="seccion" id="modelos">
-  <div class="cab"><h2>Ocho modelos, cada uno con su forma de moverse</h2><p>Mira qué hace cada uno, cómo se usa y para qué tipo de negocio sirve. Los nombres y precios son de ejemplo.</p></div>
+  <div class="cab"><h2 id="titProyectos">Proyectos listos para probar</h2><p>Mira qué hace cada uno, cómo se usa y para quién es. Si te gusta uno, toca «Lo quiero» y me escribes con su nombre.</p></div>
   <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
   <div class="fichas" id="fichas"></div>
 </section>
 
 <section class="seccion" id="estilos">
-  <div class="cab"><h2>Mezcla un estilo y mira cómo cambia</h2><p>Escoge el tipo de negocio, los colores y el movimiento. La vista de la derecha cambia al instante. Si te gusta, me lo pides tal cual por WhatsApp.</p></div>
+  <div class="cab"><h2>Mezcla un estilo y mira cómo cambia</h2><p>Escoge el tipo de proyecto, los colores y el movimiento. La vista de la derecha cambia al instante.</p></div>
   <div class="mezcla">
     <div class="controles">
-      <div class="grupo-c"><b>Tu negocio</b><div class="opciones" data-k="neg"></div></div>
+      <div class="grupo-c"><b>Tipo de proyecto</b><div class="opciones" data-k="neg"></div></div>
       <div class="grupo-c"><b>Colores</b><div class="opciones" data-k="col"></div></div>
       <div class="grupo-c"><b>Letra</b><div class="opciones" data-k="let"></div></div>
       <div class="grupo-c"><b>Formas</b><div class="opciones" data-k="for"></div></div>
       <div class="grupo-c"><b>Movimiento</b><div class="opciones" data-k="mov"></div></div>
-      <a class="boton wa pedir" id="pedir" href="#" target="_blank" rel="noopener">Pedir este estilo por WhatsApp</a>
+      <a class="boton wa pedir" id="pedir" href="#" target="_blank" rel="noopener">Preguntar por este estilo</a>
     </div>
     <div>
       <div class="lienzo" id="lienzo" aria-live="polite">
@@ -205,52 +230,49 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
         <div class="l-hero"><div><h3 id="lTit">Café de montaña</h3><p id="lTxt">Tostado en casa y servido sin afán.</p><span class="l-btn" id="lBtn">Ver la carta</span></div><div class="l-img"><img id="lImg" src="img/taza.webp" alt=""></div></div>
         <div class="l-items" id="lItems"></div>
       </div>
-      <p class="nota-l">Es una vista rápida para elegir. La página de verdad lleva tus fotos, tus textos y su propio movimiento.</p>
+      <p class="nota-l">Es una vista rápida de cómo cambia un proyecto con otros colores, letras y formas.</p>
     </div>
   </div>
 </section>
 
 <section class="seccion" id="como">
-  <div class="cab"><h2>Qué trae tu página</h2><p>Lo mismo que ves en los modelos, con tu marca.</p></div>
-  <div class="incluye">
+  <div class="cab"><h2>Cómo comprar un proyecto</h2><p>Tres pasos, todo por WhatsApp.</p></div>
+  <ol class="pasos">
+    <li><b>Pruébalo aquí</b><p>Ábrelo en el probador, en computador y en celular, y mira cómo se mueve.</p></li>
+    <li><b>Escríbeme</b><p>Toca «Lo quiero» en el proyecto o escríbeme por WhatsApp con su nombre.</p></li>
+    <li><b>Acordamos los detalles</b><p>Te cuento qué incluye y cómo te lo entrego.</p></li>
+  </ol>
+  <div class="incluye" style="margin-top:clamp(28px,4vw,48px)">
     <div><i aria-hidden="true">▢</i><b>Celular y computador</b><p>Cada parte se acomoda al tamaño de la pantalla, sin cortes.</p></div>
     <div><i aria-hidden="true">↯</i><b>Movimiento liviano</b><p>Animaciones que no traban equipos sencillos ni celulares.</p></div>
-    <div><i aria-hidden="true">✆</i><b>Botón de WhatsApp</b><p>Tus clientes te escriben con un toque, con el mensaje listo.</p></div>
-    <div><i aria-hidden="true">◐</i><b>Tus fotos o fotos libres</b><p>Uso tus fotos o fotos con licencia libre, con su crédito.</p></div>
-    <div><i aria-hidden="true">↗</i><b>Un enlace para compartir</b><p>La pasas por WhatsApp, redes o un código QR.</p></div>
+    <div><i aria-hidden="true">↗</i><b>Un enlace para compartir</b><p>Se comparte por WhatsApp, redes o un código QR.</p></div>
   </div>
-  <ol class="pasos">
-    <li><b>Me escribes</b><p>Por WhatsApp me cuentas qué vendes y a quién le quieres llegar.</p></li>
-    <li><b>Eliges un modelo</b><p>Uno de los trece o una mezcla de estilos.</p></li>
-    <li><b>La adapto</b><p>Pongo tu marca, tus fotos, tus productos y tus precios.</p></li>
-    <li><b>Queda lista</b><p>La revisas en tu celular y la compartes con un enlace.</p></li>
-  </ol>
 </section>
 
 <section class="seccion" id="preguntas" style="padding-top:0">
   <div class="cab"><h2>Preguntas</h2></div>
   <div class="preguntas">
-    <details><summary>¿Los negocios de los modelos son reales?</summary><p>No. Niebla, Encino, Trote, Ocaso y los detalles son ejemplos para mostrar lo que se puede hacer. Las marcas, los nombres y los precios son de muestra.</p></details>
-    <details><summary>¿Puedo poner mis propias fotos?</summary><p>Sí. Lo mejor son tus fotos. Si no tienes, uso fotos con licencia libre y pongo su crédito al pie.</p></details>
-    <details><summary>¿Se ve bien en celular?</summary><p>Sí. Prueba cualquier modelo arriba con el botón Celular: así se ve en un teléfono.</p></details>
-    <details><summary>¿Cómo empiezo?</summary><p>Escríbeme por WhatsApp con el nombre de tu negocio y el modelo o el estilo que te gustó.</p></details>
+    <details><summary>¿Los negocios de los proyectos son reales?</summary><p>No. Niebla, Encino, Trote, Ocaso y los detalles son ejemplos para mostrar cómo funciona cada proyecto. Las marcas, los nombres y los precios son de muestra.</p></details>
+    <details><summary>¿Se ve bien en celular?</summary><p>Sí. Prueba cualquier proyecto arriba con el botón Celular: así se ve en un teléfono.</p></details>
+    <details><summary>¿Cómo compro un proyecto?</summary><p>Toca «Lo quiero» en el proyecto que te gustó, o escríbeme por WhatsApp con su nombre.</p></details>
   </div>
 </section>
 
 <section id="contacto">
-  <h2>¿Hacemos la de tu negocio?</h2>
-  <div><p>Cuéntame qué vendes y cuál modelo te gustó. Te respondo por WhatsApp.</p><a class="boton" data-wa href="#">Escribir por WhatsApp</a></div>
+  <h2>¿Te gustó un proyecto?</h2>
+  <div><p>Escríbeme con su nombre y te respondo por WhatsApp.</p><a class="boton" data-wa href="#">Escribir por WhatsApp</a></div>
 </section>
 </main>
-<footer><p>Página de muestra: las marcas, los nombres, las medidas y los precios de los modelos son de ejemplo.</p><details><summary>Créditos</summary><p>Modelo 3D «Materials Variants Shoe» de Shopify, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Taza y granos: escena propia hecha en Blender. Pizza: Izzo1993, Wikimedia Commons, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada. Horno y fuego: fotos CC0 de Wikimedia Commons. Gafas de sol: modelo 3D «Sunglasses Khronos» de Darmstadt Graphics Group, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, renderizado en Blender. Palmeras: Stuart Guest-Smith, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>. La imagen de nn-tienda es una captura de su pantalla de ingreso. Los créditos completos están al pie de cada modelo.</p></details></footer>
-<a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>¿Quieres una?</b></a>
+<footer><p>Los nombres, las marcas y los precios dentro de los proyectos son de ejemplo. · <a class="licencias-link" href="licencias.html">Licencias</a></p></footer>
+<div class="villancicos" id="villancicos" hidden><button id="vPlay" aria-label="Poner la música navideña"></button><div><small>Música navideña</small><b id="vNombre">Navidad, Navidad</b></div><button class="sig" id="vSig" aria-label="Siguiente canción"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9-7zM15 5h3v14h-3z"/></svg></button></div>
+<a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>Escríbeme</b></a>
 <div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir en otra pestaña</a><button class="boton" id="vcerrar" type="button" style="background:#fff;color:var(--tinta)">Cerrar</button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
 <script>
 {
 const WHATSAPP="573217811219";
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi tus páginas de ejemplo y quiero una para mi negocio.");a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola, vi tus proyectos en FEJDA y me interesa uno.");a.target="_blank";a.rel="noopener"});
 addEventListener("scroll",()=>$("arriba").classList.toggle("linea",scrollY>10),{passive:true});
 const GRUPOS={menu:["Menú","Menús"],muestra:["Tienda de muestra","Tiendas"],amor:["Detalle de amor","Detalles de amor"],cumple:["Detalle de cumpleaños","Cumpleaños"],detalle:["Detalle virtual","Detalles"],funcional:["Página funcional","Funcionales"]};
 const MODELOS=[
@@ -265,6 +287,8 @@ const MODELOS=[
  {g:"cumple",k:"cumple-regalo",nombre:"Abre tu regalo",tipo:"Regalo con globos",hace:"Una caja de regalo salta hasta que la abres. Sale una foto, explota el confeti y después hay 8 globos para reventar, cada uno con una foto o un mensaje.",uso:["☝ Abre el regalo","☝ Revienta los globos"],ideal:"Cumpleaños, invitaciones a fiestas.",foto:"img/cumple-regalo.webp",c:"#CFEFFF",w:"44%"},
  {g:"cumple",k:"cumple-tarjeta",nombre:"La tarjeta que se abre",tipo:"Tarjeta con muro de deseos",hace:"Una tarjeta se abre como un libro y se levanta un pastel de papel. Después caen notas de los amigos y una cabina de fotos dispara cuatro fotos con flash.",uso:["☝ Abre la tarjeta","↓ Baja"],ideal:"Cumpleaños de grupo, despedidas.",foto:"img/cumple-tarjeta.webp",c:"#0E5E5A",w:"90%"},
  {g:"detalle",k:"ramo-codigo",nombre:"ramo.py",tipo:"Ramo que se programa",hace:"Parece una pantalla de código: cada línea que se escribe hace crecer una parte del ramo, y al final la flor toma color. Si tocas el ramo, le cae una lluvia de letras para regarlo.",uso:["☝ Toca ejecutar","☝ Toca el ramo para regarlo"],ideal:"Detalles para alguien que programa, aniversarios, sorpresas.",foto:"img/ramo-codigo.webp",c:"#0B100D",w:"40%"},
+ {g:"detalle",k:"ramo-holograma",nombre:"Ramo holograma",tipo:"Ramo de luz en 3D",hace:"Un escaneo dibuja el ramo con líneas de luz. Lo giras arrastrándolo y cada flor que tocas muestra qué significa y un mensaje. Con tres flores llega la transmisión final.",uso:["☝ Toca proyectar","↔ Arrastra para girar","☝ Toca una flor"],ideal:"Detalles para alguien a quien le gusta la tecnología, aniversarios.",foto:"img/ramo-holograma.webp",c:"#03060B",w:"52%"},
+ {g:"detalle",k:"ramo-8bits",nombre:"Ramo 8 bits",tipo:"Juego retro de regar",hace:"Una consola de bolsillo: riegas la maceta cinco veces, la planta crece hasta ser un ramo y al final sale «¡Nivel completado!» con el mensaje en una caja de texto.",uso:["☝ Toca START","☝ Toca REGAR 5 veces"],ideal:"Detalles para alguien que juega, sorpresas, reconciliaciones.",foto:"img/ramo-8bits.webp",c:"#2B1B3D",w:"62%"},
  {g:"detalle",k:"ramo",nombre:"Un ramo",tipo:"Ramo de flores en 3D",hace:"Una mariposa arma el ramo punto por punto; luego el ramo gira y lo mueves con el dedo.",uso:["☝ Toca para empezar","↔ Arrastra el ramo"],ideal:"Detalles, disculpas, día de la madre.",foto:"img/ramo.webp",c:"#0F2219",w:"48%"},
  {g:"funcional",k:"nn",nombre:"nn-tienda",tipo:"Sistema de tienda",hace:"Una tienda que funciona: inventario, ventas y cierre de caja, con usuarios de prueba para entrar.",uso:["☝ Entra con un usuario de prueba"],ideal:"Tiendas de barrio, misceláneas.",foto:"img/nn-tienda.webp",c:"#123A30",w:"86%",url:"https://nn-tienda-beta.vercel.app"}];
 // ---------- probador ----------
@@ -290,14 +314,14 @@ $("grande").onclick=()=>{const m=MODELOS[actual];if(m.url){window.open(m.url,"_b
 // ---------- fichas ----------
 $("fichas").innerHTML=MODELOS.map((m,i)=>`<article class="ficha" data-g="${m.g}"><div class="vis" style="--c:${m.c};--w:${m.w}"><span class="tag">${GRUPOS[m.g][0]}</span><img src="${m.foto}" alt="" loading="lazy" decoding="async"></div>
 <div class="cuerpo"><h3>${m.nombre}</h3><p class="tipo">${m.tipo}</p><dl><div><dt>QUÉ HACE</dt><dd>${m.hace}</dd></div><div><dt>CÓMO SE USA</dt><dd class="pasitos">${m.uso.map(u=>`<span>${u}</span>`).join("")}</dd></div><div><dt>IDEAL PARA</dt><dd>${m.ideal}</dd></div></dl>
-<div class="acc">${m.url?`<a class="boton" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a>`:`<button class="boton" data-probar="${i}">Probar arriba</button><a class="boton claro" href="${m.k}/index.html">Abrir</a>`}</div></div></article>`).join("");
+<div class="acc">${m.url?`<a class="boton claro" href="${m.url}" target="_blank" rel="noopener">Abrir la tienda</a><a class="boton wa" href="${wa(`Hola, me interesa el proyecto ${m.nombre} de FEJDA.`)}" target="_blank" rel="noopener">Lo quiero</a>`:`<button class="boton claro" data-probar="${i}">Probar</button><a class="boton claro" href="${m.k}/index.html">Abrir</a><a class="boton wa" href="${wa(`Hola, me interesa el proyecto ${m.nombre} de FEJDA.`)}" target="_blank" rel="noopener">Lo quiero</a>`}</div></div></article>`).join("");
 $("fichas").addEventListener("click",e=>{const b=e.target.closest("[data-probar]");if(!b)return;prueba(+b.dataset.probar);$("probar").scrollIntoView({behavior:quieto?"auto":"smooth",block:"center"})});
 const fichas=[...document.querySelectorAll(".ficha")];
 $("filtros").innerHTML=[["todos","Todos",MODELOS.length],...Object.entries(GRUPOS).map(([g,[_,pl]])=>[g,pl,MODELOS.filter(m=>m.g===g).length])].map(([g,t,n],i)=>`<button data-g="${g}" aria-pressed="${i===0}">${t}<span>${n}</span></button>`).join("");
 $("filtros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;document.querySelectorAll("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));fichas.forEach(f=>f.hidden=g!=="todos"&&f.dataset.g!==g)});
 // ---------- mezclador de estilos ----------
 const NEG={cafe:["Café","Niebla","Café de montaña","Tostado en casa y servido sin afán.","Ver la carta","img/taza.webp",[["Tinto","$4.500"],["Capuchino","$8.900"],["Pandebono","$4.000"]]],
- rest:["Restaurante","Encino","Cocina de leña","Masa madre y verduras al rescoldo.","Pedir por WhatsApp","img/pizza.webp",[["Margarita","$34.000"],["Pasta","$38.000"],["Postre","$18.000"]]],
+ rest:["Restaurante","Encino","Cocina de leña","Masa madre y verduras al rescoldo.","Pedir por WhatsApp","encino/img/margarita-s.webp",[["Margarita","$34.000"],["Pasta","$38.000"],["Postre","$18.000"]]],
  tienda:["Tienda","Trote","Zapatillas para correr","Livianas, frescas y en tres colores.","Comprar","img/zapatilla.webp",[["Arena","$289.000"],["Noche","$289.000"],["Calle","$309.000"]]],
  regalo:["Regalo","Para ti","Una carta para Sofía","Un año juntos, contado en una página.","Abrir la carta","img/sobre.webp",[["Te quiero","♥"],["Gracias","♥"],["Siempre","♥"]]]};
 const COL={calido:["Cálido","#B5642B","#F6EBDD","#2B1A12"],noche:["Nocturno","#FFB38A","#171A2E","#F4F1FA"],fresco:["Fresco","#1E9E78","#E8F6F0","#10302A"],vivo:["Vivo","#5B45F0","#FFE27A","#1B1430"]};
@@ -314,8 +338,40 @@ function pinta(){const n=NEG[sel.neg],c=COL[sel.col],f=FOR[sel.for];
   $("lLogo").textContent=n[1];$("lTit").textContent=n[2];$("lTxt").textContent=n[3];$("lBtn").textContent=n[4];$("lNav").textContent=n[4];$("lImg").src=n[5];
   $("lItems").innerHTML=n[6].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
   if(!quieto)L.animate([{transform:"scale(.985)",opacity:.85},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
-  $("pedir").href=wa(`Hola, quiero una página para mi ${n[0].toLowerCase()} con este estilo: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
+  $("pedir").href=wa(`Hola, vi en FEJDA un proyecto de ${n[0].toLowerCase()} con este estilo y me interesa: colores ${c[0].toLowerCase()}, letra ${LET[sel.let][0].toLowerCase()}, formas ${f[0].toLowerCase()} y movimiento ${MOV[sel.mov][0].toLowerCase()}.`)}
 pinta();
+// ---------- temas: claro, oscuro y Navidad ----------
+$("verTodos").textContent=`Ver los ${MODELOS.length} proyectos`;
+const raiz=document.documentElement,metaColor=document.querySelector('meta[name="theme-color"]');
+const COLOR_BARRA={claro:"#F2F3F7",oscuro:"#0E0F16",navidad:"#0D2A20"};
+function ponTema(t,guardar){raiz.dataset.tema=t;metaColor.content=COLOR_BARRA[t];
+  document.querySelectorAll("#temas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tema===t));
+  if(guardar)try{localStorage.setItem("fejda-tema",t)}catch(e){}
+  $("villancicos").hidden=t!=="navidad";if(t==="navidad")nieve.inicia();else{nieve.para();musica.pausa()}}
+$("temas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tema;
+  if(!quieto&&document.startViewTransition&&t!==raiz.dataset.tema)document.startViewTransition(()=>ponTema(t,true));else ponTema(t,true);
+  if(t==="navidad")musica.toca()});
+// nieve: copos livianos en un lienzo; se detiene si la pestaña no se ve o si no es Navidad
+const nieve=(()=>{const c=$("nieve"),g=c.getContext("2d");let copos=[],vivo=false,activa=false,W=0,H=0,ult=0;
+  function mide(){W=c.width=innerWidth;H=c.height=innerHeight;const n=innerWidth<700?38:70;copos=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:18+Math.random()*34,f:Math.random()*6}))}
+  function cuadro(t){if(!activa||document.hidden){vivo=false;return}const dt=Math.min(.05,(t-(ult||t))/1000);ult=t;g.clearRect(0,0,W,H);g.fillStyle="#fff";
+    for(const p of copos){p.y+=p.v*dt;p.x+=Math.sin(t/1400+p.f)*p.r*.25;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}g.globalAlpha=.35+p.r/5;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill()}
+    requestAnimationFrame(cuadro)}
+  function despierta(){if(activa&&!vivo&&!document.hidden){vivo=true;ult=0;requestAnimationFrame(cuadro)}}
+  addEventListener("resize",()=>{if(activa)mide()});document.addEventListener("visibilitychange",despierta);
+  return{inicia(){if(quieto)return;activa=true;mide();despierta()},para(){activa=false;g.clearRect(0,0,W,H)}}})();
+// música navideña: cinco villancicos de dominio público, uno tras otro
+const musica=(()=>{const L=[["Navidad, Navidad","navidad-1-navidad-navidad"],["Les deseamos una feliz Navidad","navidad-2-feliz-navidad"],["Fa la la","navidad-3-fa-la-la"],["Noche de paz","navidad-4-noche-de-paz"],["Ángeles cantando","navidad-5-angeles-cantando"]];
+  const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>';
+  let i=0,a=null;const bt=$("vPlay");
+  function marca(){const on=a&&!a.paused;bt.innerHTML=on?PAUSA:PLAY;bt.setAttribute("aria-label",on?"Pausar la música navideña":"Poner la música navideña");$("vNombre").textContent=L[i][0]}
+  function carga(){if(!a){a=new Audio();a.preload="none";a.volume=.55;a.addEventListener("ended",()=>{i=(i+1)%L.length;carga();toca()});a.addEventListener("play",marca);a.addEventListener("pause",marca)}a.src=`img/navidad/${L[i][1]}.mp3`}
+  function toca(){if(!a)carga();a.play().catch(()=>{});marca()}
+  bt.onclick=()=>{if(a&&!a.paused)a.pause();else toca()};
+  $("vSig").onclick=()=>{i=(i+1)%L.length;carga();toca()};
+  marca();
+  return{toca,pausa(){if(a)a.pause()}}})();
+ponTema(raiz.dataset.tema||"claro",false);
 // ---------- vista en grande ----------
 const V=$("vista"),VF=$("vmarco");
 function abre(i){const m=MODELOS[i];$("vtitulo").textContent=`${m.nombre}, ${m.tipo.toLowerCase()}`;$("vsola").href=`${m.k}/index.html`;V.hidden=false;document.body.style.overflow="hidden";VF.src=`${m.k}/index.html`;$("vcerrar").focus({preventScroll:true})}

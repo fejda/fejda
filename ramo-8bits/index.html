@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramo 8 bits · un ramo que se cultiva jugando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#2B1B3D;--consola:#F3E6D3;--borde:#D9C6AC;--pantalla:#1A1226;--rosa:#FF6FA0;--menta:#7FE0B6;--sol:#FFD25E;--tinta:#2B1B3D;--tenue:#B9A6CF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fondo)}
+body{font-family:"VT323",monospace;color:#F7EEDD;background:radial-gradient(circle at 50% 30%,#3D2757 0,var(--fondo) 70%);min-height:100vh;-webkit-tap-highlight-color:transparent}
+.volver,.sonido{position:fixed;top:14px;z-index:60;font:11px/1 "Press Start 2P",monospace;padding:10px 12px;border:2px solid #F7EEDD;background:var(--fondo);color:#F7EEDD;text-decoration:none;box-shadow:3px 3px 0 #0006}
+.volver{left:14px}.sonido{right:14px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.sonido[hidden]{display:none}.sonido i{width:8px;height:8px;background:var(--rosa)}.sonido[aria-pressed=false] i{background:#ffffff44}
+.volver:focus-visible,.sonido:focus-visible,button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+header{text-align:center;padding:88px 6vw 26px}
+header h1{font:clamp(20px,3.4vw,34px)/1.35 "Press Start 2P",monospace;color:#F7EEDD;text-shadow:4px 4px 0 var(--rosa)}
+header p{font-size:clamp(21px,2.3vw,25px);color:var(--tenue);margin-top:14px;max-width:34ch;margin-inline:auto;line-height:1.15}
+
+.consola{width:min(560px,94vw);margin:0 auto;background:var(--consola);border-radius:22px 22px 64px 22px;padding:22px 22px 30px;box-shadow:inset -6px -8px 0 var(--borde),0 24px 50px #0008;color:var(--tinta)}
+.marco{background:#5B5470;border-radius:10px 10px 34px 10px;padding:16px 18px 22px}
+.marco .led{display:flex;align-items:center;gap:8px;font:7px "Press Start 2P",monospace;color:#CFC8DD;margin-bottom:10px}
+.marco .led i{width:8px;height:8px;border-radius:50%;background:#6a6280}.encendida .marco .led i{background:#FF4D6D;box-shadow:0 0 8px #FF4D6D}
+.pantalla{position:relative;aspect-ratio:4/3;background:var(--pantalla);overflow:hidden;border-radius:3px}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.hud{position:absolute;inset:0;pointer-events:none;font:clamp(7px,1.6vw,10px)/1 "Press Start 2P",monospace;color:#fff}
+.hud .amor{position:absolute;left:3%;top:4%;display:flex;gap:4px;align-items:center;text-shadow:2px 2px 0 #0008}
+.hud .nv{position:absolute;right:3%;top:4%;text-shadow:2px 2px 0 #0008}
+.hud[hidden]{display:none}
+.titulo{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:14px;pointer-events:none}
+.titulo b{font:clamp(14px,3.6vw,22px)/1.3 "Press Start 2P",monospace;color:var(--sol);text-shadow:3px 3px 0 var(--rosa)}
+.titulo span{font:clamp(7px,1.6vw,10px) "Press Start 2P",monospace;color:#fff;animation:parpadea 1.1s steps(1) infinite}
+.titulo[hidden]{display:none}
+.aviso{position:absolute;left:0;right:0;top:9%;text-align:center;font:clamp(10px,2.6vw,16px)/1.5 "Press Start 2P",monospace;color:var(--sol);text-shadow:3px 3px 0 var(--rosa),0 0 0 #000;opacity:0;transform:scale(.6);transition:opacity .25s,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.aviso.ver{opacity:1;transform:none}
+.caja{position:absolute;left:3%;right:3%;bottom:4%;background:#fff;color:var(--tinta);border:3px solid var(--tinta);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--tinta);padding:12px 14px 14px;font-size:clamp(17px,3.6vw,23px);line-height:1.05;min-height:26%;cursor:pointer}
+.caja small{display:block;font:clamp(6px,1.3vw,8px) "Press Start 2P",monospace;color:var(--rosa);margin-bottom:6px}
+.caja .sig{position:absolute;right:12px;bottom:8px;font:9px "Press Start 2P",monospace;animation:parpadea .8s steps(1) infinite}
+.caja[hidden]{display:none}
+@keyframes parpadea{50%{opacity:0}}
+
+.mandos{display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin-top:26px;gap:12px}
+.cruz{width:84px;height:84px;position:relative}
+.cruz i{position:absolute;background:var(--tinta);border-radius:4px}
+.cruz i:nth-child(1){left:28px;top:0;width:28px;height:84px}.cruz i:nth-child(2){top:28px;left:0;width:84px;height:28px}
+.cruz b{position:absolute;inset:36px;border-radius:50%;background:#3d2d52}
+.centro{display:flex;justify-content:center;gap:16px;align-self:end;margin-bottom:-6px}
+.centro button{font:9px "Press Start 2P",monospace;color:#6b5a7e;background:none;border:0;display:grid;justify-items:center;gap:6px;cursor:pointer}
+.centro button::before{content:"";width:40px;height:12px;border-radius:8px;background:#9a8daa;transform:rotate(-24deg);box-shadow:inset 0 -2px 0 #0003}
+.centro button:active::before{transform:rotate(-24deg) translateY(2px)}
+.botones{display:flex;gap:14px;transform:rotate(-24deg)}
+.boton{display:grid;justify-items:center;gap:7px;background:none;border:0;cursor:pointer;font:10px "Press Start 2P",monospace;color:#6b5a7e}
+.boton i{width:62px;height:62px;border-radius:50%;background:var(--rosa);box-shadow:inset -4px -5px 0 #c9426f,0 4px 0 #b13a62;transition:transform .08s}
+.boton.b i{background:#9a8daa;box-shadow:inset -4px -5px 0 #776a89,0 4px 0 #645878;width:46px;height:46px;align-self:end}
+.boton:active i,.boton.pulsa i{transform:translateY(4px);box-shadow:inset -4px -5px 0 #c9426f,0 0 0 #b13a62}
+.boton[disabled]{opacity:.55;cursor:default}
+.boton span{transform:rotate(24deg)}
+.ayuda{font-size:20px;color:var(--tenue);margin:18px auto 0;max-width:34ch;line-height:1.3}
+.ayuda kbd{font:10px "Press Start 2P",monospace;background:#F7EEDD;color:var(--tinta);padding:3px 6px;box-shadow:2px 2px 0 #0006}
+
+footer{padding:56px 6vw 44px;font-size:19px;line-height:1.2;color:var(--tenue);text-align:center}
+footer details{margin-top:8px}footer summary{cursor:pointer}
+@media (min-width:900px) and (orientation:landscape){
+  .escena{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6vw;max-width:1180px;margin:0 auto;padding:64px 6vw 0;min-height:100svh}
+  header{text-align:left;padding:0}header p{margin-inline:0}.ayuda{margin-inline:0}
+  .consola{width:min(520px,calc((100svh - 340px) / .75))}
+}
+@media (max-width:520px){
+  .consola{padding:16px 14px 24px;border-radius:18px 18px 48px 18px}
+  .marco{padding:12px 12px 18px}
+  .cruz{transform:scale(.8);transform-origin:left center}
+  .boton i{width:54px;height:54px}.boton.b i{width:40px;height:40px}
+  .centro{gap:8px}.centro button::before{width:32px}
+}
+@media (prefers-reduced-motion:reduce){.titulo span,.caja .sig{animation:none}}
+</style>
+</head>
+<body>
+<a class="volver" data-volver href="#">← Mi página</a>
+<button class="sonido" id="sonido" hidden aria-pressed="true"><i></i><span>Música</span></button>
+
+<main class="escena">
+<header>
+  <h1>Ramo 8 bits</h1>
+  <p>Un ramo que no se compra: se cultiva. Riega la maceta cinco veces y mira qué crece.</p>
+  <p class="ayuda">Toca <kbd>START</kbd> y luego <kbd>REGAR</kbd>. En el computador también riegas con la barra espaciadora.</p>
+</header>
+
+<div class="consola" id="consola">
+  <div class="marco">
+    <div class="led"><i></i>BATERÍA</div>
+    <div class="pantalla" id="pantalla">
+      <canvas id="lienzo" width="160" height="120" aria-label="Juego: una maceta que crece hasta ser un ramo"></canvas>
+      <div class="hud" id="hud" hidden><div class="amor" id="amor"></div><div class="nv" id="nv">NV 1</div></div>
+      <div class="titulo" id="titulo"><b>RAMO<br>8 BITS</b><span>PRESIONA START</span></div>
+      <div class="aviso" id="aviso">¡NIVEL<br>COMPLETADO!</div>
+      <div class="caja" id="caja" hidden role="button" tabindex="0" aria-live="polite"><small>TOMÁS</small><p id="texto"></p><span class="sig">▼</span></div>
+    </div>
+  </div>
+  <div class="mandos">
+    <div class="cruz" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="centro"><button id="reiniciar" aria-label="Volver a empezar">SELECT</button><button id="jugar">START</button></div>
+    <div class="botones">
+      <button class="boton b" id="saltar" aria-label="Pasar el mensaje"><i></i><span>B</span></button>
+      <button class="boton" id="regar" disabled aria-label="Regar la maceta"><i></i><span>REGAR</span></button>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>Página de muestra: los nombres y los mensajes son de ejemplo.
+</footer>
+
+<script src="comun/flores.js"></script>
+<script>
+// ---------- dibujo en píxeles (160x120) ----------
+const cv = $("#lienzo"), g = cv.getContext("2d");
+const W = 160, H = 120;
+const C = { cielo1:"#FFC7D9", cielo2:"#FFDCE5", cielo3:"#FFEDE6", nube:"#FFFFFF", sombra:"#F3B4C9", pasto:"#7FE0B6", pasto2:"#4FB98D", tierra:"#8A5A44", tierra2:"#6B3F31",
+  maceta:"#E0714F", maceta2:"#B8533A", tallo:"#3FA36E", hoja:"#6BD49A", rosa:"#FF4F7B", rosa2:"#C9264F", tuli:"#FF9EC4", tuli2:"#E0679A", marg:"#FFFFFF", centro:"#FFD25E",
+  lila:"#B79CFF", lila2:"#8A6CE0", agua:"#5EC8FF", agua2:"#B9EBFF", regadera:"#6FA8DC", regadera2:"#3D6FA8", lazo:"#FF6FA0", mari:"#5EC8FF", mari2:"#2E7FC2", tinta:"#2B1B3D" };
+const px = (x, y, c, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h) };
+// sprite desde texto: cada carácter es un color de la tabla
+function sprite(rows, x, y, tabla) { rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const k = r[i]; if (k !== ".") px(x + i, y + j, tabla[k]) } }) }
+
+const FLORES = {
+  rosa: { f: ["..aaa..", ".abbba.", "abbaaba", "ababbba", "abbbbba", ".abbba.", "..aaa.."], t: { a: C.rosa, b: C.rosa2 } },
+  tuli: { f: ["a..a..a", "aa.a.aa", "aaaaaaa", "abaaaba", "aaaaaaa", ".aaaaa.", "..aaa.."], t: { a: C.tuli, b: C.tuli2 } },
+  marg: { f: ["...a...", ".a.a.a.", "..bbb..", "aabbbaa", "..bbb..", ".a.a.a.", "...a..."], t: { a: C.marg, b: C.centro } },
+  lila: { f: ["..a.a..", ".ababa.", "aba.aba", ".ababa.", "aba.aba", ".ababa.", "..a.a.."], t: { a: C.lila, b: C.lila2 } }
+};
+// tallos del ramo final: ángulo de salida, altura, flor
+const TALLOS = [
+  { dx: 0, alto: 46, flor: "rosa", et: 2 }, { dx: -9, alto: 38, flor: "tuli", et: 2 }, { dx: 9, alto: 40, flor: "marg", et: 3 },
+  { dx: -15, alto: 30, flor: "rosa", et: 3 }, { dx: 15, alto: 31, flor: "tuli", et: 4 }, { dx: -4, alto: 52, flor: "lila", et: 4 },
+  { dx: 5, alto: 49, flor: "rosa", et: 4 }, { dx: -20, alto: 22, flor: "marg", et: 5 }, { dx: 20, alto: 24, flor: "lila", et: 5 }
+];
+const MX = 80, MY = 92; // boca de la maceta
+
+let etapa = 0, crece = 0, jugando = false, fin = false, gotas = [], chispas = [], corazones = [], inclina = 0, ultimoRiego = -1e9, t = 0;
+const nubes = [{ x: 12, y: 14, w: 22 }, { x: 96, y: 8, w: 30 }, { x: 140, y: 24, w: 18 }];
+
+function nube(x, y, w) { px(x + 3, y, C.nube, w - 6, 2); px(x, y + 2, C.nube, w, 4); px(x + 2, y + 6, C.sombra, w - 4, 1) }
+function fondo() {
+  // cielo en franjas con tramado, como las consolas viejas
+  px(0, 0, C.cielo1, W, 40); px(0, 40, C.cielo2, W, 26); px(0, 66, C.cielo3, W, 30);
+  for (let x = 0; x < W; x += 2) { px(x + ((x / 2) % 2), 39, C.cielo2); px(x + ((x / 2) % 2), 65, C.cielo3) }
+  nubes.forEach(n => nube(Math.round(n.x), n.y, n.w));
+  // sol
+  px(132, 34, C.centro, 10, 10); px(130, 36, C.centro, 14, 6); px(134, 32, C.centro, 6, 14);
+  // pasto y tierra
+  px(0, 96, C.pasto, W, 4); for (let x = 0; x < W; x += 3) px(x, 95, C.pasto2, 1, 1 + ((x * 7) % 3 === 0));
+  px(0, 100, C.pasto2, W, 2); px(0, 102, C.tierra, W, 18); for (let x = 1; x < W; x += 6) px(x, 106 + (x % 4), C.tierra2, 2, 1);
+}
+function maceta() {
+  px(MX - 13, MY, C.maceta2, 26, 3); px(MX - 14, MY - 1, C.maceta, 28, 3);
+  for (let j = 0; j < 12; j++) { const w = 22 - Math.floor(j / 3) * 2; px(MX - w / 2, MY + 2 + j, j % 4 === 3 ? C.maceta2 : C.maceta, w, 1) }
+  px(MX - 10, MY + 2, C.tierra2, 20, 1);
+  if (etapa >= 5) { px(MX - 11, MY + 5, C.lazo, 22, 2); sprite(["a.....a", "aa...aa", "aaabaaa", "aa...aa", "a.....a"], MX - 4, MY + 2, { a: C.lazo, b: C.rosa2 }) }
+}
+function planta(now) {
+  if (crece <= 0.02) return;
+  const viento = quieto ? 0 : Math.sin(now / 700);
+  // brote (etapa 1)
+  const b = lim(crece);
+  if (b > 0) { const h = Math.round(4 + 6 * b); px(MX, MY - h, C.tallo, 1, h); sprite(["aa...", ".aa..", "..a.."], MX - 4, MY - h + 1, { a: C.hoja }); sprite(["...aa", "..aa.", "..a.."], MX, MY - h + 2, { a: C.hoja }) }
+  TALLOS.forEach((tl, i) => {
+    const p = lim(crece - (tl.et - 1)); if (p <= 0) return;
+    const alto = Math.round(tl.alto * 1.22 * Math.min(1, p * 1.25)), mece = Math.round(viento * (alto / 30));
+    // tallo como línea pixelada
+    let lx = 0, ly = 0;
+    for (let s = 0; s <= alto; s++) { const q = s / (tl.alto * 1.22), x = MX + tl.dx * q * q + mece * q * q, y = MY - 1 - s; px(x, y, C.tallo); lx = x; ly = y; if (s === Math.round(alto * .45) && alto > 12) sprite(i % 2 ? ["aa.", ".aa"] : [".aa", "aa."], x + (i % 2 ? -3 : 1), y, { a: C.hoja }) }
+    const abre = lim((p - .55) / .45);
+    if (abre <= 0) { px(lx - 1, ly - 3, C.hoja, 3, 4); px(lx, ly - 4, FLORES[tl.flor].t.a, 1, 2) } // capullo
+    else { const fl = FLORES[tl.flor], w = fl.f[0].length; if (abre < 1) { px(lx - 2, ly - 4, fl.t.a, 4, 4); px(lx - 1, ly - 5, fl.t.b, 2, 2) } else sprite(fl.f, lx - Math.floor(w / 2), ly - fl.f.length, fl.t) }
+  });
+}
+function regadera(now) {
+  if (!jugando || fin) return;
+  const x = MX - 26, y = 26 + (quieto ? 0 : Math.round(Math.sin(now / 500))), i = inclina > 0 ? 1 : 0;
+  // cuerpo, asa y pico; inclinada al regar
+  const filas = i ? ["....bbbb....", "...b....b...", "..aaaaaaa...", ".aaaaaaaaa..", ".aaaaaaaaaaa", ".aaaaaaaaa.aa", "..bbbbbbb...aa"]
+                  : ["...bbbb.....", "..b....b....", ".aaaaaaa....", "aaaaaaaaa..a", "aaaaaaaaa.aa", "aaaaaaaaaaa.", ".bbbbbbb...."];
+  sprite(filas, x, y, { a: C.regadera, b: C.regadera2 });
+}
+function corazon(x, y, c) { sprite([".a.a.", "aaaaa", "aaaaa", ".aaa.", "..a.."], x, y, { a: c }) }
+function mariposa(now) {
+  if (etapa < 5) return;
+  const k = now / 900, x = MX + Math.cos(k) * 30, y = 22 + Math.sin(k * 2) * 8, ala = Math.floor(now / 140) % 2;
+  sprite(ala ? ["aa.aa", "abcba", ".aca.", "aa.aa"] : [".....", "aabaa", "aacaa", "....."], x - 2, y, { a: C.mari, b: C.mari2, c: C.tinta });
+}
+
+function dibuja(now) {
+  fondo(); maceta(); planta(now); regadera(now);
+  gotas.forEach(d => { px(d.x, d.y, C.agua, 1, 2); px(d.x, d.y - 1, C.agua2) });
+  chispas.forEach(s => px(s.x, s.y, s.c));
+  corazones.forEach(h => corazon(h.x, h.y, h.c));
+  mariposa(now);
+}
+
+// ---------- bucle (12 cuadros por segundo para el aire retro; se detiene cuando no hace falta) ----------
+let vivo = false, visible = true, ultimo = 0;
+function cuadro(now) {
+  if (!visible || document.hidden) { vivo = false; return }
+  if (now - ultimo >= 1000 / 12) {
+    const dt = Math.min(200, now - ultimo) / 1000; ultimo = now;
+    crece += (etapa - crece) * Math.min(1, dt * 3.2); if (Math.abs(etapa - crece) < .01) crece = etapa;
+    if (inclina > 0) inclina -= dt;
+    if (!quieto) nubes.forEach(n => { n.x += dt * 2.4; if (n.x > W + 4) n.x = -n.w });
+    gotas.forEach(d => { d.y += d.v * dt; d.v += 160 * dt }); gotas = gotas.filter(d => { if (d.y >= MY) { salpica(d.x); return false } return true });
+    chispas.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 60 * dt; s.vida -= dt }); chispas = chispas.filter(s => s.vida > 0);
+    corazones.forEach(h => { h.y -= 14 * dt; h.vida -= dt }); corazones = corazones.filter(h => h.vida > 0 && h.y > -6);
+    if (fin && !quieto && Math.random() < .18) corazones.push({ x: 20 + Math.random() * 120, y: 96, c: Math.random() < .5 ? C.rosa : C.tuli, vida: 5 });
+    dibuja(now);
+  }
+  // sigue mientras haya algo que se mueva; en reposo, lo deja quieto
+  const quietoAhora = !jugando || (quieto && !gotas.length && !chispas.length && Math.abs(etapa - crece) < .01);
+  if (quietoAhora && !fin) { vivo = false; return }
+  requestAnimationFrame(cuadro);
+}
+function despierta() { if (!vivo && visible && !document.hidden) { vivo = true; ultimo = 0; requestAnimationFrame(cuadro) } }
+new IntersectionObserver(es => { visible = es[0].isIntersecting; despierta() }).observe(cv);
+document.addEventListener("visibilitychange", despierta);
+
+function salpica(x) { for (let i = 0; i < 2; i++) chispas.push({ x, y: MY - 1, vx: (Math.random() - .5) * 30, vy: -20 - Math.random() * 15, vida: .35, c: C.agua2 }) }
+function brillos() { for (let i = 0; i < 14; i++) chispas.push({ x: MX + (Math.random() - .5) * 40, y: MY - 10 - Math.random() * 40, vx: (Math.random() - .5) * 20, vy: -10 - Math.random() * 20, vida: .6 + Math.random() * .4, c: [C.centro, "#fff", C.tuli][i % 3] }) }
+
+// ---------- sonidos de 8 bits ----------
+const Bip = {
+  riego() { [988, 880, 784, 698].forEach((f, i) => tono(f, .08, .07, "square", i * .045)) },
+  crece(n) { const base = [523, 587, 659, 784, 880][n - 1] || 523; [1, 1.25, 1.5, 2].forEach((m, i) => tono(base * m, .1, .07, "square", .18 + i * .07)) },
+  start() { [392, 523, 659, 784].forEach((f, i) => tono(f, .09, .08, "square", i * .07)) },
+  fin() { [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tono(f, i === 6 ? .5 : .12, .08, "square", i * .11)); tono(130.8, .9, .1, "triangle", .1) },
+  letra() { tono(1400 + Math.random() * 200, .02, .025, "square") }
+};
+
+// ---------- interfaz ----------
+function pintaHud() {
+  $("#amor").innerHTML = "AMOR " + Array.from({ length: 5 }, (_, i) => `<span style="color:${i < etapa ? "#FF4F7B" : "#ffffff55"}">♥</span>`).join("");
+  $("#nv").textContent = "NV " + Math.min(5, etapa + 1);
+}
+function empezar() {
+  if (jugando) return;
+  ctx()?.resume?.();
+  Musica.iniciar("img/ramo-8bits.mp3", .45);
+  jugando = true; $("#titulo").hidden = true; $("#hud").hidden = false; $("#regar").disabled = false; $("#consola").classList.add("encendida");
+  Bip.start(); pintaHud(); despierta();
+}
+function regar() {
+  if (!jugando) { empezar(); return }
+  if (fin || etapa >= 5) return;
+  const now = performance.now(); if (now - ultimoRiego < 420) return; ultimoRiego = now;
+  $("#regar").classList.add("pulsa"); setTimeout(() => $("#regar").classList.remove("pulsa"), 120);
+  inclina = .5; Bip.riego();
+  for (let i = 0; i < 7; i++) gotas.push({ x: MX - 14 + (i % 3) * 2, y: 32 - i * 3, v: 20 + i * 3 });
+  etapa++; pintaHud(); Bip.crece(etapa);
+  setTimeout(brillos, 350);
+  despierta();
+  if (etapa >= 5) setTimeout(completar, 1100);
+}
+const MENSAJES = [
+  "¡Lo lograste, Valentina! Cada gota fue un día en que pensé en ti.",
+  "Este ramo no se marchita: es de píxeles y lo cultivaste tú.",
+  "Gracias por ser mi nivel favorito. Te quiero. ♥"
+];
+let pag = 0, escribiendo = false;
+async function escribe(txt) {
+  const p = $("#texto"); p.textContent = ""; escribiendo = true;
+  for (const ch of txt) { if (!escribiendo) { p.textContent = txt; break } p.textContent += ch; if (ch !== " ") Bip.letra(); await espera(quieto ? 0 : 38) }
+  escribiendo = false;
+}
+async function completar() {
+  fin = true; $("#regar").disabled = true; Bip.fin(); brillos(); despierta();
+  $("#aviso").classList.add("ver"); await espera(2200); $("#aviso").classList.remove("ver");
+  $("#caja").hidden = false; pag = 0; escribe(MENSAJES[0]);
+}
+function avanza() {
+  if ($("#caja").hidden) return;
+  if (escribiendo) { escribiendo = false; return }
+  pag++; if (pag < MENSAJES.length) escribe(MENSAJES[pag]); else { $("#texto").textContent = "Toca SELECT para cultivarlo otra vez."; $(".caja .sig").hidden = true }
+}
+function reiniciar() {
+  etapa = 0; crece = 0; fin = false; gotas = []; chispas = []; corazones = []; escribiendo = false;
+  $("#caja").hidden = true; $(".caja .sig").hidden = false; $("#aviso").classList.remove("ver");
+  if (jugando) { $("#regar").disabled = false; pintaHud() }
+  dibuja(performance.now()); despierta();
+}
+
+$("#jugar").addEventListener("click", empezar);
+$("#regar").addEventListener("click", regar);
+$("#reiniciar").addEventListener("click", reiniciar);
+$("#saltar").addEventListener("click", avanza);
+$("#caja").addEventListener("click", avanza);
+$("#caja").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avanza() } });
+$("#pantalla").addEventListener("click", e => { if (e.target.closest(".caja")) return; jugando ? regar() : empezar() });
+addEventListener("keydown", e => {
+  if (e.target.closest("a,button,[role=button]")) return;
+  if (e.code === "Space") { e.preventDefault(); if (!$("#caja").hidden) avanza(); else regar() }
+  if (e.key === "Enter" && !jugando) empezar();
+});
+
+dibuja(0);
+</script>
+</body>
+</html>
