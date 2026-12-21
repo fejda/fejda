@@ -6,12 +6,12 @@
 <meta name="claude:search" content="Página de muestra de un detalle virtual de amor: un sobre que se abre con un toque, una carta que sube con el texto apareciendo palabra por palabra, corazones que flotan y tres tarjetas que se voltean con lo que más te gusta de la otra persona.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{--vino:#5e1428;--rosa:#f4b6c2;--crema:#fff4ec;--papel:#fffaf4;--tinta:#3a1420;--suave:#9a6b74;--ease:cubic-bezier(.16,1,.3,1);--sale:cubic-bezier(.5,0,.75,0)}
+:root{--vino:#1E2A5A;--rosa:#F2C4B5;--crema:#F4F0E8;--papel:#FBF8F2;--tinta:#1B2140;--suave:#6F7590;--ease:cubic-bezier(.16,1,.3,1);--sale:cubic-bezier(.5,0,.75,0)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--vino);color:var(--crema);font:400 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+body{margin:0;background:var(--vino);color:var(--crema);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0}button{font:inherit}a{color:inherit}
 :focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
@@ -22,22 +22,22 @@ p{margin:0}button{font:inherit}a{color:inherit}
 .ver .pal>span{transform:none}
 
 /* ---------- 1. el sobre ---------- */
-#sobre{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#8a2440 0%,var(--vino) 70%)}
+#sobre{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#2E3F7F 0%,var(--vino) 70%)}
 .corazones{position:absolute;inset:0;pointer-events:none}
 .corazones i{position:absolute;bottom:-60px;width:var(--t);aspect-ratio:1;opacity:0;animation:sube var(--d) cubic-bezier(.33,0,.67,1) var(--r) infinite}
 .corazones i::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:path("M12 21.6l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.8z");transform:scale(calc(var(--t) / 24px));transform-origin:0 0}
 @keyframes sube{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}12%{opacity:.85}100%{transform:translate3d(var(--x),-112vh,0) rotate(10deg);opacity:0}}
 .escena{position:relative;width:min(86vw,460px);text-align:center}
-.para{font:italic 500 clamp(22px,3vw,30px)/1.2 Fraunces,serif;color:var(--rosa);margin-bottom:28px}
+.para{font:italic 500 clamp(22px,3vw,30px)/1.2 Newsreader,serif;color:var(--rosa);margin-bottom:28px}
 .sobre{position:relative;width:100%;aspect-ratio:1.5;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
-.sobre .cuerpo{position:absolute;inset:0;border-radius:14px;background:#f6dccf;box-shadow:0 40px 70px -30px #000b}
-.sobre .bolsillo{position:absolute;inset:0;border-radius:14px;z-index:3;background:linear-gradient(160deg,#fbe7dc 0 50%,#0000 50%) left/50% 100% no-repeat,linear-gradient(200deg,#fbe7dc 0 50%,#0000 50%) right/50% 100% no-repeat,linear-gradient(0deg,#f9e1d4 0 55%,#0000 55%)}
+.sobre .cuerpo{position:absolute;inset:0;border-radius:14px;background:#EAE0CF;box-shadow:0 40px 70px -30px #000b}
+.sobre .bolsillo{position:absolute;inset:0;border-radius:14px;z-index:3;background:linear-gradient(160deg,#F4EEE2 0 50%,#0000 50%) left/50% 100% no-repeat,linear-gradient(200deg,#F4EEE2 0 50%,#0000 50%) right/50% 100% no-repeat,linear-gradient(0deg,#EFE7D8 0 55%,#0000 55%)}
 .sobre .tapa{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .7s var(--ease)}
-.sobre .tapa::before{content:"";position:absolute;inset:0;background:#f1cdbd;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;filter:drop-shadow(0 4px 6px #0002)}
-.sello{position:absolute;left:50%;top:62%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d24561,#8f1d36);display:grid;place-items:center;color:#ffd9e0;font:600 22px Fraunces,serif;box-shadow:0 6px 14px -4px #0008;transition:transform .45s var(--ease),opacity .3s}
+.sobre .tapa::before{content:"";position:absolute;inset:0;background:#E0D3BE;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;filter:drop-shadow(0 4px 6px #0002)}
+.sello{position:absolute;left:50%;top:62%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8453A,#B3262E);display:grid;place-items:center;color:#FFE0D4;font:600 22px Newsreader,serif;box-shadow:0 6px 14px -4px #0008;transition:transform .45s var(--ease),opacity .3s}
 .carta{position:absolute;left:6%;right:6%;top:8%;bottom:6%;z-index:2;border-radius:10px;background:var(--papel);color:var(--tinta);padding:22px;text-align:left;box-shadow:0 20px 40px -20px #0007;transform:translate3d(0,0,0);transition:transform .9s var(--ease) .25s}
 .carta small{display:block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--suave);margin-bottom:8px}
-.carta b{display:block;font:600 22px/1.1 Fraunces,serif}
+.carta b{display:block;font:600 22px/1.1 Newsreader,serif}
 .pista{margin-top:30px;color:var(--rosa);font-weight:700;letter-spacing:.06em;transition:opacity .3s}
 .pista i{display:inline-block;animation:late 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes late{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}}
@@ -52,7 +52,7 @@ p{margin:0}button{font:inherit}a{color:inherit}
 .hoja{max-width:640px;margin:0 auto}
 .hoja h2{font-size:clamp(38px,5.6vw,72px);margin-bottom:26px;color:var(--vino)}
 .hoja p{font-size:clamp(18px,1.9vw,22px);line-height:1.65;margin-bottom:18px}
-.hoja .firma{font:italic 500 26px Fraunces,serif;color:var(--vino);margin-top:30px}
+.hoja .firma{font:italic 500 26px Newsreader,serif;color:var(--vino);margin-top:30px}
 .hoja .linea{opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n)*80ms)}
 .hoja.ver .linea{opacity:1;transform:none}
 
@@ -66,9 +66,9 @@ p{margin:0}button{font:inherit}a{color:inherit}
 @media(max-width:760px){.tarjeta{aspect-ratio:5/3}}
 .tarjeta .gira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--ease)}
 .tarjeta .cara{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:grid;place-items:center;padding:24px;text-align:center}
-.tarjeta .frente{background:var(--vino);color:var(--rosa);box-shadow:0 24px 40px -26px #5e1428}
-.tarjeta .frente b{font:600 64px/1 Fraunces,serif}.tarjeta .frente span{display:block;font-weight:700;font-size:14px;letter-spacing:.08em;margin-top:8px}
-.tarjeta .reverso{background:#fff;color:var(--tinta);border:1px solid #f0d8d8;transform:rotateY(180deg);font:500 21px/1.35 Fraunces,serif}
+.tarjeta .frente{background:var(--vino);color:var(--rosa);box-shadow:0 24px 40px -26px #1E2A5A}
+.tarjeta .frente b{font:600 64px/1 Newsreader,serif}.tarjeta .frente span{display:block;font-weight:700;font-size:14px;letter-spacing:.08em;margin-top:8px}
+.tarjeta .reverso{background:#fff;color:var(--tinta);border:1px solid #E6E1D6;transform:rotateY(180deg);font:500 21px/1.35 Newsreader,serif}
 .tarjeta.volteada .gira{transform:rotateY(180deg)}
 @media(hover:hover){.tarjeta:not(.volteada):hover .gira{transform:rotateY(10deg) translate3d(0,-4px,0)}}
 .cierre{text-align:center;margin-top:clamp(40px,6vw,70px)}
@@ -77,7 +77,7 @@ p{margin:0}button{font:inherit}a{color:inherit}
 .lluvia{position:fixed;inset:0;pointer-events:none;z-index:30}
 .lluvia i{position:absolute;width:20px;height:20px;left:var(--x);top:var(--y);background:var(--c);clip-path:path("M10 18l-1.2-1.1C4.5 13 1.7 10.5 1.7 7.4 1.7 4.9 3.6 3 6.1 3c1.4 0 2.8.7 3.9 1.7C11 3.7 12.4 3 13.9 3c2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.8 5.6-7.1 9.5z");animation:estalla .9s var(--ease) forwards}
 @keyframes estalla{0%{transform:translate3d(0,0,0) scale(.3);opacity:1}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1) rotate(var(--g));opacity:0}}
-footer{background:#3a0d1a;color:#e9c9cf;padding:30px max(6vw,20px);display:grid;gap:8px;font-size:14px}
+footer{background:#121A3D;color:#DCD5C7;padding:30px max(6vw,20px);display:grid;gap:8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -127,7 +127,7 @@ document.querySelectorAll(".revela").forEach(partir);
 const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");ver.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});
 [...document.querySelectorAll(".revela"),$("hoja")].forEach(el=>quieto?el.classList.add("ver"):ver.observe(el));
 // corazones que suben: pocos y livianos
-const C=["#f4b6c2","#ffd3dc","#e7859b","#ffffff"];
+const C=["#F2C4B5","#FFD9CC","#E98C7E","#ffffff"];
 $("corazones").innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;--t:${14+(i*7)%22}px;--d:${7+(i%5)*1.4}s;--r:${-i*1.1}s;--x:${((i*53)%60)-30}px;--c:${C[i%4]}"></i>`).join("");
 // el sobre se abre una vez; luego la página baja sola hasta la carta
 const S=$("abrir");S.addEventListener("click",()=>{if(S.classList.contains("abierto"))return;S.classList.add("abierto");S.setAttribute("aria-label","Sobre abierto");
