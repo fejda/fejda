@@ -2,158 +2,222 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Encino, cocina de leña</title>
+<title>Encino, cocina abierta</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17110C">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Karla:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--carbon:#17110C;--brasa:#E2572B;--harina:#F3EADB;--oliva:#59612F;--humo:#A99C8B;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4vw,64px)}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{background:var(--carbon);color:var(--harina);font:400 clamp(16px,1.1vw,18px)/1.6 Karla,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%}
+:root{--carbon:#16110E;--ceniza:#2A211B;--crema:#F1E6D3;--brasa:#F08A24;--humo:#A79A8E;--curva:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--carbon)}
+body{font-family:"Work Sans",system-ui,sans-serif;color:var(--crema);background:var(--carbon);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--brasa);outline-offset:4px}
-.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);pointer-events:none}
-.barra a{pointer-events:auto;text-decoration:none;font:700 14px/1 Karla,sans-serif;padding:11px 16px;border-radius:99px;background:#17110CCC;color:var(--harina);border:1px solid #F3EADB33;backdrop-filter:blur(6px);transition:transform .2s var(--ease),background .2s}
-.barra a:hover{background:var(--brasa)}
-.barra a:active{transform:scale(.96)}
-/* termómetro del horno: la temperatura sube con el recorrido */
-.termo{position:fixed;left:var(--pad);right:var(--pad);bottom:18px;z-index:30;display:flex;align-items:center;gap:14px;font:700 13px/1 Karla,sans-serif;letter-spacing:.06em;pointer-events:none;transition:opacity .4s}
-.termo .linea{flex:1;height:3px;border-radius:3px;background:#F3EADB2A;overflow:hidden}
-.termo .linea i{display:block;height:100%;background:linear-gradient(90deg,#F2B33D,var(--brasa));transform-origin:left;transform:scaleX(var(--t,0))}
-.termo b{font-variant-numeric:tabular-nums;min-width:4.2em;text-align:right}
-.termo.fuera{opacity:0}
-/* recorrido horizontal */
-#viaje{position:relative}
-.ventana{position:sticky;top:0;height:100svh;overflow:hidden}
-.pista{display:flex;height:100%;width:max-content;will-change:transform}
-.panel{height:100%;position:relative;flex:none;overflow:hidden}
-.p-portada{width:100vw;display:grid;align-items:end;padding:0 var(--pad) clamp(70px,13svh,130px)}
-.p-portada .fondo{position:absolute;inset:-4% -8%;background:url(img/fuego.webp) center/cover;filter:brightness(.62)}
-.p-portada .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17110C00 30%,#17110CEE)}
-.p-portada h1{position:relative;font-size:min(24vw,40svh);color:var(--harina)}
-.p-portada .bajo{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:10px}
-.p-portada p{max-width:24em;font-size:clamp(17px,1.4vw,22px)}
-.p-portada .pista-txt{font-weight:700;color:#F2B33D;white-space:nowrap}
-.p-masa{width:min(78vw,1100px);display:grid;grid-template-columns:.9fr 1fr;gap:clamp(24px,4vw,70px);align-items:center;padding:0 var(--pad);background:var(--harina);color:var(--carbon)}
-.p-masa .foto{height:78svh;border-radius:999px 999px 20px 20px;overflow:hidden}
-.p-masa .foto img,.p-salon img{width:120%;height:100%;object-fit:cover;transform:translate3d(var(--px,0px),0,0);will-change:transform;margin-left:-10%}
-.p-masa h2{font-size:clamp(46px,5.4vw,92px)}
-.p-masa p{margin-top:18px;max-width:26em}
-.kicker{display:inline-block;font:700 13px/1 Karla,sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:99px;background:var(--brasa);color:var(--carbon);margin-bottom:18px}
-.p-plato{width:min(92vw,1280px);display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(20px,3vw,50px);padding:0 var(--pad)}
-.p-plato:nth-of-type(odd){background:#211810}
-.p-plato:nth-of-type(even){background:var(--oliva)}
-.plato{width:min(46vw,72svh);aspect-ratio:1;justify-self:center;position:relative}
-.plato::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,#00000088,#0000);transform:translate3d(4%,7%,0)}
-.plato img{position:relative;width:100%;height:100%;object-fit:contain;transform:rotate(var(--giro,0deg));will-change:transform}
-.p-plato h3{font-size:clamp(48px,5.6vw,98px)}
-.p-plato p{margin-top:16px;max-width:24em;color:#E9DDCB}
-.precio{display:inline-block;margin-top:22px;font:400 clamp(30px,2.6vw,44px)/1 "Rozha One",serif;color:#F2B33D}
-.p-salon{width:min(110vw,1500px);display:grid;grid-template-columns:1.3fr .7fr .9fr;gap:clamp(16px,2vw,30px);align-items:center;padding:0 var(--pad);background:var(--carbon)}
-.p-salon .a{height:72svh;border-radius:20px;overflow:hidden}
-.p-salon .b{height:46svh;border-radius:999px;overflow:hidden;align-self:end;margin-bottom:12svh}
-.p-salon h2{font-size:clamp(44px,4.6vw,82px)}
-.p-salon p{margin-top:16px;max-width:24em;color:#E9DDCB}
-.p-fin{width:min(70vw,900px);display:grid;place-content:center;justify-items:start;padding:0 var(--pad);background:var(--brasa);color:var(--carbon)}
-.p-fin h2{font-size:clamp(56px,7vw,130px)}
-.boton{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:15px 24px;border-radius:99px;background:var(--carbon);color:var(--harina);text-decoration:none;font-weight:700;transition:transform .2s var(--ease)}
-.boton:hover{transform:translateY(-2px)}.boton:active{transform:scale(.97)}
-/* carta: tablero */
-#carta{background:var(--harina);color:var(--carbon);padding:clamp(80px,10vw,150px) var(--pad)}
-#carta header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:clamp(40px,5vw,80px)}
-#carta h2{font-size:clamp(64px,10vw,170px)}
-#carta header p{color:#6F6253}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,70px)}
-.cols h3{font-size:clamp(30px,2.6vw,44px);padding-bottom:12px;border-bottom:3px solid var(--carbon);margin-bottom:12px}
-.cols li{list-style:none;padding:12px 0;border-bottom:1px dashed #CDBFA9}
-.fila{display:flex;align-items:baseline;gap:10px}
-.fila b{font-weight:700}.fila i{flex:1}.fila span{font:400 20px/1 "Rozha One",serif;color:var(--brasa)}
-.cols .d{font-size:14px;color:#6F6253}
-footer{padding:40px var(--pad) 50px;font-size:14px;color:var(--humo)}
-footer summary{cursor:pointer;color:var(--harina)}
-footer details p{margin-top:8px;max-width:70em}
-/* celular y tableta: todo en vertical */
-/* celular y tableta: todo en vertical */
-html:not(.lado) .ventana{position:static;height:auto;overflow:visible}
-html:not(.lado) .pista{flex-direction:column;width:auto;transform:none!important}
-html:not(.lado) .panel{width:auto!important;height:auto;min-height:0}
-html:not(.lado) .p-portada{min-height:100svh}
-html:not(.lado) .p-masa,html:not(.lado) .p-plato,html:not(.lado) .p-salon{grid-template-columns:1fr;padding:clamp(70px,12vw,110px) var(--pad)}
-html:not(.lado) .p-masa .foto{height:60svh}
-html:not(.lado) .plato{width:min(86vw,460px)}
-html:not(.lado) .p-salon .a{height:52svh}html:not(.lado) .p-salon .b{height:40svh;margin:0;width:70%;justify-self:end}
-html:not(.lado) .p-fin{padding:90px var(--pad)}
-html:not(.lado) .cols{grid-template-columns:1fr}
-html:not(.lado) .termo{display:none}
-html:not(.lado) .p-portada .bajo{flex-direction:column;align-items:start}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+button{font:inherit;color:inherit;cursor:pointer}
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(var(--carbon),rgba(22,17,14,0))}
+.logo{font-family:"Bodoni Moda",serif;font-size:22px;font-weight:700}
+.volver{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border:1px solid rgba(241,230,211,.35);border-radius:999px;transition:background .2s}
+.volver:hover{background:rgba(241,230,211,.1)}
+.ir{font-size:14px;font-weight:500;color:var(--brasa);text-decoration:none}
+/* portada */
+#portada{position:relative;height:260vh}
+.escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ventana{position:absolute;inset:0;will-change:clip-path}
+.ventana video{width:100%;height:100%;object-fit:cover;display:block}
+.ventana::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,14,.35),rgba(22,17,14,.05) 35%,rgba(22,17,14,.7))}
+.titulo{position:absolute;left:0;right:0;bottom:11vh;text-align:center;z-index:2;padding:0 16px;will-change:transform,opacity}
+.titulo h1{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(76px,16vw,220px);line-height:.85}
+.titulo p{margin-top:16px;font-size:clamp(16px,1.6vw,20px)}
+.lado{position:absolute;top:50%;width:min(26vw,330px);z-index:2;opacity:0;will-change:transform,opacity}
+.lado.izq{left:clamp(16px,5vw,72px);text-align:right}
+.lado.der{right:clamp(16px,5vw,72px)}
+.lado h2{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.2vw,46px);line-height:1.05}
+.lado p{margin-top:12px;color:var(--humo)}
+.pista{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--humo);z-index:3}
+/* del pase */
+.pase{padding:clamp(80px,12vw,160px) clamp(16px,5vw,72px);max-width:1240px;margin:0 auto}
+.pase>h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(36px,5vw,72px);line-height:1;max-width:15ch}
+.pase>p{margin-top:16px;color:var(--humo);max-width:46ch}
+.plato{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(64px,9vw,130px)}
+.plato:nth-of-type(even){grid-template-columns:1fr 1.1fr}
+.plato:nth-of-type(even) .arco{order:2}
+.arco{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--ceniza)}
+.arco img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+.plato h3{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(34px,4.4vw,64px);line-height:1}
+.plato .pre{display:inline-block;margin-top:14px;font-size:20px;color:var(--brasa);font-weight:600}
+.plato p{margin:10px 0 22px;color:var(--humo);max-width:36ch}
+.agrega{border:1px solid var(--crema);background:none;border-radius:999px;padding:12px 20px;font-weight:600;transition:background .2s,color .2s,transform .15s}
+.agrega:hover{background:var(--crema);color:var(--carbon)}
+.agrega:active{transform:scale(.96)}
+.agrega.dentro{background:var(--brasa);border-color:var(--brasa);color:var(--carbon)}
+.aparece{opacity:0;transform:translateY(28px);transition:opacity .7s var(--curva),transform .7s var(--curva)}
+.aparece.ver{opacity:1;transform:none}
+/* carta */
+#carta{padding:clamp(80px,10vw,140px) clamp(16px,5vw,72px);border-top:1px solid rgba(241,230,211,.12)}
+.cab{max-width:1240px;margin:0 auto}
+.cab h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(40px,5.5vw,80px);line-height:1}
+.cab p{color:var(--humo);margin-top:12px}
+.mesa{max-width:1240px;margin:48px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
+.grupo h3{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:24px;color:var(--brasa);margin:28px 0 8px}
+.grupo:first-child h3{margin-top:0}
+.fila{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-bottom:1px solid rgba(241,230,211,.12)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;padding:16px 12px;border-radius:10px;transition:background .2s}
+.item:hover{background:rgba(241,230,211,.05)}
+.item[aria-pressed="true"]{background:rgba(240,138,36,.12)}
+.nom{font-size:19px;font-weight:600}
+.pre{color:var(--brasa);font-weight:600}
+.des{grid-column:1/-1;color:var(--humo);font-size:15px}
+.mas{width:40px;height:40px;border-radius:50%;border:1px solid rgba(241,230,211,.4);background:none;font-size:22px;line-height:1;display:grid;place-items:center;transition:background .2s,transform .15s}
+.mas:hover{background:var(--brasa);border-color:var(--brasa);color:var(--carbon)}
+.mas:active{transform:scale(.9)}
+.mas.dentro{background:var(--brasa);border-color:var(--brasa);color:var(--carbon)}
+.mas [data-q]{display:none}
+.abre{display:none}
+.vitrina{position:sticky;top:92px}
+.cuadro{position:relative;border-radius:20px;overflow:hidden;background:#0e0a07;aspect-ratio:3/2;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.cuadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .5s var(--curva),transform .7s var(--curva)}
+.cuadro img.on{opacity:1;transform:none}
+.vInfo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.vInfo strong{font-family:"Bodoni Moda",serif;font-size:clamp(26px,2.6vw,36px)}
+.vInfo span{color:var(--brasa);font-weight:600;font-size:20px}
+#vDes{color:var(--humo);margin:6px 0 16px}
+/* pedido */
+.pildora{position:fixed;left:50%;bottom:18px;z-index:40;transform:translate(-50%,140%);display:flex;align-items:center;gap:14px;border:0;border-radius:999px;padding:10px 12px 10px 20px;background:var(--crema);color:var(--carbon);font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.8);transition:transform .5s var(--curva)}
+.pildora.hay{transform:translate(-50%,0)}
+.pildora b{background:var(--brasa);border-radius:999px;padding:6px 12px}
+.pildora.salta b{animation:salta .4s var(--curva)}
+@keyframes salta{50%{transform:scale(1.15)}}
+.velo{position:fixed;inset:0;z-index:45;background:rgba(10,7,5,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.velo.on{opacity:1;pointer-events:auto}
+.cajon{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(440px,100%);background:#1f1814;padding:24px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s var(--curva);box-shadow:-30px 0 60px -30px rgba(0,0,0,.8)}
+.cajon.on{transform:none}
+.cajon header{display:flex;justify-content:space-between;align-items:center}
+.cajon h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:34px}
+.cerrar{border:1px solid rgba(241,230,211,.35);background:none;border-radius:999px;padding:6px 14px}
+#pedidoLista{list-style:none;margin-top:18px;overflow:auto;flex:1}
+#pedidoLista li{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"f n t" "f c t";gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(241,230,211,.1)}
+#pedidoLista li.vacio{display:block;color:var(--humo)}
+#pedidoLista img{grid-area:f;width:52px;height:52px;border-radius:10px;object-fit:cover}
+.pn{grid-area:n;font-weight:600}
+.pn small{display:block;color:var(--humo);font-weight:400}
+.cant{grid-area:c;display:flex;align-items:center;gap:10px}
+.cant button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(241,230,211,.35);background:none}
+.pt{grid-area:t;font-weight:600}
+.suma{display:flex;justify-content:space-between;font-family:"Bodoni Moda",serif;font-size:28px;padding-top:16px;border-top:1px solid rgba(241,230,211,.2)}
+#pedir{margin-top:14px;border:0;border-radius:999px;padding:14px;background:var(--brasa);color:var(--carbon);font-weight:600;font-size:16px}
+#pedidoNota{margin-top:10px;font-size:14px;color:var(--humo);min-height:1.4em}
+.vuela{position:fixed;z-index:60;width:56px;height:56px;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 10px 20px -8px rgba(0,0,0,.7)}
+.vuela img{width:100%;height:100%;object-fit:cover}
+.cierre{text-align:center;padding:clamp(80px,10vw,140px) 16px 40px}
+.cierre h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(44px,7vw,110px);line-height:.95}
+.cierre p{margin-top:16px;color:var(--humo)}
+footer{padding:24px clamp(16px,5vw,72px) 110px;color:var(--humo);font-size:13px;max-width:1240px;margin:0 auto}
+footer strong{color:var(--crema);display:block;margin-bottom:6px}
+@media (max-width:900px){
+ .mesa{grid-template-columns:1fr}
+ .vitrina{display:none}
+ .item[aria-pressed="true"] .abre{display:block}
+ .abre{grid-column:1/-1;margin-top:12px;border-radius:14px;overflow:hidden;background:#0e0a07}
+ .abre img{width:100%;height:auto;display:block}
+}
+@media (max-width:760px){
+ .plato,.plato:nth-of-type(even){grid-template-columns:1fr}
+ .plato:nth-of-type(even) .arco{order:0}
+ .arco{aspect-ratio:1/1;max-width:420px}
+ .lado{width:auto;left:16px!important;right:16px!important;text-align:center!important}
+ .lado.izq{top:11%}
+ .lado.der{top:auto;bottom:11%}
+ .ir{display:none}
+}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<nav class="barra"><a class="volver" id="volver" href="../index.html">← Mi página</a><a href="#carta">La carta</a></nav>
-<div class="termo" id="termo" aria-hidden="true"><span>Horno</span><span class="linea"><i></i></span><b id="grados">20 °C</b></div>
-<section id="viaje">
-  <div class="ventana"><div class="pista" id="pista">
-    <section class="panel p-portada"><div class="fondo" data-par=".25"></div>
-      <h1>Encino</h1>
-      <div class="bajo"><p>Cocina de leña. Masa madre, verduras al rescoldo y pasta hecha a mano.</p><span class="pista-txt" id="ptxt">Baja y entra a la cocina →</span></div>
-    </section>
-    <section class="panel p-masa">
-      <div class="foto"><img src="img/harina.webp" alt="Manos echando harina en un recipiente" data-par=".18" loading="lazy"></div>
-      <div><span class="kicker">Dos noches</span><h2>La masa no se apura</h2><p>La harina se mezcla a mano y descansa dos noches en frío. Por eso el borde infla y no cae pesado.</p></div>
-    </section>
-    <section class="panel p-plato"><div class="plato"><img src="img/pizza.webp" alt="Pizza de rúgula con tomate cherry" loading="lazy"></div>
-      <div><span class="kicker">Del horno</span><h3>Pizza de rúgula</h3><p>Masa de dos días, tomate cherry, queso madurado y rúgula que entra al final, cuando la pizza ya salió del horno.</p><span class="precio">$42.000</span></div></section>
-    <section class="panel p-plato"><div class="plato"><img src="img/zanahoria.webp" alt="Zanahorias quemadas con naranja y garbanzo" loading="lazy"></div>
-      <div><span class="kicker">Al rescoldo</span><h3>Zanahoria quemada</h3><p>Directo en la brasa. Se queman por fuera y quedan dulces por dentro. Van con naranja, garbanzo y nuez tostada.</p><span class="precio">$29.000</span></div></section>
-    <section class="panel p-plato"><div class="plato"><img src="img/pasta.webp" alt="Pasta al pomodoro con queso de oveja" loading="lazy"></div>
-      <div><span class="kicker">Pasta</span><h3>Pasta al pomodoro</h3><p>Salsa de cuatro horas: tomate cocinado despacio al lado del horno, pasta hecha en casa y lascas de queso de oveja.</p><span class="precio">$38.000</span></div></section>
-    <section class="panel p-salon">
-      <div class="a"><img src="img/salon.webp" alt="Salón con una mesa larga" data-par=".15" loading="lazy"></div>
-      <div class="b"><img src="img/vino.webp" alt="Copa de vino tinto" data-par=".3" loading="lazy"></div>
-      <div><h2>Una mesa larga y veintiocho sillas</h2><p>El salón mira al horno: desde cualquier puesto ves entrar la masa y salir la pizza.</p></div>
-    </section>
-    <section class="panel p-fin"><h2>¿Ya tienes hambre?</h2><p>Abierto de miércoles a domingo, de 6 p. m. a 11 p. m.</p><a class="boton" href="#carta">Ver la carta completa</a></section>
-  </div></div>
+<header class="barra"><a class="volver" data-volver href="#">← Mi página</a><span class="logo">Encino</span><a class="ir" href="#carta">Ver la carta</a></header>
+<section id="portada">
+ <div class="escena">
+  <div class="ventana" id="ventana"><video data-v="cocina" aria-label="Cocina abierta con lámparas encendidas"></video></div>
+  <div class="titulo" id="titulo"><h1>Encino</h1><p>Cocina abierta, horno de leña y pasta del día</p></div>
+  <div class="lado izq" id="ladoA"><h2>Todo se hace a la vista</h2><p>Desde tu mesa ves la masa, el horno y quién cocina tu plato.</p></div>
+  <div class="lado der" id="ladoB"><h2>Pide sin esperar al mesero</h2><p>Agrega platos mientras miras la carta y la cuenta se suma sola.</p></div>
+  <div class="pista" id="pista">Baja despacio</div>
+ </div>
+</section>
+<section class="pase">
+ <h2 class="aparece">Lo que más sale del pase</h2>
+ <p class="aparece">Los tres platos que la gente pide antes de abrir la carta. Puedes agregarlos desde aquí.</p>
+ <article class="plato"><div class="arco"><img src="img/margarita.webp" alt="Pizza margarita recién salida del horno" loading="lazy"></div><div class="aparece" data-p="Margarita"><h3>Margarita</h3><span class="pre">$34.000</span><p>Tomate, mozzarella fresca y albahaca del huerto. La más sencilla y la que mejor muestra el horno.</p></div></article>
+ <article class="plato"><div class="arco"><img src="img/pappardelle.webp" alt="Pappardelle con hongos y salvia" loading="lazy"></div><div class="aparece" data-p="Pappardelle de hongos"><h3>Pappardelle de hongos</h3><span class="pre">$39.000</span><p>Pasta cortada a mano esa misma mañana, con champiñones salteados y salvia.</p></div></article>
+ <article class="plato"><div class="arco"><img src="img/manzana.webp" alt="Manzanas al horno servidas en la mesa" loading="lazy"></div><div class="aparece" data-p="Manzana al horno"><h3>Manzana al horno</h3><span class="pre">$18.000</span><p>Sale tibia, rellena de canela. Para cerrar la noche sin pensarlo mucho.</p></div></article>
 </section>
 <section id="carta">
-  <header><h2>La carta</h2><p>Precios en pesos colombianos.</p></header>
-  <div class="cols" id="cols"></div>
+ <div class="cab"><h2 class="aparece">La carta</h2><p class="aparece">Toca un plato para ver su foto completa. Con el botón + lo agregas a tu pedido.</p></div>
+ <div class="mesa">
+  <div id="grupos"></div>
+  <aside class="vitrina" aria-live="polite"><div class="cuadro" id="cuadro"></div><div class="vInfo"><strong id="vNom"></strong><span id="vPre"></span></div><p id="vDes"></p><div id="vBoton"></div></aside>
+ </div>
 </section>
-<footer><p>Abierto de miércoles a domingo, de 6 p. m. a 11 p. m. Página de muestra: el restaurante, los platos y los precios son de ejemplo.</p><details><summary>Créditos de las fotos</summary><p>Pizza: Izzo1993, Wikimedia Commons, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada para esta página. Pasta: Erol Ahmed, CC0. Otras fotos CC0 de Wikimedia Commons: Cathal Mac an Bheatha, Raquel Raclette, David Nuescheler, Adam Jaime, Izzy Boscawen, Michael Browning, Gaelle Marcel y Serge Esteve.</p></details></footer>
+<section class="cierre"><h2 class="aparece">Ven con hambre</h2><p class="aparece">Página de muestra: la marca, las medidas y los precios son de ejemplo</p></section>
+<footer><strong>Créditos</strong><p data-creditos></p></footer>
+<button class="pildora" id="pildora" type="button" data-hay>Ver mi pedido (<span data-cuenta>0</span>)<b data-total>$0</b></button>
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Tu pedido">
+ <header><h2>Tu pedido</h2><button class="cerrar" id="cerrar" type="button">Cerrar</button></header>
+ <ul id="pedidoLista"></ul>
+ <div class="suma"><span>Total</span><span data-total>$0</span></div>
+ <button id="pedir" type="button">Pedir por WhatsApp</button>
+ <p id="pedidoNota" aria-live="polite"></p>
+</aside>
+<script src="comun4.js"></script>
 <script>
-const VOLVER="../index.html",v=document.getElementById("volver");v.href=VOLVER;
-if(window.name==="modelo-frank")v.addEventListener("click",e=>{e.preventDefault();parent.postMessage("cerrar-modelo","*")});
-const $=i=>document.getElementById(i),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const CARTA={
-"Del horno":[["Margarita","34.000","Tomate, mozzarella fresca y albahaca"],["Pizza de rúgula","42.000","Tomate cherry y queso madurado"],["Cuatro quesos","44.000","Azul, campesino, paipa y mozzarella"],["Pan de la casa","12.000","Masa madre, mantequilla de ajo"]],
-"Al rescoldo":[["Zanahoria quemada","29.000","Naranja, garbanzo y nuez"],["Coliflor entera","31.000","Yogur, limón y comino"],["Trucha en hoja","46.000","Papa criolla y hierbas"]],
-"Pasta y postre":[["Pasta al pomodoro","38.000","Tomate lento y queso de oveja"],["Ñoquis de ahuyama","36.000","Salvia y mantequilla tostada"],["Queso azul con higos","27.000","Nueces y miel"],["Manzana al horno","18.000","Crema fría de vainilla"]]};
-$("cols").innerHTML=Object.entries(CARTA).map(([t,l])=>`<article><h3>${t}</h3><ul>${l.map(([n,p,d])=>`<li><div class="fila"><b>${n}</b><i></i><span>$${p}</span></div><p class="d">${d}</p></li>`).join("")}</ul></article>`).join("");
-const V=$("viaje"),P=$("pista"),termo=$("termo"),grados=$("grados"),pars=[...document.querySelectorAll("[data-par]")],platos=[...document.querySelectorAll(".plato img")];
-const lado=matchMedia("(min-width:901px) and (hover:hover)");
-let w,h,ancho,Y=NaN,previo=0;
-function medir(){document.documentElement.classList.toggle("lado",lado.matches);$("ptxt").textContent=lado.matches?"Baja y entra a la cocina →":"Baja y entra a la cocina ↓";w=innerWidth;h=innerHeight;ancho=P.scrollWidth;V.style.height=lado.matches?(ancho-w+h)+"px":"";Y=NaN}
-addEventListener("resize",medir);lado.addEventListener("change",medir);addEventListener("load",medir);medir();
-function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-previo)/1000);previo=ms;const meta=scrollY;
-  if(Number.isNaN(Y)||quieto)Y=meta;else if(Math.abs(meta-Y)>.3)Y+=(meta-Y)*(1-Math.exp(-dt*7));else return;
-  if(lado.matches){
-    const top=V.offsetTop,run=ancho-w,x=Math.min(run,Math.max(0,Y-top)),p=run?x/run:0;
-    P.style.transform=`translate3d(${-x.toFixed(1)}px,0,0)`;
-    termo.style.setProperty("--t",p.toFixed(4));grados.textContent=Math.round(20+p*430)+" °C";termo.classList.toggle("fuera",Y>top+run+h*.3);
-    for(const el of pars){const r=el.parentNode.getBoundingClientRect();if(r.right>0&&r.left<w){const k=(r.left+r.width/2-w/2)/w;el.style.setProperty("--px",(-k*w*+el.dataset.par).toFixed(1)+"px");if(el.classList.contains("fondo"))el.style.transform=`translate3d(${(-k*w*.25).toFixed(1)}px,0,0)`}}
-    for(const im of platos){const r=im.getBoundingClientRect();if(r.right>0&&r.left<w)im.style.setProperty("--giro",((r.left+r.width/2-w/2)/w*-140).toFixed(2)+"deg")}
-  }else{
-    for(const im of platos){const r=im.getBoundingClientRect();if(r.bottom>0&&r.top<h)im.style.setProperty("--giro",((r.top+r.height/2-h/2)/h*-120).toFixed(2)+"deg")}
-  }
-}
+// botones de agregar en los tres platos
+$$("[data-p]").forEach(d=>{const it=PLATOS.find(x=>x.n===d.dataset.p);d.append(botonAgregar(it))});
+// carta con vitrina
+const G=$("#grupos"),vitrinaC=$("#cuadro"),fotosC=[];let selec=null;
+const conMouse=matchMedia("(hover:hover) and (min-width:901px)").matches;
+for(const [g,items] of Object.entries(CARTA)){const s=document.createElement("div");s.className="grupo aparece";s.innerHTML=`<h3>${g}</h3>`;
+ items.forEach(it=>{const fila=document.createElement("div");fila.className="fila";
+  const b=document.createElement("button");b.className="item";b.type="button";b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="nom">${it.n}</span><span class="pre">${fmt(it.p)}</span><span class="des">${it.d}</span><span class="abre"><img src="img/${it.f}-s.webp" alt="${it.n}" loading="lazy"></span>`;
+  const mas=botonAgregar(it,"mas");mas.insertAdjacentHTML("afterbegin","+");mas.setAttribute("aria-label",`Agregar ${it.n} al pedido`);
+  const im=document.createElement("img");im.alt=it.n;im.dataset.src=`img/${it.f}.webp`;vitrinaC.append(im);fotosC.push(im);
+  const elige=()=>{if(selec===b)return;if(selec)selec.setAttribute("aria-pressed","false");selec=b;b.setAttribute("aria-pressed","true");
+   fotosC.forEach(x=>x.classList.remove("on"));if(!im.src)im.src=im.dataset.src;im.classList.add("on");
+   $("#vNom").textContent=it.n;$("#vPre").textContent=fmt(it.p);$("#vDes").textContent=it.d;
+   const vb=$("#vBoton");vb.innerHTML="";vb.append(botonAgregar(it));pintaPedido()};
+  b.addEventListener("click",elige);if(conMouse)b.addEventListener("pointerenter",elige);
+  fila.append(b,mas);s.append(fila)});G.append(s)}
+G.querySelector(".item").click();
+setTimeout(()=>fotosC.forEach(x=>{if(!x.src)x.src=x.dataset.src}),2500);
+// cajón del pedido
+const cajon=$("#cajon"),velo=$("#velo"),pild=$("#pildora");
+const abre=()=>{cajon.classList.add("on");velo.classList.add("on")},cierra=()=>{cajon.classList.remove("on");velo.classList.remove("on")};
+pild.addEventListener("click",abre);$("#cerrar").addEventListener("click",cierra);velo.addEventListener("click",cierra);
+addEventListener("keydown",e=>{if(e.key==="Escape")cierra()});
+listoPedir();
+// el plato vuela hasta la píldora
+let ultimo=null;addEventListener("pointerdown",e=>ultimo=e,{capture:true});
+avisos.push(nombre=>{pild.classList.remove("salta");void pild.offsetWidth;pild.classList.add("salta");
+ if(quieto||!ultimo)return;const it=PLATOS.find(x=>x.n===nombre);const v=document.createElement("div");v.className="vuela";v.innerHTML=`<img src="img/${it.f}-s.webp" alt="">`;
+ document.body.append(v);const r=pild.getBoundingClientRect();const x0=ultimo.clientX-28,y0=ultimo.clientY-28,x1=r.left+r.width/2-28,y1=r.top-10;
+ v.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-120}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.3)`,opacity:.2}],{duration:700,easing:"cubic-bezier(.5,0,.3,1)"}).onfinish=()=>v.remove()});
+pintaPedido();aparece();
+// portada: la cocina se cierra en un arco
+const ven=$("#ventana"),tit=$("#titulo"),A=$("#ladoA"),B=$("#ladoB"),pista=$("#pista"),port=$("#portada"),arcos=$$(".arco img");
+const S=suave(10);
+function cuadro(now){const y=quieto?scrollY:S.paso(now);const vh=innerHeight,chico=innerWidth<=760;
+ const p=lim((y-port.offsetTop)/(port.offsetHeight-vh)),c=ez(lim(p/.55));
+ const lx=chico?c*14:c*34,top=chico?c*27:c*14,bot=chico?c*24:c*10,r=c*(chico?36:50);
+ ven.style.clipPath=`inset(${top}% ${lx}% ${bot}% ${lx}% round ${r}vw ${r}vw 18px 18px)`;
+ tit.style.transform=`translateY(${-c*40}vh) scale(${1-c*.35})`;tit.style.opacity=1-lim((p-.25)/.25);
+ const a=ez(lim((p-.4)/.3)),b=ez(lim((p-.55)/.3));A.style.opacity=a;B.style.opacity=b;
+ A.style.transform=chico?`translateY(${(1-a)*20}px)`:`translate(${(1-a)*-30}px,-50%)`;
+ B.style.transform=chico?`translateY(${(1-b)*20}px)`:`translate(${(1-b)*30}px,-50%)`;
+ pista.style.opacity=1-lim(p/.12);
+ arcos.forEach(im=>{const q=im.parentNode.getBoundingClientRect();if(q.bottom<0||q.top>vh)return;const k=(q.top+q.height/2-vh/2)/vh;im.style.transform=`translateY(${-8+k*-10}%)`});
+ requestAnimationFrame(cuadro)}
 requestAnimationFrame(cuadro);
 </script>
-<div class="guia-fejda" id="guiaFejda" role="status"><span aria-hidden="true">☝</span>Baja: en computador la cocina pasa de lado</div>
+<div class="guia-fejda" id="guiaFejda" role="status"><span aria-hidden="true">☝</span>Baja despacio y toca + para armar tu pedido</div>
 <style>.guia-fejda{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,14px);opacity:0;display:flex;align-items:center;gap:10px;max-width:min(90vw,440px);padding:12px 18px;border-radius:99px;background:#111;color:#fff;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 14px 34px -12px #0009;pointer-events:none;transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}.guia-fejda.ver{opacity:1;transform:translate(-50%,0)}.guia-fejda span{font-size:18px}</style>
 <script>{const g=document.getElementById("guiaFejda");let fuera=false;const quita=()=>{if(fuera)return;fuera=true;g.classList.remove("ver")};setTimeout(()=>{if(!fuera)g.classList.add("ver")},900);setTimeout(quita,7500);["wheel","touchmove","pointerdown","keydown"].forEach(e=>addEventListener(e,()=>setTimeout(quita,1200),{once:true,passive:true}))}</script>
 </body>
