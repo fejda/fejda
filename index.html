@@ -6,7 +6,7 @@
 <meta name="description" content="fejda.web crea páginas web con movimiento y detalles digitales para regalar. Mira los ejemplos en computador y en celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F2F3F7">
-<script>try{document.documentElement.dataset.tema=localStorage.getItem("fejda-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
+<script>try{var t=localStorage.getItem("fejda-tema");if(t==="navidad")t="anonuevo";document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
 <link rel="icon" href="img/logo-fejda.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&family=Space+Grotesk:wght@500;700&family=Caveat:wght@600&display=swap">
@@ -35,22 +35,69 @@ h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacin
 .logo .estrella{display:none}
 body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 [data-tema="oscuro"]{--fondo:#0E0F16;--blanco:#181A25;--tinta:#EEF0F8;--gris:#A3A8BD;--linea:#2B2E40;--violeta:#A091FF;--mandarina:#FF8F5E;--sobre:#0E0F16;--barra:#0E0F16E6;--suave:#2A2550;--gesto:#3A2519;--gesto-t:#FFB894;--texto2:#C7CBDA;--pasos:#1F2232;--pasos-t:#A3A8BD;--tag:#0E0F16D9;--contacto:linear-gradient(120deg,#3B2CB8,#5B45F0 55%,#B8441A);--logo-a:#A091FF;--logo-b:#0E0F16;--logo-c:#FF8F5E;color-scheme:dark}
-[data-tema="navidad"]{--fondo:#0D2A20;--blanco:#143A2D;--tinta:#FFF6E8;--gris:#BFD3C6;--linea:#24503F;--violeta:#FF6B5E;--mandarina:#F2C14E;--verde:#1F9D63;--sobre:#0D2A20;--barra:#0D2A20E6;--suave:#4A1E1F;--gesto:#4A1E1F;--gesto-t:#FFD6CF;--texto2:#E3EDE6;--pasos:#5C1A1F;--pasos-t:#F3D9D6;--tag:#0D2A20D9;--contacto:linear-gradient(120deg,#9E1B2B,#C8302F 50%,#1F7A4F);--logo-a:#C8302F;--logo-b:#FFF6E8;--logo-c:#F2C14E;color-scheme:dark}
-[data-tema="navidad"] #arriba::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle,#F2C14E 0 2.5px,transparent 3px) 0 0/40px 8px repeat-x,radial-gradient(circle,#FF6B5E 0 2.5px,transparent 3px) 20px 0/40px 8px repeat-x;animation:luces 1.6s steps(2) infinite;pointer-events:none}
-@keyframes luces{50%{filter:hue-rotate(110deg) brightness(1.2)}}
+[data-tema="anonuevo"]{--fondo:#090D2B;--blanco:#121947;--tinta:#FFF8E7;--gris:#BAC1E3;--linea:#262F6B;--violeta:#FFC93C;--mandarina:#FFC93C;--verde:#1F9D63;--sobre:#0B1030;--barra:#090D2BE0;--suave:#3A1F55;--gesto:#3D2C10;--gesto-t:#FFDB8A;--texto2:#DCE0F2;--pasos:#1A2259;--pasos-t:#C9CFEA;--tag:#090D2BD9;--contacto:linear-gradient(120deg,#3B2BB0,#7A2C9E 50%,#C9861A);--logo-a:#FFC93C;--logo-b:#0B1030;--logo-c:#FF5FA2;--oro:linear-gradient(180deg,#FFF1BF 0%,#FFD45E 42%,#E39A10 58%,#FFE291 100%);color-scheme:dark}
+[data-tema="anonuevo"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 22px 34px,#fffc,transparent 1.6px),radial-gradient(1px 1px at 131px 88px,#fff9,transparent 1.6px),radial-gradient(1.6px 1.6px at 208px 164px,#FFE08A,transparent 2.2px),radial-gradient(1px 1px at 64px 196px,#fff8,transparent 1.6px),radial-gradient(1.2px 1.2px at 262px 46px,#fffb,transparent 1.8px),radial-gradient(1px 1px at 172px 12px,#fff7,transparent 1.6px),radial-gradient(900px 520px at 85% -8%,#3B3FB466,transparent 62%),radial-gradient(700px 480px at -5% 4%,#6A2CA244,transparent 60%),radial-gradient(800px 400px at 50% 110%,#C9861A1f,transparent 60%);background-size:290px 230px,290px 230px,290px 230px,290px 230px,290px 230px,290px 230px,100% 100%,100% 100%,100% 100%;background-repeat:repeat,repeat,repeat,repeat,repeat,repeat,no-repeat,no-repeat,no-repeat}
+[data-tema="anonuevo"] #arriba::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#FFC93C 20%,#FF5FA2 50%,#7FD6FF 80%,transparent);background-size:200% 100%;animation:brillo-linea 6s linear infinite;pointer-events:none;opacity:.9}
+@keyframes brillo-linea{to{background-position:-200% 0}}
+[data-tema="anonuevo"] #inicio h1{background:linear-gradient(180deg,#FFFFFF 35%,#FFE3A0);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-tema="anonuevo"] .cab h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,#FFC93C,#FF5FA2)}
+[data-tema="anonuevo"] .boton:not(.claro):not(.wa){background:linear-gradient(180deg,#FFE28F,#F0AE1C);color:#1A1440;box-shadow:0 12px 26px -14px #F0AE1Ccc}
+[data-tema="anonuevo"] .temas button[aria-pressed="true"]{background:linear-gradient(180deg,#FFE28F,#F0AE1C);color:#1A1440}
+[data-tema="anonuevo"] .probador{box-shadow:0 30px 80px -40px #000,0 0 0 1px #FFC93C38,inset 0 1px 0 #ffffff12}
+[data-tema="anonuevo"] .ficha{box-shadow:inset 0 0 0 1px #262F6B}
+[data-tema="anonuevo"] .ficha:hover{box-shadow:inset 0 0 0 1px #FFC93C66,0 24px 50px -30px #000}
 .temas{display:inline-flex;padding:3px;border-radius:12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea)}
 .temas button{width:36px;height:34px;border:0;border-radius:9px;background:none;display:grid;place-items:center;color:var(--gris);transition:background .25s,color .25s}
 .temas button svg{width:18px;height:18px}
 .temas button[aria-pressed="true"]{background:var(--tinta);color:var(--sobre)}
-#nieve{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
-[data-tema="navidad"] #nieve{display:block}
-.villancicos{position:fixed;left:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:18px;background:#5C1A1F;color:#FFF6E8;box-shadow:0 12px 30px -12px #000b}
-.villancicos[hidden]{display:none}
-.villancicos button{width:44px;height:44px;border-radius:13px;border:0;background:#C8302F;color:#fff;display:grid;place-items:center;flex:none}
-.villancicos button.sig{background:transparent;width:38px}
-.villancicos svg{width:18px;height:18px}
-.villancicos small{display:block;font-size:12px;opacity:.8;line-height:1.2}
-.villancicos b{display:block;font:700 15px/1.2 "Familjen Grotesk",sans-serif;max-width:12.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fiesta{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
+[data-tema="anonuevo"] #fiesta{display:block}
+.musica-fiesta{position:fixed;left:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:99px;background:#121947F2;color:#FFF8E7;box-shadow:0 16px 34px -14px #000d,inset 0 0 0 1px #FFC93C4D}
+.musica-fiesta[hidden]{display:none}
+.musica-fiesta button{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(180deg,#FFE28F,#F0AE1C);color:#1A1440;display:grid;place-items:center;flex:none}
+.musica-fiesta button.sig{background:transparent;color:#FFF8E7;width:36px;height:36px}
+.musica-fiesta svg{width:18px;height:18px}
+.musica-fiesta small{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#FFD45E;line-height:1.2}
+.musica-fiesta b{display:block;font:700 15px/1.25 "Familjen Grotesk",sans-serif;max-width:12.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;align-items:flex-end;gap:2px;height:16px;width:14px;flex:none}
+.eq i{flex:1;height:30%;border-radius:2px;background:#FFD45E;transform-origin:bottom}
+.musica-fiesta.sonando .eq i{animation:eq .7s ease-in-out infinite alternate}
+.musica-fiesta.sonando .eq i:nth-child(2){animation-delay:-.35s}.musica-fiesta.sonando .eq i:nth-child(3){animation-delay:-.15s}
+@keyframes eq{from{height:25%}to{height:100%}}
+.fiesta{display:none}
+[data-tema="anonuevo"] .fiesta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:196px 1fr;align-items:center;gap:16px;margin:0 0 26px;padding:16px 22px 16px 8px;max-width:600px;border-radius:26px;background:radial-gradient(120% 140% at 0% 110%,#4A2484 0%,transparent 55%),radial-gradient(90% 120% at 105% -10%,#1F3B9A 0%,transparent 60%),#10164A;box-shadow:0 26px 60px -30px #000,inset 0 0 0 1px #FFC93C47,inset 0 1px 0 #ffffff1f}
+.fiesta .brillo{position:absolute;z-index:-1;width:14px;height:14px;background:#FFD45E;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:titila 2.4s ease-in-out infinite;pointer-events:none}
+.fiesta .brillo:nth-of-type(1){top:12px;right:18px}
+.fiesta .brillo:nth-of-type(2){top:44px;right:58px;width:8px;height:8px;animation-delay:-.8s;background:#fff}
+.fiesta .brillo:nth-of-type(3){bottom:14px;right:32px;width:10px;height:10px;animation-delay:-1.6s;background:#FF8FC0}
+.fiesta .brillo:nth-of-type(4){top:16px;left:44%;width:7px;height:7px;animation-delay:-1.1s;background:#fff}
+@keyframes titila{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.munecos{flex:none;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:18px}
+.munecos svg{display:block;width:100%;height:auto;overflow:visible}
+.munecos:focus-visible{outline:2px solid #FFC93C;outline-offset:3px}
+.fiesta .m{transform-box:fill-box;transform-origin:50% 100%;animation:baila .9s ease-in-out infinite alternate}
+.fiesta .m2{animation-delay:-.3s;animation-duration:.75s}
+.fiesta .m3{animation-delay:-.6s;animation-duration:1s}
+.fiesta .brazo{transform-box:fill-box;transform-origin:0 100%;animation:saluda .5s ease-in-out infinite alternate}
+.fiesta .brazo.izq{transform-origin:100% 100%;animation-delay:-.25s}
+.fiesta .chispa{transform-box:fill-box;transform-origin:50% 50%;animation:chispa .35s steps(2) infinite}
+.fiesta .corneta{transform-box:fill-box;transform-origin:0 50%;animation:corneta 1.2s ease-in-out infinite}
+.munecos.salta .m{animation:salto .6s cubic-bezier(.3,1.6,.5,1) both}
+.munecos.salta .m2{animation-delay:.08s}.munecos.salta .m3{animation-delay:.16s}
+@keyframes baila{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(4deg)}}
+@keyframes saluda{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes chispa{50%{transform:scale(.6) rotate(25deg);opacity:.6}}
+@keyframes corneta{0%,55%,100%{transform:scaleX(1)}70%{transform:scaleX(1.35)}}
+@keyframes salto{40%{transform:translateY(-22px) rotate(8deg)}100%{transform:none}}
+.fiesta-txt{min-width:0}
+.f-eti{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFD45E}
+.f-eti i{width:7px;height:7px;border-radius:50%;background:#FF5FA2;box-shadow:0 0 0 4px #FF5FA233;animation:titila 1.6s ease-in-out infinite}
+.f-anio{font:700 clamp(58px,5.6vw,86px)/.92 "Familjen Grotesk",sans-serif;letter-spacing:-.045em;margin:4px 0 10px;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 30px #FFC93C22}
+.f-sub{margin:10px 0 0;font-size:13.5px;color:#C9CFEA}
+.cuenta{display:flex;gap:7px}
+.cuenta[hidden]{display:none}
+.cuenta span{display:grid;justify-items:center;min-width:58px;padding:7px 4px 6px;border-radius:13px;background:linear-gradient(180deg,#1A2366,#0B1030);box-shadow:inset 0 0 0 1px #FFC93C33,inset 0 1px 0 #ffffff14;font-size:11px;letter-spacing:.04em;color:#BAC1E3}
+.cuenta b{font:700 24px/1.1 "Familjen Grotesk",sans-serif;color:#FFE291;font-variant-numeric:tabular-nums}
 .licencias-link{color:var(--gris)}
 #arriba nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,26px);font-weight:700;font-size:15px}
 #arriba nav a:not(.boton){text-decoration:none;color:var(--gris)}#arriba nav a:not(.boton):hover{color:var(--tinta)}
@@ -191,7 +238,7 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
   #arriba nav a:not(.boton){display:none}
   .menu-btn{display:grid}
 }
-@media(max-width:560px){#arriba nav>.boton.wa{display:none}.filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}.filtros::-webkit-scrollbar{display:none}.filtros button{flex:none}#inicio h1{font-size:clamp(34px,9vw,42px)}.ficha .acc .boton{flex:1 1 40%}.ficha .acc .boton.wa{flex:1 1 100%}.villancicos b,.villancicos small{display:none}.villancicos{padding:5px}.temas button{width:32px}.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
+@media(max-width:560px){#arriba nav>.boton.wa{display:none}.filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}.filtros::-webkit-scrollbar{display:none}.filtros button{flex:none}#inicio h1{font-size:clamp(34px,9vw,42px)}.ficha .acc .boton{flex:1 1 40%}.ficha .acc .boton.wa{flex:1 1 100%}.musica-fiesta b,.musica-fiesta small{display:none}.musica-fiesta{padding:5px}[data-tema="anonuevo"] .fiesta{grid-template-columns:112px 1fr;padding:12px 12px 12px 2px;gap:8px;border-radius:22px}.f-anio{font-size:48px;margin:2px 0 8px}.f-eti{font-size:11px}.cuenta{gap:4px}.cuenta span{min-width:0;flex:1;padding:5px 2px;font-size:10px}.cuenta b{font-size:18px}.f-sub{font-size:12.5px}.musica-fiesta{padding:5px}.eq{display:none}.temas button{width:32px}.l-hero{grid-template-columns:1fr}.l-img{width:60%;justify-self:center}.l-items{grid-template-columns:1fr}.pasos{grid-template-columns:1fr}.globo b{display:none}.globo{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -205,12 +252,49 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
 <polygon points="32.00,4.50 55.82,18.25 55.82,45.75 32.00,59.50 8.18,45.75 8.18,18.25" fill="none" stroke="#8C7BFF" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="5 2.2"/>
 <circle cx="32.00" cy="4.50" r="1.7" fill="#FF7A45"/><circle cx="55.82" cy="45.75" r="1.7" fill="#8C7BFF"/><circle cx="8.18" cy="45.75" r="1.7" fill="#8C7BFF"/>
 <polygon points="32.00,11.00 50.19,21.50 50.19,42.50 32.00,53.00 13.81,42.50 13.81,21.50" fill="url(#nhx)" stroke="#A99DFF" stroke-width=".8" stroke-linejoin="round" filter="url(#nsb)"/><polyline points="15.01,22.40 32.00,12.40 48.99,22.40" fill="none" stroke="#ffffff70" stroke-width="1" stroke-linejoin="round"/>
-<g transform="translate(32 33.2) scale(.56) translate(-32 -30)"><path d="M32 50V26 M32 26C32 15 27 10 20 10C13.5 10 10 14.5 10 20C10 25 13.8 28 18.5 27 M32 26C32 15 37 10 44 10C50.5 10 54 14.5 54 20C54 25 50.2 28 45.5 27" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 40h7" stroke="#FF7A45" stroke-width="5.2" stroke-linecap="round"/></g></svg><span>fejda<em>.web</em></span></a><nav><a href="#modelos">Ejemplos</a><a href="#probar">Probar</a><a href="#estilos">Estilos</a><a href="#como">Cómo pedir</a><div class="temas" id="temas" role="group" aria-label="Tema de la página"><button data-tema="claro" aria-pressed="true" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button data-tema="navidad" aria-pressed="false" aria-label="Tema de Navidad, con música" title="Navidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l1 2.2 2.3.3-1.7 1.6.4 2.3L12 7.8l-2 1.1.4-2.3L8.7 5l2.3-.3z"/><path d="M12 9.5 7 15h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></button></div><a class="boton wa" data-wa href="#contacto">WhatsApp</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
+<g transform="translate(32 33.2) scale(.56) translate(-32 -30)"><path d="M32 50V26 M32 26C32 15 27 10 20 10C13.5 10 10 14.5 10 20C10 25 13.8 28 18.5 27 M32 26C32 15 37 10 44 10C50.5 10 54 14.5 54 20C54 25 50.2 28 45.5 27" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 40h7" stroke="#FF7A45" stroke-width="5.2" stroke-linecap="round"/></g></svg><span>fejda<em>.web</em></span></a><nav><a href="#modelos">Ejemplos</a><a href="#probar">Probar</a><a href="#estilos">Estilos</a><a href="#como">Cómo pedir</a><div class="temas" id="temas" role="group" aria-label="Tema de la página"><button data-tema="claro" aria-pressed="true" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button data-tema="anonuevo" aria-pressed="false" aria-label="Tema de año nuevo, con música" title="Año nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2M5.3 5.3l2.3 2.3M16.4 16.4l2.3 2.3M5.3 18.7l2.3-2.3M16.4 7.6l2.3-2.3"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg></button></div><a class="boton wa" data-wa href="#contacto">WhatsApp</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
 <nav id="menuMovil" hidden aria-label="Menú"><a href="#modelos">Ejemplos</a><a href="#probar">Probar en el visor</a><a href="#estilos">Mezclar estilos</a><a href="#como">Cómo pedir</a><a href="#preguntas">Preguntas</a><a data-wa href="#contacto">Escribir por WhatsApp</a></nav>
-<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="fiesta" aria-hidden="true"></canvas>
 <main>
 <section id="inicio">
   <div>
+    <div class="fiesta" id="franjaFiesta"><button class="munecos" id="munecos" type="button" aria-label="Celebrar con los muñecos"><svg viewBox="0 0 300 132" aria-hidden="true">
+<ellipse cx="150" cy="127" rx="140" ry="4" fill="#000" opacity=".25"/>
+<g class="m m1">
+ <ellipse cx="44" cy="125" rx="9" ry="4" fill="#C45E1E"/><ellipse cx="68" cy="125" rx="9" ry="4" fill="#C45E1E"/>
+ <path d="M28 96 14 82" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="56" cy="94" rx="30" ry="31" fill="#FF8A3D"/><ellipse cx="45" cy="77" rx="10" ry="6" fill="#fff" opacity=".22"/>
+ <circle cx="47" cy="88" r="3.4" fill="#1B1440"/><circle cx="65" cy="88" r="3.4" fill="#1B1440"/><circle cx="48" cy="87" r="1" fill="#fff"/><circle cx="66" cy="87" r="1" fill="#fff"/>
+ <circle cx="41" cy="97" r="4.5" fill="#FF5FA2" opacity=".55"/><circle cx="71" cy="97" r="4.5" fill="#FF5FA2" opacity=".55"/>
+ <path d="M49 98q7 7 14 0" fill="none" stroke="#1B1440" stroke-width="3" stroke-linecap="round"/>
+ <path d="M41 66 70 64 53 26z" fill="#FFC93C"/><path d="M46 52 66 51M50 40 62 39" stroke="#FF5FA2" stroke-width="3.5" stroke-linecap="round"/><circle cx="53" cy="25" r="5.5" fill="#FF5FA2"/>
+ <path d="M84 94 96 86" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round"/>
+ <path class="corneta" d="M95 86 121 76 123 84z" fill="#4FD1FF"/>
+</g>
+<g class="m m2">
+ <ellipse cx="139" cy="125" rx="9" ry="4" fill="#5A3FC2"/><ellipse cx="161" cy="125" rx="9" ry="4" fill="#5A3FC2"/>
+ <path class="brazo izq" d="M127 86 110 62" stroke="#8E6BFF" stroke-width="7" stroke-linecap="round"/>
+ <path class="brazo" d="M173 86 190 62" stroke="#8E6BFF" stroke-width="7" stroke-linecap="round"/>
+ <rect x="124" y="54" width="52" height="70" rx="26" fill="#8E6BFF"/><ellipse cx="132" cy="104" rx="4" ry="9" fill="#fff" opacity=".18"/>
+ <text x="150" y="70" text-anchor="middle" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="11" fill="#FFC93C">2027</text>
+ <circle cx="140" cy="82" r="3.3" fill="#1B1440"/><circle cx="160" cy="82" r="3.3" fill="#1B1440"/>
+ <circle cx="140" cy="82" r="8.5" fill="none" stroke="#FFC93C" stroke-width="3"/><circle cx="160" cy="82" r="8.5" fill="none" stroke="#FFC93C" stroke-width="3"/><path d="M148.5 82h3" stroke="#FFC93C" stroke-width="3"/>
+ <path d="M141 96q9 11 18 0z" fill="#1B1440"/><path d="M145 100q5 3 10 0" fill="none" stroke="#FF5FA2" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M133 56 167 56 150 14z" fill="#FF5FA2"/><path d="M139 43 161 43M144 30 156 30" stroke="#FFC93C" stroke-width="3.5" stroke-linecap="round"/><circle cx="150" cy="13" r="5.5" fill="#FFC93C"/>
+</g>
+<g class="m m3">
+ <ellipse cx="236" cy="125" rx="8" ry="3.5" fill="#1C8C82"/><ellipse cx="256" cy="125" rx="8" ry="3.5" fill="#1C8C82"/>
+ <path d="M226 104 214 96" stroke="#2EC4B6" stroke-width="6.5" stroke-linecap="round"/>
+ <path d="M266 100 280 84" stroke="#2EC4B6" stroke-width="6.5" stroke-linecap="round"/>
+ <path d="M280 84 291 62" stroke="#D9D4C7" stroke-width="2.5" stroke-linecap="round"/>
+ <g class="chispa"><path d="M291 52v-7M291 72v7M281 62h-7M301 62h7M284 55l-5-5M298 69l5 5M298 55l5-5M284 69l-5 5" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round"/><circle cx="291" cy="62" r="3.5" fill="#FFF8E7"/></g>
+ <circle cx="246" cy="102" r="24" fill="#2EC4B6"/><ellipse cx="237" cy="88" rx="7" ry="4.5" fill="#fff" opacity=".25"/>
+ <path d="M236 98q4-5 8 0M248 98q4-5 8 0" fill="none" stroke="#1B1440" stroke-width="2.8" stroke-linecap="round"/>
+ <circle cx="234" cy="106" r="3.8" fill="#FF5FA2" opacity=".5"/><circle cx="258" cy="106" r="3.8" fill="#FF5FA2" opacity=".5"/>
+ <path d="M241 108q5 5 10 0" fill="none" stroke="#1B1440" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M233 81 259 79 248 47z" fill="#9B7BFF"/><circle cx="244" cy="70" r="2.2" fill="#FFC93C"/><circle cx="251" cy="62" r="2.2" fill="#FFC93C"/><circle cx="247" cy="56" r="1.8" fill="#4FD1FF"/><circle cx="248" cy="46" r="5" fill="#FFC93C"/>
+</g>
+</svg></button><div class="fiesta-txt"><p class="f-eti"><i aria-hidden="true"></i><span id="fEti">Falta poco para el</span></p><p class="f-anio" id="fTit">2027</p><div class="cuenta" id="cuenta" aria-label="Cuenta regresiva"><span><b id="cdD">0</b>días</span><span><b id="cdH">0</b>horas</span><span><b id="cdM">0</b>min</span><span><b id="cdS">0</b>seg</span></div><p class="f-sub" id="fSub">Toca a los muñecos para celebrar.</p></div><span class="brillo" aria-hidden="true"></span><span class="brillo" aria-hidden="true"></span><span class="brillo" aria-hidden="true"></span><span class="brillo" aria-hidden="true"></span></div></div>
     <h1>Ejemplos de páginas web que podemos crear para ti</h1>
     <p class="bajada">Estas son páginas de muestra: menús, tiendas y detalles digitales. Anímate a tener una para ti o a regalarle un detalle a alguien especial.</p>
     <ul class="checks"><li>Diseño adaptado a celular y computador.</li><li>Animaciones livianas que cargan rápido.</li><li>Cada ejemplo se puede probar antes de pedirlo.</li></ul>
@@ -284,7 +368,7 @@ footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--tinta);f
 </section>
 </main>
 <footer><p>© 2026 fejda.web. Todos los derechos reservados.</p><p>Los sitios de esta página son ejemplos: los negocios, nombres, marcas y precios que aparecen en ellos son ficticios.</p><p><a class="licencias-link" href="privacidad.html">Privacidad</a> · <a class="licencias-link" href="licencias.html">Licencias</a></p></footer>
-<div class="villancicos" id="villancicos" hidden><button id="vPlay" aria-label="Poner la música navideña"></button><div><small>Música navideña</small><b id="vNombre">Navidad, Navidad</b></div><button class="sig" id="vSig" aria-label="Siguiente canción"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9-7zM15 5h3v14h-3z"/></svg></button></div>
+<div class="musica-fiesta" id="musicaFiesta" hidden><button id="vPlay" aria-label="Poner la música de año nuevo"></button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><div><small>Música de año nuevo</small><b id="vNombre">Auld Lang Syne</b></div><button class="sig" id="vSig" aria-label="Siguiente canción"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9-7zM15 5h3v14h-3z"/></svg></button></div>
 <a class="globo" data-wa href="#" aria-label="Escribir por WhatsApp"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.6 29l6.4-1.7c2 1.1 4.1 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4S26.5 10 26.5 15.8 21.8 26.5 16 26.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>WhatsApp</b></a>
 <div id="vista" hidden role="dialog" aria-modal="true" aria-labelledby="vtitulo"><header><b id="vtitulo"></b><div><a class="boton claro" id="vsola" href="#">Abrir en otra pestaña</a><button class="boton" id="vcerrar" type="button" style="background:#fff;color:var(--tinta)">Cerrar</button></div></header><iframe id="vmarco" name="modelo-frank" title="Modelo de ejemplo"></iframe></div>
 <script>
@@ -363,37 +447,101 @@ pinta();
 // ---------- una sola música a la vez ----------
 function callaProbador(){try{const w=F.contentWindow;if(!w)return;w.document.querySelectorAll("audio").forEach(a=>a.pause());w.eval('if(typeof Musica!=="undefined"&&Musica.audio){Musica.audio.pause();Musica.on=false;if(Musica.marca)Musica.marca()}')}catch(e){}}
 addEventListener("blur",()=>{setTimeout(()=>{if(document.activeElement===F)musica.pausa()},0)});
-// ---------- temas: claro, oscuro y Navidad ----------
+// ---------- temas: claro, oscuro y año nuevo ----------
 $("verTodos").textContent=`Ver los ${MODELOS.length} ejemplos`;
 const raiz=document.documentElement,metaColor=document.querySelector('meta[name="theme-color"]');
-const COLOR_BARRA={claro:"#F2F3F7",oscuro:"#0E0F16",navidad:"#0D2A20"};
-function ponTema(t,guardar){raiz.dataset.tema=t;metaColor.content=COLOR_BARRA[t];
+const COLOR_BARRA={claro:"#F2F3F7",oscuro:"#0E0F16",anonuevo:"#0B1030"};
+function ponTema(t,guardar){if(!COLOR_BARRA[t])t="claro";raiz.dataset.tema=t;metaColor.content=COLOR_BARRA[t];
   document.querySelectorAll("#temas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tema===t));
   if(guardar)try{localStorage.setItem("fejda-tema",t)}catch(e){}
-  $("villancicos").hidden=t!=="navidad";if(t==="navidad")nieve.inicia();else{nieve.para();musica.pausa()}}
+  const an=t==="anonuevo";$("musicaFiesta").hidden=!an;
+  if(an){fiesta.inicia();cuenta.inicia()}else{fiesta.para();cuenta.para();musica.pausa()}}
 $("temas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tema;
   if(!quieto&&document.startViewTransition&&t!==raiz.dataset.tema)document.startViewTransition(()=>ponTema(t,true));else ponTema(t,true);
-  if(t==="navidad")musica.toca()});
-// nieve: copos livianos en un lienzo; se detiene si la pestaña no se ve o si no es Navidad
-const nieve=(()=>{const c=$("nieve"),g=c.getContext("2d");let copos=[],vivo=false,activa=false,W=0,H=0,ult=0;
-  function mide(){W=c.width=innerWidth;H=c.height=innerHeight;const n=innerWidth<700?38:70;copos=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:18+Math.random()*34,f:Math.random()*6}))}
-  function cuadro(t){if(!activa||document.hidden){vivo=false;return}const dt=Math.min(.05,(t-(ult||t))/1000);ult=t;g.clearRect(0,0,W,H);g.fillStyle="#fff";
-    for(const p of copos){p.y+=p.v*dt;p.x+=Math.sin(t/1400+p.f)*p.r*.25;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}g.globalAlpha=.35+p.r/5;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill()}
+  if(t==="anonuevo")musica.toca()});
+// fiesta: cohetes que suben y estallan en fuegos artificiales con estela, brillos y un poco de confeti,
+// todo en un lienzo liviano; se detiene si la pestaña no se ve, si no es el tema de año nuevo o si la persona pidió menos movimiento
+const fiesta=(()=>{const c=$("fiesta"),g=c.getContext("2d");let conf=[],chis=[],cohetes=[],vivo=false,activa=false,W=0,H=0,ult=0,prox=0;
+  const PAR=[["#FFD45E","#FFF1BF"],["#FF5FA2","#FFD1E6"],["#7FD6FF","#FFFFFF"],["#A98BFF","#FFD45E"],["#FF8A3D","#FFE291"],["#7CF5C4","#FFFFFF"]];
+  const COL=["#FFC93C","#FF5FA2","#7FD6FF","#A98BFF","#FFF8E7"],cel=()=>innerWidth<700;
+  const pieza=(arriba)=>({x:Math.random()*W,y:arriba?-12:Math.random()*H,w:3+Math.random()*3,h:6+Math.random()*4,v:26+Math.random()*30,a:Math.random()*6.28,va:(Math.random()-.5)*5,f:Math.random()*6,c:COL[Math.random()*COL.length|0]});
+  function mide(){W=c.width=innerWidth;H=c.height=innerHeight;conf=Array.from({length:cel()?12:22},()=>pieza(false))}
+  function estalla(x,y,grande){const n=(cel()?34:56)+(grande?16:0),[a,b]=PAR[Math.random()*PAR.length|0],rot=Math.random(),tipo=Math.random();
+    for(let i=0;i<n;i++){const an=(i/n+rot)*6.283,ve=(tipo<.35?95:55+Math.random()*80)*(grande?1.15:1)+(i%2?0:18);
+      chis.push({x,y,px:x,py:y,vx:Math.cos(an)*ve,vy:Math.sin(an)*ve,t:0,d:1.1+Math.random()*.5,c:i%4?a:b,b:false})}
+    const nb=cel()?8:14;for(let i=0;i<nb;i++){const an=Math.random()*6.283,ve=Math.random()*60;chis.push({x,y,px:x,py:y,vx:Math.cos(an)*ve,vy:Math.sin(an)*ve,t:0,d:.9+Math.random()*.6,c:"#FFFFFF",b:true})}
+    if(chis.length>460)chis.splice(0,chis.length-460);despierta()}
+  function lanza(){const x=W*(.15+Math.random()*.7);cohetes.push({x,y:H+10,px:x,py:H+10,vx:(Math.random()-.5)*30,vy:-(H*.75+Math.random()*H*.25),meta:H*(.12+Math.random()*.28)})}
+  function cuadro(t){if(!activa||document.hidden){vivo=false;return}const dt=Math.min(.05,(t-(ult||t))/1000);ult=t;g.globalCompositeOperation="source-over";g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+    if(!prox)prox=t+500;if(t>prox){lanza();if(!cel()&&Math.random()<.3)setTimeout(lanza,260);prox=t+2600+Math.random()*2200}
+    // confeti
+    g.globalAlpha=.75;
+    for(const p of conf){p.y+=p.v*dt;p.x+=Math.sin(t/900+p.f)*.5;p.a+=p.va*dt;if(p.y>H+12)Object.assign(p,pieza(true));
+      const co=Math.cos(p.a),si=Math.sin(p.a),k=Math.abs(Math.cos(p.a*1.7))+.001;g.setTransform(co,si,-si*k,co*k,p.x,p.y);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
+    g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="lighter";g.lineCap="round";
+    // cohetes con estela
+    for(let i=cohetes.length-1;i>=0;i--){const r=cohetes[i];r.px=r.x;r.py=r.y;r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=H*.35*dt;
+      g.globalAlpha=.9;g.strokeStyle="#FFE291";g.lineWidth=2.2;g.beginPath();g.moveTo(r.x,r.y);g.lineTo(r.x-r.vx*.06,r.y-r.vy*.06);g.stroke();
+      if(r.y<=r.meta||r.vy>=-40){cohetes.splice(i,1);estalla(r.x,r.y,Math.random()<.35)}}
+    // chispas con estela
+    const fr=Math.pow(.28,dt);let vivas=0;g.lineWidth=2;
+    for(const p of chis){p.t+=dt;if(p.t>=p.d)continue;vivas++;p.px=p.x;p.py=p.y;p.vx*=fr;p.vy=p.vy*fr+60*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      const vida=1-p.t/p.d;
+      if(p.b){g.globalAlpha=vida*(Math.sin(t/40+p.d*50)>0?1:.25);g.fillStyle=p.c;g.fillRect(p.x-1,p.y-1,2,2)}
+      else{g.globalAlpha=vida;g.strokeStyle=p.c;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-(p.x-p.px)*3.2,p.y-(p.y-p.py)*3.2);g.stroke()}}
+    if(chis.length>60&&vivas<chis.length/2)chis=chis.filter(p=>p.t<p.d);
     requestAnimationFrame(cuadro)}
   function despierta(){if(activa&&!vivo&&!document.hidden){vivo=true;ult=0;requestAnimationFrame(cuadro)}}
   addEventListener("resize",()=>{if(activa)mide()});document.addEventListener("visibilitychange",despierta);
-  return{inicia(){if(quieto)return;activa=true;mide();despierta()},para(){activa=false;g.clearRect(0,0,W,H)}}})();
-// música navideña: cinco villancicos de dominio público, uno tras otro
-const musica=(()=>{const L=[["Navidad, Navidad","navidad-1-navidad-navidad"],["Les deseamos una feliz Navidad","navidad-2-feliz-navidad"],["Fa la la","navidad-3-fa-la-la"],["Noche de paz","navidad-4-noche-de-paz"],["Ángeles cantando","navidad-5-angeles-cantando"]];
+  return{inicia(){if(quieto)return;activa=true;prox=0;mide();despierta()},para(){activa=false;chis=[];cohetes=[];g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H)},estalla(x,y){if(activa)estalla(x,y,true)}}})();
+// cuenta regresiva hasta la medianoche del 1 de enero de 2027 (hora del celular o computador)
+const cuenta=(()=>{const FIN=new Date(2027,0,1,0,0,0).getTime();let reloj=null;
+  function pinta(){const r=FIN-Date.now();
+    if(r<=0){$("fEti").textContent="¡Feliz año nuevo!";$("fSub").textContent="Que este 2027 llegue lleno de cosas buenas.";$("cuenta").hidden=true;if(reloj){clearInterval(reloj);reloj=null}return}
+    const s=Math.floor(r/1000);$("cdD").textContent=Math.floor(s/86400);$("cdH").textContent=Math.floor(s%86400/3600);$("cdM").textContent=Math.floor(s%3600/60);$("cdS").textContent=s%60}
+  return{inicia(){pinta();if(!reloj&&FIN>Date.now())reloj=setInterval(pinta,1000)},para(){if(reloj){clearInterval(reloj);reloj=null}}}})();
+// tocar a los muñecos: saltan, suena una corneta y salen fuegos desde ellos
+$("munecos").addEventListener("click",()=>{const m=$("munecos");m.classList.remove("salta");void m.offsetWidth;m.classList.add("salta");
+  const r=m.getBoundingClientRect();fiesta.estalla(r.left+r.width*.25,r.top+10);setTimeout(()=>fiesta.estalla(r.left+r.width*.8,r.top),220);musica.corneta()});
+$("munecos").addEventListener("animationend",e=>{if(e.target.classList.contains("m3"))$("munecos").classList.remove("salta")});
+// música de año nuevo tocada con código en el navegador (no descarga archivos):
+// «Auld Lang Syne», canción tradicional escocesa de dominio público, y «Fiesta 2027», melodía propia
+const musica=(()=>{
+  const AULD=[[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[65,.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[62,.5],[62,1],[60,1],[65,3],[74,1],
+    [72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[74,1],[72,1.5],[69,.5],[69,1],[72,1],[74,3],[77,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[62,.5],[62,1],[60,1],[65,4]];
+  const bajoDe=(raices,patron,inicio)=>{const b=inicio?[[0,inicio]]:[];raices.forEach(r=>patron.forEach(([d,u])=>b.push([r+d,u])));return b};
+  const FA=[[0,.5],[12,.5],[0,.5],[12,.5],[0,.5],[12,.5],[0,.5],[12,.5]];
+  const A=[[76,.5],[79,.5],[81,.5],[79,.5],[76,1],[72,1],[74,.5],[76,.5],[74,.5],[72,.5],[69,1],[67,1],[72,.5],[76,.5],[79,.5],[84,.5],[83,1],[81,1],[79,.5],[76,.5],[74,.5],[76,.5],[72,2]];
+  const B=[[81,1],[81,.5],[79,.5],[77,1],[76,1],[74,.5],[76,.5],[77,.5],[79,.5],[76,2],[81,1],[83,.5],[84,.5],[86,1],[84,1],[83,.5],[81,.5],[79,.5],[74,.5],[72,2]];
+  const L=[
+    {n:"Auld Lang Syne",bpm:84,mel:AULD,bajo:bajoDe([53,48,53,46,53,48,46,53,53,48,53,46,53,48,46,53],[[0,2],[7,2]],1),onda:"triangle",perc:false},
+    {n:"Fiesta 2027",bpm:124,mel:[...A,...A,...B,...A],bajo:bajoDe([48,43,45,48,48,43,45,48,41,48,41,43,48,43,45,48],FA,0),onda:"square",perc:true}];
   const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>';
-  let i=0,a=null;const bt=$("vPlay");
-  function marca(){const on=a&&!a.paused;bt.innerHTML=on?PAUSA:PLAY;bt.setAttribute("aria-label",on?"Pausar la música navideña":"Poner la música navideña");$("vNombre").textContent=L[i][0]}
-  function carga(){if(!a){a=new Audio();a.preload="none";a.volume=.55;a.addEventListener("ended",()=>{i=(i+1)%L.length;carga();toca()});a.addEventListener("play",marca);a.addEventListener("pause",marca)}a.src=`img/navidad/${L[i][1]}.mp3`}
-  function toca(){if(!a)carga();callaProbador();a.play().catch(()=>{});marca()}
-  bt.onclick=()=>{if(a&&!a.paused)a.pause();else toca()};
-  $("vSig").onclick=()=>{i=(i+1)%L.length;carga();toca()};
+  const bt=$("vPlay");let ctx=null,sal=null,ruido=null,on=false,i=0,reloj=null,T=null,spb=.5,tM=0,iM=0,tB=0,iB=0,tP=0,finT=0;
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function nota(m,t,d,onda,vol){if(!m)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type=onda;o.frequency.value=hz(m);
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.012);e.gain.exponentialRampToValueAtTime(.0005,t+Math.max(.1,d));o.connect(e).connect(sal);o.start(t);o.stop(t+d+.05)}
+  function golpe(t,bombo){const e=ctx.createGain();if(bombo){const o=ctx.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);e.gain.setValueAtTime(.5,t);e.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(e).connect(sal);o.start(t);o.stop(t+.18)}
+    else{const n=ctx.createBufferSource(),f=ctx.createBiquadFilter();n.buffer=ruido;f.type="highpass";f.frequency.value=6000;e.gain.setValueAtTime(.12,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);n.connect(f).connect(e).connect(sal);n.start(t);n.stop(t+.06)}}
+  function nuevaSalida(){if(sal)sal.disconnect();sal=ctx.createGain();sal.gain.value=.55;sal.connect(ctx.destination)}
+  function arranca(){T=L[i];spb=60/T.bpm;tM=tB=tP=ctx.currentTime+.08;iM=iB=0;finT=tM+T.mel.reduce((a,x)=>a+x[1],0)*spb;marca()}
+  function agenda(){if(!on)return;const hasta=ctx.currentTime+.3;
+    while(iM<T.mel.length&&tM<hasta){const[m,b]=T.mel[iM++];nota(m,tM,b*spb*.9,"triangle",T.perc?.16:.2);tM+=b*spb}
+    while(iB<T.bajo.length&&tB<hasta){const[m,b]=T.bajo[iB++];nota(m,tB,b*spb*.85,T.onda,T.perc?.05:.09);tB+=b*spb}
+    if(T.perc)while(tP<hasta&&tP<finT-.01){golpe(tP,true);golpe(tP+spb/2,false);tP+=spb}
+    if(ctx.currentTime>finT+.4){i=(i+1)%L.length;arranca()}}
+  function prepara(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();
+    ruido=ctx.createBuffer(1,ctx.sampleRate*.1,ctx.sampleRate);const d=ruido.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;nuevaSalida();arranca();return true}
+  function marca(){$("musicaFiesta").classList.toggle("sonando",on);bt.innerHTML=on?PAUSA:PLAY;bt.setAttribute("aria-label",on?"Pausar la música de año nuevo":"Poner la música de año nuevo");$("vNombre").textContent=L[i].n}
+  function toca(){if(!prepara())return;callaProbador();on=true;ctx.resume();if(!reloj)reloj=setInterval(agenda,60);agenda();marca()}
+  function pausa(){if(!on)return;on=false;clearInterval(reloj);reloj=null;if(ctx)ctx.suspend();marca()}
+  bt.onclick=()=>{on?pausa():toca()};
+  $("vSig").onclick=()=>{if(!prepara())return;i=(i+1)%L.length;nuevaSalida();arranca();toca()};
+  function corneta(){if(!prepara())return;if(ctx.state!=="running"){ctx.resume();if(!on)setTimeout(()=>{if(!on)ctx.suspend()},900)}
+    const t=ctx.currentTime+.02,o=ctx.createOscillator(),e=ctx.createGain();o.type="sawtooth";o.frequency.setValueAtTime(330,t);o.frequency.linearRampToValueAtTime(520,t+.18);o.frequency.setValueAtTime(520,t+.5);
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.12,t+.03);e.gain.setValueAtTime(.12,t+.45);e.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(e).connect(ctx.destination);o.start(t);o.stop(t+.65)}
   marca();
-  return{toca,pausa(){if(a)a.pause()}}})();
+  return{toca,pausa,corneta}})();
 ponTema(raiz.dataset.tema||"claro",false);
 // ---------- manejo: menú de celular, sección activa, filtros fijos ----------
 const barra=$("arriba");const mideBarra=()=>raiz.style.setProperty("--alto-barra",barra.offsetHeight+"px");mideBarra();addEventListener("resize",mideBarra);
